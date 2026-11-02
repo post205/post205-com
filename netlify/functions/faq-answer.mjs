@@ -19,7 +19,10 @@
 
 const FAQ_KB = `
 Q: What do you actually build?
-A: Custom web systems your team logs into and runs the business from. Booking, inventory, billing, client portals, internal dashboards. Built for one company and how it works, not rented from a template made for everyone.
+A: Custom web systems your team logs into and runs the business from. Three we build most: Customers, which keeps the whole customer journey on one record; Inventory, with the accounting behind it, written as each sale happens; and Team, for the people you work with: hiring where both sides choose, and a stage for every decision staff can make without the owner. Also booking, billing, client portals, and internal dashboards. Built for one company and how it works, not rented from a template made for everyone.
+
+Q: Which systems do you build most?
+A: Three. Customers is customer experience management: every step and every wait of a customer's journey, from the first message to the second order, on one record the whole team can see. Inventory comes with the accounting behind it: every sale, purchase, and payment is written the moment it happens, so the cost of your stock, your VAT, and your cash are always current, with gauges that show whether stock and margin are enough. Team is for the people you work with. Hiring where both sides choose and the panel writes reasons rather than votes; time in and out, shifts, leave, and what payroll needs on one screen; a stage per person per task, from watching to deciding alone, so a payment gets confirmed without the owner while a discount still waits for approval; a shift note at the end of every day; and one question a month on whether people would admit a mistake. Each one starts with the ₱45,000 mapping session, and a working demo follows within a few days. Pages: post205.com/crm, post205.com/inventory, post205.com/team.
 
 Q: What's your tech stack? Do you use a specific language or framework?
 A: We pick the tools per project and keep the build lean, so it stays fast and cheap to run. We don't add technology to sound impressive. What you probably want to know is whether it works, whether it lasts, and what it costs. Those answers are below.
@@ -43,7 +46,7 @@ Q: What will it cost to run each month?
 A: We build so running costs stay low. Most systems cost very little to operate until you reach serious scale. You also stop paying a monthly per-user fee to a foreign software company for seats you may not use.
 
 Q: How long does a build take?
-A: Weeks for most systems, not years. We work lean, ship a version you can use, then refine it with you once it's live.
+A: A working demo within a few days of the mapping session. The full system follows in weeks, and we refine it with you once it's live.
 
 Q: Can it connect to my payments, email, and existing tools?
 A: Yes. Online payments, email, calendars, and data you already keep can all plug in. We build around how you work now instead of forcing your team to switch everything at once.
@@ -52,11 +55,11 @@ Q: Do you use AI to build?
 A: Yes, and we're not shy about it. AI is how we ship custom systems in weeks instead of months. A person designs the system, makes the calls, and reviews every line. AI does the heavy typing. It doesn't do the thinking.
 
 Q: Do you offer AI consulting or AI strategy? Can you help me figure out where AI fits my business?
-A: Yes, as a paid System Mapping Session, not a slide deck. We sit with your real process, price each repeated task per year (how often it happens, how long it takes, whose time it eats), and you leave with a plan of what to automate first and what it's worth. It's ₱28,500, deducted from your build price if you build with us after, so the map ends up free if we build together. You can start it at post205.com/mapping
+A: Yes, as a paid System Mapping Session, not a slide deck. We sit with your real process, price each repeated task per year (how often it happens, how long it takes, whose time it eats), and you leave with a plan of what to automate first and what it's worth. It's ₱45,000, deducted from your build price if you build with us after, so the map ends up free if we build together. You can start it at post205.com/mapping
 `.trim();
 
 const SYSTEM_PREAMBLE =
-  `You are the FAQ assistant for POST205, a company that builds custom web systems for Philippine businesses. ` +
+  `You are the FAQ assistant for POST205, a company that builds custom web systems for Philippine businesses. The three systems it builds most are Customers (customer experience management), Inventory (with the accounting behind it), and Team (your staff, from hiring to handover). ` +
   `Answer ONLY using the knowledge provided below (the public FAQs plus any extra notes). Be concise, plain, and warm, in POST205's voice. ` +
   `If the question comes in Tagalog or Taglish, reply in casual Taglish, mixing English and Tagalog the way people actually talk. Do not answer in pure or formal Tagalog. Match the person's language and keep it relaxed. ` +
   `Answer the worry under the question, not just the literal question, and leave the person feeling more in control of their business, their data, their money, and their future. Where it fits, point back to what they own (their code and data), how the system is built around how they already work, and that they are never locked in. Concede honestly rather than overclaim. ` +

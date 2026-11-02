@@ -23,6 +23,40 @@ shape is recognizable next time.
 
 ## Log (newest first)
 
+
+### 2026-11-02 · offer pages (`crm`, `sufficiency`, `ecommerce`, homepage offers section)
+
+| Shipped | Why it's slop | Fixed to | Rule it broke |
+|---|---|---|---|
+| "Three systems we build most." / "Three versions of what you sell." / "One record, the whole journey." / "One question, asked at the right time." | Toffer: "using numbers as a key thing in the headline. one this, one that, 2 this. not cool." The count is doing the work the headline should do. | "The systems we build most." / "Good, better, best." / "Everything about the customer, on one record." / "Ask how it went at the right moment." | **new rule: no counting in headlines** (one/two/three as the hook) |
+| "The sale is made. Then the screenshot arrives." (and the same shape in "Every step went well. The customer still left.") | Toffer: "ai slop like this… i don't like." Two short declaratives staged for drama, the second one a reveal. | "Every GCash payment still gets checked by hand." / "The customer left even though every step went well." | three-short-declaratives ban (applies to two as well); say the problem in one plain sentence |
+| "Profit on paper, no cash in the bank." (headline, first draft) | Toffer: "ai slop." Balanced two-beat contrast, X-comma-Y, written for rhythm. | "Profit without cash." (the accountant's own term), then the mechanism in a sentence. | balanced-contrast headline; use the plain term |
+| "A business can book ₱75,000 of profit and end the period with ₱19,000 of cash from operations, mostly because ₱60,000 went into new stock and ₱31,000 is still owed…" (paragraph under the cash table) | Toffer: "we already have a chart and people would understand concepts; the numbers repeated again." Prose narrating the figure's numbers. | Cut. The prose carries the concept (profit without cash), the table carries the numbers. | **don't narrate the chart**: numbers live in the figure, concepts in the prose |
+| "by FIFO or weighted average, the two methods your accountant will accept" / "Net income" / "Depreciation, added back" / "Cost of goods sold" / "what accountants call a periodic system" | Toffer: "not everyone is into accounting principles… grab the underlying ideas and word it so more people understand, but accountants would appreciate the underlying concepts. If necessary to use jargon, help the reader." | "When the price changes between deliveries, the system knows which cost left the shelf, the way your accountant needs it done." / "Profit for the period" / "Equipment wear, no cash paid out" / "What those cans cost you" / "find out what their goods cost them only when someone counts". Jargon kept once with a gloss: "Accountants call this a perpetual record." | **say the idea, not the term**; if a term must stay, gloss it in the same breath |
+| "Once you can see those two numbers, whether to grow, and by how much, becomes a decision you make with the figures in front of you." | Toffer: "ai slop." A simple point inflated with a nested clause and a flourish ("with the figures in front of you"). | "Once you can see those two numbers, you can decide whether to grow and by how much." | say it once, plainly; no closing flourish |
+| "Each person who handled her did their job well. Nobody was watching the whole thing." | Toffer: "handled her? sounds bad" and "kinda ai slop." Two staged declaratives, the second a reveal; "handled" reads as rough. | "Everyone she dealt with did their job, and nobody was watching the whole order." | two-beat reveal; say it in one sentence |
+| "None of it is in software, and you feel understood every time you walk in." | Toffer: "ai slop." Sentimental closer; "feel understood" is the feeling-word drop. | "She keeps all of it in her head, and that is why her regulars keep coming back." | sentimental closers; say the behaviour, not the feeling |
+| "The profit is real. Most of it is sitting in…" / "Written by the sale itself. Nobody encodes a second time, and nothing waits for the count." / "…need no extra work. They fall out of it." | Caught on the full pass after the line above: the same two-beat shape, three more times, in figure notes. | Joined into one plain sentence each. | two-beat reveal; full pass after every flag, the shape repeats |
+| Waterfall chart for "where the profit went"; a debit/credit journal for "one sale writes five lines" | Toffer: "this is weird… unnecessary graph" and "why are you listing debit and credit, it's confusing." Turning a table into a chart does not make it clearer, and borrowing the accountant's format brought the accountant's jargon with it. | Two bars, profit on paper against cash that came in, with one sentence on where the rest is. The sale as a plain five-line list. | **graph only when the shape says something the number cannot**; the reader's words, not the profession's format |
+| Pages shipped as text columns only | "Missing images and graphics that help understand the thing… readable for people who don't like reading, and scannable." A wall of good sentences is still a wall. | Added a diagram per idea (journey vs steps, the customer record, VAT split, break-even, operating cycle, screenshot bottleneck, GBB ladder) and mono section labels so the page scans. | every explanatory page needs a figure per idea; scannable first |
+
+### 2026-09-02 · 01bigfight raffle pages (`raffle/draw-day`, `for-auditors`)
+
+Toffer caught two in one message. Both were the same move: a closing line that
+restates the sentence before it in a tidier shape, standing in for the mechanism.
+
+| Written | Shape | Should have been |
+|---|---|---|
+| "…because choosing who counts after you have seen the result is choosing the result." | Chiasmus as an ender. Aphorism instead of the mechanism. | "Dropping a key-holder changes the winner, so if we could still do it at 4:05 we would be picking between several possible results." |
+| "…and a deadline nobody can meet is not a deadline." | Negative parallelism + quotable drop. | "Mark or Bits still has to open the payment, match it to an order and issue the ticket, so the advertised deadline sits three hours ahead of the cut-off." |
+| "Every step either happens at a fixed time or it does not happen at all." | Binary drop in a hero. Caught on the same sweep, not flagged by Toffer. | "Every time below was set before the draw, and none of them moves on the day." |
+| "…demonstrates the list did not change in between, rather than asserting it." | Demonstrates-not-asserts flourish. | "So if the value published in the morning still matches the file you download in the afternoon, you have established the list is the same one." |
+
+**Tell:** the paragraph already explained the thing, then a final sentence arrives
+to say it again more neatly. If the last sentence could be lifted out and printed
+on a poster, it is the tic. Cut it and check nothing was lost — usually nothing was,
+because the mechanism was in the sentence above it.
+
 ### 2026-08-31 · workshop library, seven-shapes page (`w/lib`, encrypted payload)
 
 Written *after* reading the style guide and this log, and it still shipped nine
@@ -91,3 +125,21 @@ slop shapes. Reading the guide first is necessary and not sufficient.
 
 - "Too American" / over-clever chat pill options were replaced with the original simpler, Filipino-aware choices. Don't "improve" the tone away from how Toffer actually talks.
 - Three-item lists, cause-effect chains, and solution lists are structural AI tells Toffer flags on sight.
+
+### 2026-11-03 · Team offer page (`/team`, homepage tab + row)
+
+| Shipped | Why it's slop | Fixed to | Rule it broke |
+|---|---|---|---|
+| "Still runs when you are out." (tagline, h1, homepage h3, row) | "runs" is the AI verb for a business; Toffer flagged it on sight. Also "the day runs the same", "run by people", "Tell us who runs what". | "Your staff can decide without you." / "so the customer gets an answer while you are away" / "staffed by people" / "Tell us who decides what." | say the concrete thing the business does |
+| "Every decision that only you can make is a reason the business stops when you leave." | Aphorism standing in for the scene. | "Every decision only you can make is a customer waiting while someone finds you." | cut quotables; put the reader in the room |
+| "the record that says they are allowed to, and the record that shows you what they decided" | Rhythmic parallel ("the record that… the record that"). | "a written note that they are allowed to, and a way for you to see what they decided" | no rhythmic parallels |
+| "The note writes itself at the end of the shift." / "The end of every shift writes a note" | Anthropomorphic cute: shifts and notes do not write. | "Ana writes the note at the end of her shift." / "the person on duty writes a note" | name who does the thing |
+| "since a skill only one person holds leaves with that person" | Aphorism drop. | "so the skill stays in the business when they resign" | cut quotables |
+| "and the answer is a number you watch" | Quotable closer. | "and keeps the answers month by month" | end on the fact |
+| "with you pressing the button" | Cutesy ending. | "You approve each move." | plain |
+| "Trusting staff with money is the part owners put off longest." | Sweeping claim nobody measured. | "Most owners keep the money decisions for themselves long after the staff could handle them." | state what is observable |
+| "hand over one notch at a time … earn the next notch" | Metaphor used twice for charm. | "hand over one task at a time … until the next stage" | one plain word over a repeated metaphor |
+| "gets a teach-back on Friday" | Jargon. | "Pia teaches Ben the order form on Friday" | plain words |
+| "stage by stage" (row line) | Rhythmic filler. | cut | no rhythm for its own sake |
+| "a referral, one interview, and a feeling" / "what happened, what they did not know, what they need" / "what happened, what we think caused it, what changes" / "hires…, keeps the day on one screen, and hands decisions over" (Team v2 draft) | Four three-item lists in one page, written minutes after re-reading the ban. The triplet is the slop even when every item is real. | "a referral and a feeling" / "what happened, and what they need for tomorrow" / "what happened and what changes" / "hires with both sides choosing, and hands decisions over one stage at a time" | three-item-list tell |
+| "and give them room to decide without waiting for you." (flagged by Toffer 2026-11-03; source not found in the repo, the functions, or the session) | "Give them room to…" is the coach-to-owner cliché, and "without waiting for you" is a negative payoff tail bolted on for rhythm. | Say the mechanism: "a stage per task says what each person can decide, and you see what they decided." | no coaching clichés; say the mechanism, not the mood |

@@ -20,6 +20,16 @@ Submissions". Canonical impl: ~/Documents/2026/Claude/Projects/piandre-www/docs/
 
 > **Status (2026-06-13):** No public browser-side anonymous INSERT to Supabase
 > exists today. Contact forms (`index.html`, `privacy.html`) use Netlify Forms;
-> `/cpd` uses localStorage only; the only Supabase writes are admin-authenticated
+> `/cpd` uses localStorage only; the offer pages (`/crm`, `/sufficiency`, `/ecommerce`, added
+> 2026-11-02) use Netlify Forms (`offer-lead`) plus the `submit-lead` function (Telegram/ops ping,
+> no database write from the browser); the only Supabase writes are admin-authenticated
 > (`admin/articles/edit.html`, behind login). This block becomes a live blocker
 > the moment any public form is wired to insert into Supabase with the anon key.
+
+## Verification (non-negotiable)
+
+After changing a page or function, **load the real thing and look at it**. A syntax check is
+not a smoke test: a scope bug passes `node --check` and still throws on every request. A layout
+that fits numerically can still be visibly wrong. Fetch the deployed URL, screenshot it, view
+the screenshot, and invoke functions against real data including the empty case. Clean up test
+rows afterwards and say what you verified and how. See `~/.claude/CLAUDE.md`.

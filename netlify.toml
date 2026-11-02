@@ -108,6 +108,17 @@
   to = "/aios"
   status = 301
 
+# the inventory page was briefly /sufficiency while in draft
+[[redirects]]
+  from = "/sufficiency"
+  to = "/inventory"
+  status = 301
+
+[[redirects]]
+  from = "/ecommerce"
+  to = "/crm"
+  status = 301
+
 [[redirects]]
   from = "/p/:slug"
   to = "/p/index.html"

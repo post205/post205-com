@@ -11,3 +11,4 @@ tmp/
 temp/
 tools/lib-src/
 tools/lib-verify-src/
+tools/offer-loops/out/
