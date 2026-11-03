@@ -156,3 +156,10 @@ slop shapes. Reading the guide first is necessary and not sufficient.
 | "it never becomes a camera on them" (/team) | Writerly metaphor where a plain action belongs. | "nobody uses it to watch them" | plain words |
 
 Left as is, on purpose: "Most hires here come through a referral and a feeling." (/team and homepage) is the same "here" opener, but it names one observable practice with no maxim after it. Flag it if it reads as the same tell.
+
+### 2026-11-04 · /team v3 "Ask" section
+
+| Shipped | Why it's slop | Fixed to | Rule it broke |
+|---|---|---|---|
+| "…your answer becomes the rule he works by. Then he moves up. When something goes wrong, it asks what changes, with no name in the headline. Google studied its own managers to prove that managers do not matter and found the opposite, and the best ones were coaches first. The questions a coach asks can be learned. The screen asks them, and after a few months you ask them yourself." | Flagged by Toffer. Writerly tails ("the rule he works by", "no name in the headline"), a research drop used as authority, an aphorism ("The questions a coach asks can be learned."), and a quotable promise as the closer. The mechanism was never shown. | "You approve Ben’s third discount in a row. Before the screen moves him up, it asks: what does Ben need to know to decide the next one himself? You type: regulars get up to 10%. Ben sees that line the next time a regular asks. When something goes wrong, the screen asks what happened and what changes. It does not ask who. Those are the questions a good manager asks, and most owners were never shown them." | show the scene, not the lesson; cut quotables; no closer that promises |
+| "A board of your people and their tasks, with how far each one has been handed over, and a count of how many things came to you this week." (/team intro) | Toffer: "clear is not complex and not vague." A noun pile with three prepositional phrases. | "One board shows who on your team can do what without you. One number shows how many things still came to you this week." | one idea per sentence, with a verb |
