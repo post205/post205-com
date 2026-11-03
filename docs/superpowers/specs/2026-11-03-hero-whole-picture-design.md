@@ -1,32 +1,37 @@
-# Hero right side: "three streams become one picture"
+# Hero right side: one week, three layers, one cursor
 
-Approved by Toffer 2026-11-03 ("go"). Goal in his words: show that a working workflow does more
-than being efficient. It lets you see things as a whole and gives you a lens to think critically
+Approved by Toffer 2026-11-03. Goal in his words: show that a working workflow does more than
+being efficient. It lets you see things as a whole and gives you a lens to think critically
 about the business.
 
-## Placement
-- `index.html` hero only. From 900px up the hero inner becomes two columns: copy left as today,
-  a canvas (`#wholeCv`, logical 520x400) right, above the fade. Under 900px it sits below the
-  Talk to us line, shorter, or is hidden if it crowds the fold.
-- Same engine rules as the hidden 205: one canvas, one rAF loop at ~30fps, paused off screen and
-  when the tab is hidden, DPR capped, a single static settled frame under reduced motion.
+Version 1 ("three streams become one picture": record cards settling into three columns, one
+sale travelling across, then an owner's thought) was built, reviewed and rejected the same day:
+"it doesn't make sense". The columns were a list, not a whole, and the closing thought was not
+something the picture had shown. Rule: the insight must be visible on screen before it is said.
 
-## Loop (about 14 s), then restart with the next owner's thought
-1. Scattered (0–4 s): nine small record cards drift in from three sides, tilted, unconnected.
-   Three customer cards, three stock cards, three team cards.
-2. Settle (4–7 s): cards slide into three labelled columns and square up. Thin lines draw
-   between tiles that belong together.
-3. One sale rings through (7–10 s): a pulse leaves the customer tile, travels to the stock tile
-   (count drops by one), then to the staff tile (records who sold it).
-4. The lens (10–13 s): a soft circle of light settles on the connection and one owner's thought
-   appears beside it. Then cards loosen back to drifting and the loop restarts.
+## Placement
+- `index.html` hero only. From 900px up the hero inner is two columns: copy left, a canvas
+  (`#wholeCv`, logical 520x400) right. Hidden under 900px (labels do not survive phone scale).
+- Same engine rules as the hidden 205: one canvas, one rAF loop at ~30fps, paused off screen and
+  when the tab is hidden, DPR capped, a single still frame under reduced motion.
+
+## Loop (14 s)
+1. 0–3.3 s: three layers draw one at a time, each on its own slightly shifted axis: customer
+   visits as dots per day (two on Thursday afternoon are hollow), the Milo stock level as a step
+   line (10 on Monday, 0 by Thursday, delivery Friday), who was on shift as bars (Ben alone on
+   Thursday).
+2. 3.6–4.8 s: the layers snap onto one week axis; day labels and gridlines appear.
+3. 5–8.8 s: a cursor with a soft lens of light sweeps Monday to Sunday, comes back and stops on
+   Thursday. Hovering the canvas moves the cursor yourself.
+4. On Thursday: the three facts light ("left with nothing", "out of stock", "alone"), then
+   WHAT YOU SEE: "Thursday: the Milo was out, and two suki left with nothing." and WHAT YOU
+   ASK: one of three rotating questions. 13–13.8 s fade, restart.
 
 ## Copy rules
-Owner's thoughts in Toffer's voice: plain, one fact each, no counting, no triplets, no "runs".
-
-## Out of scope
-No video, no library, no change to demo tabs or offer pages.
+Plain, one fact per line, no counting, no triplets, no "runs". The SEE line names only what the
+picture shows.
 
 ## Verification
-Screenshots at 390 / 1280 / 1920 at each beat (via a `?whole=<ms>` seek hook), inline scripts
-syntax-checked, zero page errors, draft deploy before production.
+Screenshots at 1280 and 1920 at each beat (via `/?whole=<ms>`), the real loop screenshotted
+running, 390 confirms the canvas is hidden with no overflow, inline scripts syntax-checked,
+zero page errors, draft deploy before production.

@@ -1048,7 +1048,7 @@
       .hero-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(420px, 520px); align-items: center; column-gap: 40px; }
       .hero-whole { margin: 0; justify-self: end; }
     }
-    @media (max-width: 899px) { .hero-whole { max-width: 440px; margin-top: 36px; } }
+    @media (max-width: 899px) { .hero-whole { display: none; } }
     .nowrap { white-space: nowrap; }
     /* ===== the three names as badges: squircle icon + wordmark, one lockup everywhere ===== */
     .os { display: inline-flex; align-items: center; gap: 9px; vertical-align: middle; }
@@ -2809,38 +2809,32 @@
     kick();
   })();
 
-  /* ── the whole picture: loose records → one connected screen → one sale → the lens ── */
+  /* ── the whole picture: one week, three layers, one cursor ─────────────────
+     Each layer alone is just data. Stacked on the same week they line up, and a
+     cursor (the lens) stops where they do: Thursday, the Milo is out, two suki
+     leave with nothing, Ben is alone on shift. The thought is on screen before
+     it is said. Hover moves the cursor yourself. */
   (function whole() {
     var cv = document.getElementById('wholeCv');
     if (!cv || !cv.getContext) return;
     var host = cv.parentNode, ctx = cv.getContext('2d');
-    var LW = 520, LH = 400;                          /* logical stage */
-    var TEAL = '#3BD1D3', INK = '#f0f0f2', DIM = '#9adedf', LINE = 'rgba(59,209,211,';
+    var LW = 520, LH = 400;
+    var TEAL = '#3BD1D3', INK = '#f0f0f2', DIM = '#9adedf', MUTE = 'rgba(154,222,223,.55)';
+    var DAYS = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'];
+    var X0 = 44, DW = 66, X1 = X0 + DW * 7;         /* the week axis */
+    var dayX = function (d, t) { return X0 + d * DW + (t || 0) * DW; };
+    var BAND = [{ y: 44, h: 78, label: 'CUSTOMERS' }, { y: 132, h: 84, label: 'INVENTORY · MILO 1KG' }, { y: 226, h: 76, label: 'TEAM' }];
+    var THU = 3;
 
-    /* nine records: scattered pose (sx, sy, rot, from) and settled column slot */
-    var CARD_W = 158, CARD_H = 54, COL_X = [8, 181, 354], ROW_Y = [92, 164, 236];
-    var COLS = ['CUSTOMERS', 'INVENTORY', 'TEAM'];
-    var C = [
-      { col: 0, row: 0, a: 'Aling Nena', b: 'last visit · Friday', sx: 20, sy: 30, rot: -9 },
-      { col: 0, row: 1, a: 'Marco', b: 'suki since 2024', sx: 200, sy: 12, rot: 6 },
-      { col: 0, row: 2, a: 'Tita Bing', b: 'asked the price', sx: 40, sy: 300, rot: 11 },
-      { col: 1, row: 0, a: 'Milo 1kg', b: '12 left', sx: 330, sy: 44, rot: -5 },
-      { col: 1, row: 1, a: 'Rice 25kg', b: '4 sacks', sx: 190, sy: 330, rot: 8 },
-      { col: 1, row: 2, a: 'Cooking oil', b: 'enough till Friday', sx: 110, sy: 172, rot: -12 },
-      { col: 2, row: 0, a: 'Ana', b: 'stage 3 · payments', sx: 345, sy: 186, rot: 7 },
-      { col: 2, row: 1, a: 'Ben', b: 'stage 2 · discount', sx: 250, sy: 112, rot: -8 },
-      { col: 2, row: 2, a: 'Pia', b: 'shift · 8 to 5', sx: 335, sy: 302, rot: 10 }
-    ];
-    /* lines between records that belong together; the sale travels the first two */
-    var LINKS = [[0, 3], [3, 6], [1, 4], [4, 7], [2, 5]];
-    var THOUGHTS = [
-      'Aling Nena buys less since the price went up.',
-      'The Milo gets low the week before payday.',
-      'Most repeat orders go through Ana.',
-      'The suki who stopped coming all bought the same item.'
-    ];
+    /* visits: day, time of day, ok = bought something; the two on Thursday afternoon did not */
+    var VISITS = [[0, .2], [0, .5], [0, .8], [1, .3], [1, .7], [2, .15], [2, .5], [2, .85], [3, .2], [3, .4], [3, .6, 0], [3, .78, 0], [4, .3], [4, .6], [4, .85], [5, .15], [5, .4], [5, .65], [5, .9], [6, .5]];
+    /* stock of Milo through the week: level after each change, as [day, t, level]; 10 on Monday, out by Thursday, delivery Friday */
+    var STOCK = [[0, 0, 10], [0, .2, 9], [0, .5, 8], [0, .8, 7], [1, .3, 6], [1, .7, 5], [2, .15, 4], [2, .5, 3], [2, .85, 2], [3, .2, 1], [3, .4, 0], [4, .1, 12], [4, .3, 11], [4, .6, 10], [4, .85, 9], [5, .15, 8], [5, .4, 7], [5, .65, 6], [5, .9, 5], [6, .5, 4]];
+    var SHIFTS = [['Ana', 'Pia'], ['Ana', 'Ben'], ['Pia', 'Ben'], ['Ben'], ['Ana', 'Pia'], ['Ana', 'Ben', 'Pia'], ['Pia']];
+    var SEE = 'Thursday: the Milo was out, and two suki left with nothing.';
+    var ASK = ['Does Ben get to reorder, or do we order on Wednesday?', 'Is it the same every payday week?', 'Who was on last Thursday, and did it happen then too?'];
     var LOOP = 14000;
-    var seek = /[?&]whole=(\d+)/.exec(location.search);     /* test hook: freeze at a time */
+    var seek = /[?&]whole=(\d+)/.exec(location.search);      /* test hook: freeze at a time */
     var SEEK = seek ? +seek[1] : -1;
 
     var W = 0, H = 0, S = 1, ox = 0, oy = 0;
@@ -2852,8 +2846,9 @@
     }
     size();
 
-    var ease = function (t) { t = t < 0 ? 0 : t > 1 ? 1 : t; return 1 - Math.pow(1 - t, 3); };
-    var ioe = function (t) { t = t < 0 ? 0 : t > 1 ? 1 : t; return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+    var cl = function (t) { return t < 0 ? 0 : t > 1 ? 1 : t; };
+    var ease = function (t) { t = cl(t); return 1 - Math.pow(1 - t, 3); };
+    var ioe = function (t) { t = cl(t); return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
     var seg = function (ms, a, b) { return (ms - a) / (b - a); };
     var lerp = function (a, b, t) { return a + (b - a) * t; };
 
@@ -2863,134 +2858,158 @@
     }, { passive: true });
     cv.addEventListener('pointerleave', function () { px = py = -1e4; });
 
-    function cardPose(i, ms) {
-      var c = C[i], tx = COL_X[c.col], ty = ROW_Y[c.row];
-      var drift = 0.6 + 0.4 * Math.sin(ms / 900 + i * 1.7);
-      var sx = c.sx + Math.sin(ms / 1300 + i) * 10, sy = c.sy + Math.cos(ms / 1100 + i * 0.6) * 8;
-      var k;                                         /* 0 = scattered, 1 = settled */
-      if (ms < 4000) k = 0;
-      else if (ms < 7000) k = ioe(seg(ms, 4000, 6400) - i * 0.03);
-      else if (ms < 13000) k = 1;
-      else k = 1 - ioe(seg(ms, 13000, 14000));
-      if (ms < 1200 && ms < 4000) {                   /* drift in from off-stage */
-        var ent = ease(seg(ms, 100 + i * 90, 1100 + i * 90));
-        sx = lerp(sx + (c.sx < LW / 2 ? -160 : 160), sx, ent);
-        sy = lerp(sy + (c.sy < LH / 2 ? -80 : 120), sy, ent);
-      }
-      return { x: lerp(sx, tx, k), y: lerp(sy, ty, k), rot: lerp(c.rot, 0, k) * Math.PI / 180, k: k, drift: drift };
-    }
-    function center(pose) { return [pose.x + CARD_W / 2, pose.y + CARD_H / 2]; }
-
-    function draw(ms) {
+    var loopN = 0, thuSince = -1;
+    function draw(ms, now) {
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
       ctx.clearRect(0, 0, W, H);
       ctx.translate(ox, oy); ctx.scale(S, S);
-      var poses = C.map(function (_, i) { return cardPose(i, ms); });
-      var settled = poses[0].k;
-      var thought = THOUGHTS[loopN % THOUGHTS.length];
+      ctx.textBaseline = 'alphabetic';
 
-      /* column labels: fade in as the cards settle */
-      var la = Math.max(0, settled * 0.9 - (ms > 13000 ? seg(ms, 13000, 13600) : 0));
-      if (la > 0) {
-        ctx.globalAlpha = la; ctx.fillStyle = DIM; ctx.font = '600 10px ui-monospace, Menlo, monospace';
-        ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
-        for (var j = 0; j < 3; j++) { ctx.fillText(COLS[j], COL_X[j] + 2, 76); }
-        var lsp = 0.14; /* letterspacing fallback: none in canvas, keep it plain */
+      /* beats */
+      var inL = [ease(seg(ms, 0, 1100)), ease(seg(ms, 1100, 2200)), ease(seg(ms, 2200, 3300))];   /* each layer draws alone */
+      var stack = ms < 3600 ? 0 : ioe(seg(ms, 3600, 4800));                                        /* then they line up on one week */
+      var out = ms < 13000 ? 0 : ease(seg(ms, 13000, 13800));
+      var fade = 1 - out;
+      /* the layers start on their own axes (each report has its own page), then snap onto one */
+      var shift = [lerp(-26, 0, stack), lerp(34, 0, stack), lerp(-14, 0, stack)];
+
+      /* the cursor: sweeps once across the week, comes back and stops on Thursday; hover takes over */
+      var cx = -1, auto = true;
+      if (px > X0 - 10 && px < X1 + 10 && py > 20 && py < 320 && ms > 4800) { cx = Math.max(X0, Math.min(X1, px)); auto = false; }
+      else if (ms >= 5000 && ms < 7600) cx = lerp(X0, X1, ioe(seg(ms, 5000, 7600)));
+      else if (ms >= 7600 && ms < 8800) cx = lerp(X1, dayX(THU, .5), ioe(seg(ms, 7600, 8800)));
+      else if (ms >= 8800) cx = dayX(THU, .5);
+      var atThu = cx >= dayX(THU) && cx < dayX(THU + 1) && stack >= 1;
+      if (atThu) { if (thuSince < 0) thuSince = now; } else thuSince = -1;
+      var hi = atThu ? ease((now - thuSince) / 600) : 0;                                           /* the three facts light up */
+
+      ctx.globalAlpha = fade;
+
+      /* day axis: appears as the layers stack */
+      ctx.font = '600 10px ui-monospace, Menlo, monospace'; ctx.textAlign = 'center';
+      for (var d = 0; d < 7; d++) {
+        var xd = dayX(d);
+        ctx.globalAlpha = fade * stack * (d === THU && hi > 0 ? 1 : 0.7);
+        ctx.fillStyle = d === THU && hi > 0 ? TEAL : DIM;
+        ctx.fillText(DAYS[d], xd + DW / 2, 26);
+        ctx.fillStyle = 'rgba(154,222,223,' + 0.10 * stack + ')';
+        ctx.fillRect(xd, 34, 1, 274);
+      }
+      ctx.fillStyle = 'rgba(154,222,223,' + 0.10 * stack + ')'; ctx.fillRect(X1, 34, 1, 274);
+
+      /* Thursday column glows when the lens is on it */
+      if (hi > 0) {
+        var g = ctx.createLinearGradient(0, 34, 0, 308);
+        g.addColorStop(0, 'rgba(59,209,211,' + 0.10 * hi + ')'); g.addColorStop(1, 'rgba(59,209,211,' + 0.02 * hi + ')');
+        ctx.globalAlpha = fade; ctx.fillStyle = g; ctx.fillRect(dayX(THU), 34, DW, 274);
       }
 
-      /* links: draw on between 5.6 s and 7 s, fade at the end */
-      var ld = ms < 5600 ? 0 : ms < 7000 ? ease(seg(ms, 5600, 7000)) : ms < 13000 ? 1 : 1 - ease(seg(ms, 13000, 13500));
-      if (ld > 0) {
-        ctx.lineWidth = 1;
-        LINKS.forEach(function (L, n) {
-          var a = center(poses[L[0]]), b = center(poses[L[1]]);
-          var d = Math.max(0, Math.min(1, ld * 1.3 - n * 0.08));
-          ctx.strokeStyle = LINE + (0.28 * ld) + ')';
-          ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(lerp(a[0], b[0], d), lerp(a[1], b[1], d)); ctx.stroke();
-        });
-      }
-
-      /* the sale: pulse at Aling Nena, travels to Milo, then to Ana */
-      var sale = ms >= 7000 && ms < 10400;
-      var hot = {};                                   /* card index → 0..1 glow */
-      var dot = null;
-      if (sale) {
-        var p0 = center(poses[0]), p3 = center(poses[3]), p6 = center(poses[6]);
-        if (ms < 7600) { hot[0] = Math.sin(seg(ms, 7000, 7600) * Math.PI); }
-        else if (ms < 8400) { var u = ease(seg(ms, 7600, 8400)); dot = [lerp(p0[0], p3[0], u), lerp(p0[1], p3[1], u)]; hot[0] = 1 - u; }
-        else if (ms < 9000) { hot[3] = Math.sin(seg(ms, 8400, 9000) * Math.PI); }
-        else if (ms < 9800) { var v = ease(seg(ms, 9000, 9800)); dot = [lerp(p3[0], p6[0], v), lerp(p3[1], p6[1], v)]; }
-        else { hot[6] = Math.sin(seg(ms, 9800, 10400) * Math.PI); }
-      }
-      var milo = ms >= 8700 && ms < 13000 ? '11 left' : C[3].b;
-      var anaB = ms >= 10100 && ms < 13000 ? 'stage 3 · sold it' : C[6].b;
-      var nenaB = ms >= 7300 && ms < 13000 ? 'bought today' : C[0].b;
-
-      /* the lens: a soft light on the connected trio, and the owner's thought */
-      var lens = ms < 10400 ? 0 : ms < 11200 ? ease(seg(ms, 10400, 11200)) : ms < 13000 ? 1 : 1 - ease(seg(ms, 13000, 13600));
-      if (lens > 0) {
-        var lc = [(COL_X[0] + COL_X[2] + CARD_W) / 2, ROW_Y[0] + CARD_H / 2];
-        var g = ctx.createRadialGradient(lc[0], lc[1], 6, lc[0], lc[1], 116);   /* fades to nothing before the canvas edge */
-        g.addColorStop(0, 'rgba(59,209,211,' + 0.17 * lens + ')'); g.addColorStop(0.55, 'rgba(59,209,211,' + 0.05 * lens + ')'); g.addColorStop(1, 'rgba(59,209,211,0)');
-        ctx.fillStyle = g; ctx.fillRect(-20, -20, LW + 40, LH + 40);
-      }
-
-      /* cards */
-      poses.forEach(function (p, i) {
-        var c = C[i];
-        var hov = px > p.x && px < p.x + CARD_W && py > p.y && py < p.y + CARD_H ? 1 : 0;
-        var glow = (hot[i] || 0) + hov * 0.5;
-        var alpha = 0.55 + 0.45 * p.k;
-        if (ms < 1100 + i * 90) alpha *= ease(seg(ms, 100 + i * 90, 1100 + i * 90));
-        ctx.save();
-        ctx.translate(p.x + CARD_W / 2, p.y + CARD_H / 2); ctx.rotate(p.rot); ctx.translate(-CARD_W / 2, -CARD_H / 2);
-        ctx.globalAlpha = alpha;
-        ctx.fillStyle = 'rgba(15,20,22,' + (0.7 + 0.3 * p.k) + ')';
-        ctx.strokeStyle = glow > 0 ? TEAL : 'rgba(154,222,223,' + (0.28 + 0.3 * p.k) + ')';
-        ctx.lineWidth = 1 + glow;
-        rr(ctx, 0.5, 0.5, CARD_W - 1, CARD_H - 1, 6); ctx.fill(); ctx.stroke();
-        if (glow > 0) { ctx.globalAlpha = alpha * 0.18 * glow; ctx.fillStyle = TEAL; rr(ctx, 0.5, 0.5, CARD_W - 1, CARD_H - 1, 6); ctx.fill(); ctx.globalAlpha = alpha; }
-        /* a small tag square in the column's position, like the icon badge */
-        ctx.fillStyle = c.col === 0 ? TEAL : c.col === 1 ? DIM : INK; ctx.globalAlpha = alpha * (0.5 + 0.5 * p.k);
-        rr(ctx, 12, 14, 8, 8, 2); ctx.fill(); ctx.globalAlpha = alpha;
-        ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
-        ctx.fillStyle = INK; ctx.font = '600 13px system-ui, -apple-system, sans-serif';
-        ctx.fillText(c.a, 28, 22);
-        ctx.fillStyle = glow > 0.2 ? TEAL : DIM; ctx.font = '11px ui-monospace, Menlo, monospace';
-        ctx.fillText(i === 3 ? milo : i === 6 ? anaB : i === 0 ? nenaB : c.b, 28, 41);
-        ctx.restore();
+      /* band labels */
+      ctx.textAlign = 'left'; ctx.font = '600 9px ui-monospace, Menlo, monospace';
+      BAND.forEach(function (b, i) {
+        ctx.globalAlpha = fade * inL[i] * 0.85; ctx.fillStyle = DIM;
+        ctx.fillText(b.label, X0 + shift[i], b.y + 10);
+        ctx.fillStyle = 'rgba(154,222,223,' + 0.14 * inL[i] + ')';
+        ctx.fillRect(X0 + shift[i], b.y + b.h, DW * 7, 1);
       });
 
-      /* the travelling sale */
-      if (dot) {
-        ctx.globalAlpha = 1; ctx.fillStyle = TEAL;
-        ctx.beginPath(); ctx.arc(dot[0], dot[1], 4, 0, Math.PI * 2); ctx.fill();
-        ctx.globalAlpha = 0.35; ctx.beginPath(); ctx.arc(dot[0], dot[1], 9, 0, Math.PI * 2); ctx.fill();
+      /* layer 1: visits as dots along each day; the two that left with nothing are hollow */
+      var b0 = BAND[0], yv = b0.y + 46;
+      VISITS.forEach(function (v, i) {
+        var k = ease(seg(inL[0] * VISITS.length, i, i + 1.5)); if (k <= 0) return;
+        var ok = v[2] !== 0, x = dayX(v[0], v[1]) + shift[0];
+        var lit = !ok && hi > 0;
+        ctx.globalAlpha = fade * (ok ? 0.85 : 1) * k;
+        ctx.beginPath(); ctx.arc(x, yv + (ok ? 0 : -8), lit ? 5.5 : 4.5, 0, Math.PI * 2);
+        if (ok) { ctx.fillStyle = TEAL; ctx.fill(); }
+        else { ctx.strokeStyle = lit ? INK : TEAL; ctx.lineWidth = 1.5; ctx.stroke(); }
+      });
+      if (hi > 0) {
+        ctx.globalAlpha = fade * hi; ctx.fillStyle = INK; ctx.font = '600 10px system-ui, -apple-system, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('left with nothing', dayX(THU, .5), yv - 22);
       }
 
-      /* the owner's thought: types out under the tiles while the lens is on */
-      if (lens > 0) {
-        var tt = ms < 11000 ? 0 : Math.min(1, seg(ms, 11000, 12300));
-        var shown = thought.slice(0, Math.floor(tt * thought.length));
-        ctx.globalAlpha = lens; ctx.textAlign = 'left';
-        ctx.fillStyle = DIM; ctx.font = '600 10px ui-monospace, Menlo, monospace';
-        ctx.fillText('WHAT YOU CAN SEE NOW', COL_X[0] + 2, 326);
-        ctx.fillStyle = INK; ctx.font = '500 17px system-ui, -apple-system, sans-serif';
-        ctx.fillText(shown, COL_X[0] + 2, 352);
-        if (tt < 1 && Math.floor(ms / 400) % 2 === 0) { var tw = ctx.measureText(shown).width; ctx.fillStyle = TEAL; ctx.fillRect(COL_X[0] + 4 + tw, 338, 2, 17); }
+      /* layer 2: the Milo level through the week as a step line; the zero stretch is the problem */
+      var b1 = BAND[1], yTop = b1.y + 16, yBot = b1.y + b1.h - 6;
+      var yl = function (lv) { return yBot - (lv / 12) * (yBot - yTop); };
+      var segs = STOCK.length - 1, reach = inL[1] * segs;
+      ctx.globalAlpha = fade * (inL[1] > 0 ? 1 : 0); ctx.lineWidth = 1.5; ctx.strokeStyle = TEAL; ctx.lineJoin = 'round';
+      ctx.beginPath();
+      for (var j = 0; j < STOCK.length; j++) {
+        var k2 = cl(reach - j); if (k2 <= 0) break;
+        var pt = STOCK[j], x2 = dayX(pt[0], pt[1]) + shift[1], y2 = yl(pt[2]);
+        if (j === 0) { ctx.moveTo(x2, y2); continue; }
+        var prev = STOCK[j - 1], xp = dayX(prev[0], prev[1]) + shift[1], yp = yl(prev[2]);
+        var xe = lerp(xp, x2, k2);
+        ctx.lineTo(xe, yp);                                                                        /* hold the level… */
+        if (k2 >= 1) ctx.lineTo(x2, y2);                                                           /* …then step */
+      }
+      ctx.stroke();
+      /* the empty stretch, Thursday 0 to Friday delivery */
+      if (reach >= 11) {
+        var xz0 = dayX(3, .4) + shift[1], xz1 = dayX(4, .1) + shift[1];
+        ctx.strokeStyle = hi > 0 ? INK : TEAL; ctx.lineWidth = hi > 0 ? 3 : 1.5;
+        ctx.beginPath(); ctx.moveTo(xz0, yl(0)); ctx.lineTo(xz1, yl(0)); ctx.stroke();
+        if (hi > 0) {
+          ctx.globalAlpha = fade * hi; ctx.fillStyle = INK; ctx.font = '600 10px system-ui, -apple-system, sans-serif'; ctx.textAlign = 'right';
+          ctx.fillText('out of stock', xz1 - 4, yl(0) - 14);
+        }
+      }
+      ctx.globalAlpha = fade * inL[1] * 0.6; ctx.fillStyle = DIM; ctx.font = '9px ui-monospace, Menlo, monospace'; ctx.textAlign = 'right';
+      ctx.fillText('12', X0 - 6 + shift[1], yTop + 3); ctx.fillText('0', X0 - 6 + shift[1], yBot + 3);
+
+      /* layer 3: who was on shift each day, one bar per person */
+      var b2 = BAND[2];
+      for (var d2 = 0; d2 < 7; d2++) {
+        var k3 = ease(seg(inL[2] * 7, d2, d2 + 1.4)); if (k3 <= 0) continue;
+        var names = SHIFTS[d2], alone = names.length === 1;
+        for (var n = 0; n < names.length; n++) {
+          var bx = dayX(d2) + 5 + shift[2], by = b2.y + 18 + n * 17, bw = (DW - 10) * k3;
+          var litB = alone && d2 === THU && hi > 0;
+          ctx.globalAlpha = fade * k3 * (litB ? 1 : 0.8);
+          ctx.fillStyle = litB ? 'rgba(240,240,242,.18)' : 'rgba(59,209,211,.14)';
+          ctx.fillRect(bx, by, bw, 13);
+          ctx.fillStyle = litB ? INK : 'rgba(59,209,211,.55)'; ctx.fillRect(bx, by, 2, 13);
+          ctx.fillStyle = litB ? INK : DIM; ctx.font = (litB ? '600 ' : '') + '9px ui-monospace, Menlo, monospace'; ctx.textAlign = 'left';
+          ctx.fillText(names[n], bx + 7, by + 10);
+          if (litB) { ctx.fillText('alone', bx + 7, by + 27); }
+        }
+      }
+
+      /* the cursor: a thin line and a soft lens of light */
+      if (cx > 0) {
+        var la = fade * (auto ? ease(seg(ms, 5000, 5400)) : 1);
+        var rg = ctx.createRadialGradient(cx, 170, 4, cx, 170, 110);
+        rg.addColorStop(0, 'rgba(59,209,211,' + 0.16 * la + ')'); rg.addColorStop(0.5, 'rgba(59,209,211,' + 0.04 * la + ')'); rg.addColorStop(1, 'rgba(59,209,211,0)');
+        ctx.globalAlpha = 1; ctx.fillStyle = rg; ctx.fillRect(cx - 110, 60, 220, 220);
+        ctx.globalAlpha = la * 0.9; ctx.fillStyle = TEAL; ctx.fillRect(cx - 0.5, 34, 1, 274);
+        ctx.beginPath(); ctx.arc(cx, 34, 3, 0, Math.PI * 2); ctx.fill();
+      }
+
+      /* what you see, then what you ask */
+      if (hi > 0) {
+        var since = now - thuSince;
+        var t1 = cl((since - 300) / 1500), t2 = cl((since - 2100) / 1300);
+        var ask = ASK[loopN % ASK.length];
+        ctx.textAlign = 'left';
+        ctx.globalAlpha = fade * hi; ctx.fillStyle = DIM; ctx.font = '600 10px ui-monospace, Menlo, monospace';
+        ctx.fillText('WHAT YOU SEE', X0, 330);
+        ctx.fillStyle = INK; ctx.font = '500 14px system-ui, -apple-system, sans-serif';
+        ctx.fillText(SEE.slice(0, Math.floor(t1 * SEE.length)), X0, 349);
+        if (t2 > 0) {
+          ctx.fillStyle = DIM; ctx.font = '600 10px ui-monospace, Menlo, monospace';
+          ctx.fillText('WHAT YOU ASK', X0, 374);
+          ctx.fillStyle = TEAL; ctx.font = '500 14px system-ui, -apple-system, sans-serif';
+          ctx.fillText(ask.slice(0, Math.floor(t2 * ask.length)), X0, 393);
+        }
       }
       ctx.globalAlpha = 1;
     }
-    function rr(c, x, y, w, h, r) {
-      c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r);
-      c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath();
-    }
 
-    var loopN = 0;
     if (REDUCE || SEEK >= 0) {                        /* one still frame */
-      draw(SEEK >= 0 ? SEEK : 12300);
-      if (SEEK < 0) return;
-      window.addEventListener('resize', function () { size(); draw(SEEK); });
+      var at = SEEK >= 0 ? SEEK : 12600;
+      thuSince = 0; draw(at, at >= 8800 ? 4000 : 0);
+      if (SEEK < 0) window.addEventListener('resize', function () { size(); thuSince = 0; draw(at, 4000); });
       return;
     }
     var visible = true, hidden = false, raf = 0, last = 0, t0 = performance.now();
@@ -3005,9 +3024,10 @@
       raf = requestAnimationFrame(loop);
       if (now - last < 33) return;
       last = now;
-      var ms = (now - t0) % LOOP, n = Math.floor((now - t0) / LOOP);
-      if (n !== loopN) loopN = n;
-      draw(ms);
+      if (W < 2 || host.offsetParent === null) return;   /* hidden on narrow screens */
+      var ms = (now - t0) % LOOP;
+      loopN = Math.floor((now - t0) / LOOP);
+      draw(ms, now);
     }
     kick();
   })();
