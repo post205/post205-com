@@ -21,7 +21,7 @@ something the picture had shown. Rule: the insight must be visible on screen bef
 3. Monday: Aling Nena did not come, the rice untouched, Ana off. Ask: rice, or Ana?
 4. Friday: the delivery came, nine still there on Sunday. Ask: ordered for which week's crowd?
 
-## Loop (14 s)
+## Loop (20 s)
 1. 0–3.3 s: three layers draw one at a time, each on its own slightly shifted axis: customer
    visits as dots per day (two on Thursday afternoon are hollow), the Milo stock level as a step
    line (10 on Monday, 0 by Thursday, delivery Friday), who was on shift as bars (Ben alone on
@@ -31,7 +31,7 @@ something the picture had shown. Rule: the insight must be visible on screen bef
    Thursday. Hovering the canvas moves the cursor yourself.
 4. On Thursday: the three facts light ("left with nothing", "out of stock", "alone"), then
    WHAT YOU SEE: "Thursday: the Milo was out, and two suki left with nothing." and WHAT YOU
-   ASK: one of three rotating questions. 13–13.8 s fade, restart.
+   ASK. The answer holds until 19 s, fades by 19.8 s, restart. Hovering pauses the loop's clock. The last answer stays on screen, dimmer, until the next one lands.
 
 ## Copy rules
 Plain, one fact per line, no counting, no triplets, no "runs". The SEE line names only what the

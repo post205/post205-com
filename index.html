@@ -2867,7 +2867,7 @@
         see: 'Friday: the delivery came, and most of it was still there on Sunday.',
         ask: 'Did we order for last week’s crowd, or this week’s?' }
     ];
-    var LOOP = 14000;
+    var LOOP = 20000;                               /* the answer holds about ten seconds; hovering pauses the clock */
     var seek = /[?&]whole=(\d+)/.exec(location.search);      /* test hook: freeze at a time */
     var SEEK = seek ? +seek[1] : -1;
     var caseQ = /[?&]case=(\d+)/.exec(location.search);
@@ -2894,7 +2894,7 @@
     }, { passive: true });
     cv.addEventListener('pointerleave', function () { px = py = -1e4; });
 
-    var loopN = 0, onSince = -1;
+    var loopN = 0, onSince = -1, lastSee = '', lastAsk = '';   /* the last answer stays up until the next one lands */
     function draw(ms, now) {
       var K = CASES[(CASE0 + loopN) % CASES.length];
       var stopX = dayX((K.span[0] + K.span[1] + 1) / 2);
@@ -2906,7 +2906,7 @@
       /* beats */
       var inL = [ease(seg(ms, 0, 1100)), ease(seg(ms, 1100, 2200)), ease(seg(ms, 2200, 3300))];   /* each layer draws alone */
       var stack = ms < 3600 ? 0 : ioe(seg(ms, 3600, 4800));                                        /* then they line up on one week */
-      var out = ms < 13000 ? 0 : ease(seg(ms, 13000, 13800));
+      var out = ms < 19000 ? 0 : ease(seg(ms, 19000, 19800));
       var fade = 1 - out;
       var shift = [lerp(-26, 0, stack), lerp(34, 0, stack), lerp(-14, 0, stack)];                  /* own axes first, then one */
 
@@ -3031,9 +3031,10 @@
       /* what you see, then what you ask */
       if (hi > 0) {
         var since = now - onSince;
-        var t1 = cl((since - 300) / 1500), t2 = cl((since - 2100) / 1300);
+        var t1 = cl((since - 300) / 800), t2 = cl((since - 1300) / 700);
+        if (t2 >= 1) { lastSee = K.see; lastAsk = K.ask; }
         ctx.textAlign = 'left';
-        ctx.globalAlpha = fade * hi; ctx.fillStyle = DIM; ctx.font = '600 10px ui-monospace, Menlo, monospace';
+        ctx.globalAlpha = hi; ctx.fillStyle = DIM; ctx.font = '600 10px ui-monospace, Menlo, monospace';
         ctx.fillText('WHAT YOU SEE', X0, 330);
         ctx.fillStyle = INK; ctx.font = '500 14px system-ui, -apple-system, sans-serif';
         ctx.fillText(K.see.slice(0, Math.floor(t1 * K.see.length)), X0, 349);
@@ -3043,6 +3044,12 @@
           ctx.fillStyle = TEAL; ctx.font = '500 14px system-ui, -apple-system, sans-serif';
           ctx.fillText(K.ask.slice(0, Math.floor(t2 * K.ask.length)), X0, 393);
         }
+      } else if (lastSee) {                           /* between answers the last one stays, a little quieter */
+        ctx.textAlign = 'left'; ctx.globalAlpha = 0.6;
+        ctx.fillStyle = DIM; ctx.font = '600 10px ui-monospace, Menlo, monospace';
+        ctx.fillText('WHAT YOU SEE', X0, 330); ctx.fillText('WHAT YOU ASK', X0, 374);
+        ctx.fillStyle = INK; ctx.font = '500 14px system-ui, -apple-system, sans-serif'; ctx.fillText(lastSee, X0, 349);
+        ctx.fillStyle = TEAL; ctx.fillText(lastAsk, X0, 393);
       }
       ctx.globalAlpha = 1;
     }
@@ -3053,7 +3060,7 @@
       if (SEEK < 0) window.addEventListener('resize', function () { size(); onSince = 0; draw(at, 4000); });
       return;
     }
-    var visible = true, hidden = false, raf = 0, last = 0, t0 = performance.now();
+    var visible = true, hidden = false, raf = 0, last = 0, vt = 0, lastNow = 0;   /* vt: the loop's own clock, stops while you hover */
     new IntersectionObserver(function (es) {
       es.forEach(function (en) { visible = en.isIntersecting; if (visible) kick(); });
     }, { threshold: 0 }).observe(host);
@@ -3066,8 +3073,11 @@
       if (now - last < 33) return;
       last = now;
       if (W < 2 || host.offsetParent === null) return;   /* hidden on narrow screens */
-      var ms = (now - t0) % LOOP;
-      loopN = Math.floor((now - t0) / LOOP);
+      var hovering = px > -1e3 && px > X0 - 40 && px < X1 + 40 && py > 0 && py < LH;
+      if (lastNow && !hovering) vt += Math.min(100, now - lastNow);
+      lastNow = now;
+      var ms = vt % LOOP;
+      loopN = Math.floor(vt / LOOP);
       draw(ms, now);
     }
     kick();
