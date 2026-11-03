@@ -1643,6 +1643,15 @@
     .hr-foot { font-family: ui-monospace, monospace; font-size: 10.5px; letter-spacing: .04em; color: var(--text-3); margin-top: 8px; line-height: 1.5; }
     @media (max-width: 640px) { .hr-top { grid-template-columns: repeat(2, 1fr); } .hr-top .sd-n.sd-small:nth-child(2) { border-right: 0; } .hr-top .sd-n.sd-small:nth-child(-n+2) { border-bottom: 1px solid var(--border); } .hr-t .m-hide { display: none; } .hr-nav { padding: 4px 4px 0; gap: 0; } .hr-nav button { font-size: 12px; padding: 8px 6px; } .hr-tag { white-space: normal; line-height: 1.3; } .hr-t { font-size: 12px; } .hr-t td { padding: 6px 4px; } .hr-pane { padding: 8px 8px 10px; } }
     @media (prefers-reduced-motion: reduce) { .hr-note.new, .hr-t tr.new td { animation: none; } }
+    .hr-board th { text-align: center; }
+    .hr-board th:first-child { text-align: left; }
+    .hr-board td.c { text-align: center; white-space: nowrap; padding: 8px 4px; }
+    .hr-board td.c .hr-stg { display: flex; justify-content: center; margin: 0 0 4px; }
+    .hr-board td.c .hr-stg i { width: 11px; height: 6px; }
+    .hr-board td.c.hl { background: rgba(14,154,157,.09); }
+    .hr-board .hr-w { font-family: ui-monospace, monospace; font-size: 9.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); }
+    .hr-board td.c.hl .hr-w { color: var(--accent-text); }
+    @media (max-width: 640px) { .hr-board { table-layout: fixed; } .hr-board th:first-child { width: 44px; } .hr-board th { font-size: 8.5px; letter-spacing: .06em; padding: 4px 2px; white-space: normal; } .hr-board td.c { white-space: normal; padding: 7px 2px; } .hr-board td.c .hr-stg i { width: 7px; height: 5px; } .hr-board .hr-w { display: block; font-size: 8.5px; letter-spacing: .02em; line-height: 1.25; } .hr-board .hr-tag { font-size: 8.5px; padding: 2px 3px; } }
     .tm-people .od-card b .off { font-family: ui-monospace, monospace; font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: var(--text-3); font-weight: 400; margin-left: 6px; }
     @media (max-width: 640px) { .od-body { grid-template-columns: 1fr; } .od-orders { border-right: none; border-bottom: 1px solid var(--border); min-height: 0; } }
     .sd-lines { scrollbar-width: thin; scrollbar-color: var(--border-2) transparent; }
@@ -1876,10 +1885,10 @@
     <div class="demo-panel" id="demo-team" role="tabpanel" hidden>
       <div class="demo-copy">
         <div class="demo-loop" aria-hidden="true"><video class="demo-loop-video" autoplay muted loop playsinline preload="metadata" poster="/video/offers/team.png" width="960" height="720"><source src="/video/offers/team.mp4" type="video/mp4"></video></div>
-        <h3>May kasama ka, and you like who you are with.</h3>
-        <div class="lp-built">The HR screens you already know, time record, leave, payroll, hiring, with one thing added: each person has a stage for each task, so Ana confirms a payment on her own while Ben’s discount waits for you.</div>
-        <div class="demo-os"><span class="os"><img class="os-ic" src="/images/os/team.png" width="512" height="512" alt="" decoding="async"><span class="os-n">Team</span></span><span class="os-sub">Your staff, from hiring to handover</span></div>
-        <p class="demo-real">Most hires here come through a referral and a feeling. The feeling is fine. The system writes down what the job is and what you value, so by regularization you can tell whether it worked, and the staff can tell whether they want to stay.</p>
+        <h3>Know who to trust with what.</h3>
+        <div class="lp-built">Every person down the side, every task across the top, and in each cell how far that task has been handed over, so Ana confirms a payment alone while Ben’s discount waits for you.</div>
+        <div class="demo-os"><span class="os"><img class="os-ic" src="/images/os/team.png" width="512" height="512" alt="" decoding="async"><span class="os-n">Team</span></span><span class="os-sub">Who can do what without you</span></div>
+        <p class="demo-real">The number above the board is how many things came to you this week. It goes down as cells move right, and at the end of the week the screen asks which of them someone else could have decided.</p>
         <a class="demo-more" href="/team">How we build the team system <span aria-hidden="true">&rarr;</span></a>
       </div>
       <div class="demo-stage-r">
@@ -1888,39 +1897,37 @@
             <div class="m-dot m-r"></div>
             <div class="m-dot m-y"></div>
             <div class="m-dot m-g"></div>
-            <div class="mock-url">today · the team</div>
+            <div class="mock-url">this week · the team</div>
           </div>
-<div class="sd" id="tdemo" aria-label="A working team screen with the tabs an HR system usually has: People, Time, Leave, Payroll, Hiring. Ana clocks in, confirms a payment without the owner, Ben’s discount waits for approval and an approval moves him up a stage, Pia’s day off is approved and her credits update, the cutoff closes into payslips, a candidate gets an offer, the shift note is written, and the monthly question is answered">
+<div class="sd" id="tdemo" aria-label="A working team screen. The board lists each person against each task with the stage that task has been handed over to: watches, asks you, you check the same day, you check weekly, alone. Ana confirms a payment alone, Ben’s discount waits for you and a third approval moves him up a stage, Pia closes the store and you check the same day, Mara is hired and starts every cell at watches, the monthly question is answered, and the week ends with a count of what came to you">
       <div class="hr">
         <div class="hr-nav" role="tablist" aria-label="Team screens">
-          <button type="button" class="on" data-pane="people">People</button>
+          <button type="button" class="on" data-pane="board">Board</button>
           <button type="button" data-pane="time">Time</button>
           <button type="button" data-pane="leave">Leave</button>
           <button type="button" data-pane="payroll">Payroll</button>
           <button type="button" data-pane="hiring">Hiring</button>
         </div>
         <div class="hr-top">
-          <div class="sd-n sd-small"><div class="sd-k">On shift</div><div class="sd-v"><b id="tOn">2</b></div></div>
+          <div class="sd-n sd-small"><div class="sd-k">Came to you this week</div><div class="sd-v"><b id="tAsk">11</b></div></div>
           <div class="sd-n sd-small"><div class="sd-k">Decided without you</div><div class="sd-v"><b id="tSelf">0</b></div></div>
           <div class="sd-n sd-small"><div class="sd-k">Waiting on you</div><div class="sd-v"><b id="tWait">0</b></div></div>
           <div class="sd-n sd-small"><div class="sd-k">Would say so</div><div class="sd-v"><b id="tSafe">–</b></div></div>
         </div>
-        <div class="hr-pane" data-pane="people"><table class="hr-t" id="hrPeople"></table><div class="hr-note" id="tNote">Shift note: nothing yet. Ana writes it at the end of her shift.</div></div>
+        <div class="hr-pane" data-pane="board"><table class="hr-t hr-board" id="hrBoard"></table><div class="hr-note" id="tNote"><b>The board.</b> Each cell is how far that task has been handed over. Nobody is scored.</div></div>
         <div class="hr-pane" data-pane="time" hidden><table class="hr-t" id="hrTime"></table><div class="hr-foot" id="hrTimeFoot"></div></div>
         <div class="hr-pane" data-pane="leave" hidden><table class="hr-t" id="hrLeave"></table><div class="hr-foot" id="hrLeaveFoot"></div></div>
         <div class="hr-pane" data-pane="payroll" hidden><table class="hr-t" id="hrPay"></table><div class="hr-foot" id="hrPayFoot"></div></div>
         <div class="hr-pane" data-pane="hiring" hidden><table class="hr-t" id="hrHire"></table><div class="hr-foot" id="hrHireFoot"></div></div>
       </div>
       <div class="sd-acts">
-        <button type="button" class="sd-btn" data-act="clockin">Ana clocks in</button>
         <button type="button" class="sd-btn" data-act="gcash">GCash payment comes in</button>
         <button type="button" class="sd-btn" data-act="discount">Customer asks Ben for a discount</button>
         <button type="button" class="sd-btn" data-act="approve">Approve</button>
-        <button type="button" class="sd-btn" data-act="leave">Pia asks for a day off</button>
-        <button type="button" class="sd-btn" data-act="payroll">Close the cutoff</button>
-        <button type="button" class="sd-btn" data-act="hire">Panel reasons are in</button>
-        <button type="button" class="sd-btn" data-act="shift">End of shift</button>
+        <button type="button" class="sd-btn" data-act="close">Pia closes the store</button>
+        <button type="button" class="sd-btn" data-act="hire">Mara is hired</button>
         <button type="button" class="sd-btn" data-act="ask">The monthly question</button>
+        <button type="button" class="sd-btn" data-act="week">End of the week</button>
         <button type="button" class="sd-reset" id="tReset">Reset</button>
       </div>
     </div>
@@ -1963,8 +1970,8 @@
         <a href="/team">
           <span class="offers-key"><span class="os"><img class="os-ic" src="/images/os/team.png" width="512" height="512" alt="" decoding="async"><span class="os-n">Team</span></span></span>
           <span class="offers-body">
-            <span class="offers-h">May kasama ka, and you like who you are with.</span>
-            <span class="offers-p">Hiring where both sides choose, and a stage for every decision your staff can make without you.</span>
+            <span class="offers-h">Know who to trust with what.</span>
+            <span class="offers-p">A board of who can do what without you, and the count of what still comes to you each week.</span>
           </span>
           <span class="offers-arrow" aria-hidden="true">&rarr;</span>
         </a>
@@ -3477,68 +3484,66 @@
   })();
   (function(){
     var root=document.getElementById('tdemo'); if(!root) return;
-    var P, T, L, H, pay, self, wait, pending, asked, pane, note=document.getElementById('tNote');
-    var STG=['watches','recommends, you decide','does it, you check the same day','does it, you check weekly','does it alone'];
+    var P, T, L, H, pay, self, wait, ask, pending, asked, weekDone, closed, pane, note=document.getElementById('tNote');
+    var TASKS=[['pay','Payments'],['disc','Discounts'],['sup','Supplier orders'],['close','Closing']];
+    var STG=['watches','asks you','you check same day','you check weekly','alone'];
     var $=function(id){ return document.getElementById(id); };
     function peso(n){ return '₱'+n.toLocaleString('en-PH'); }
+    function say(html){ note.innerHTML=html; note.classList.remove('new'); void note.offsetWidth; note.classList.add('new'); }
     function reset(){
-      P=[{n:'Ana',role:'Cashier',task:'Payments',s:4,on:false,tin:'',credits:3.5,m:''},{n:'Ben',role:'Sales',task:'Discounts',s:2,on:true,tin:'7:58',credits:5,m:'',ok:2},{n:'Pia',role:'Stock',task:'Supplier orders',s:1,on:true,tin:'8:00',credits:2,m:''}];
-      T=[{n:'Ben',d:'Mon 3',i:'7:58',o:'17:02',h:'8.0',late:false},{n:'Pia',d:'Mon 3',i:'8:00',o:'17:00',h:'8.0',late:false},{n:'Ana',d:'Fri 31',i:'8:14',o:'17:10',h:'7.9',late:true}];
+      P=[{n:'Ana',s:{pay:5,disc:3,sup:1,close:4},hl:''},{n:'Ben',s:{pay:3,disc:2,sup:1,close:2},hl:'',ok:2},{n:'Pia',s:{pay:2,disc:1,sup:2,close:3},hl:''}];
+      T=[{n:'Ben',d:'Mon 3',i:'7:58',o:'17:02',h:'8.0',late:false},{n:'Pia',d:'Mon 3',i:'8:00',o:'17:00',h:'8.0',late:false},{n:'Ana',d:'Mon 3',i:'8:02',o:'17:10',h:'8.1',late:false}];
       L=[{n:'Pia',when:'Thu 6',type:'Shift swap with Ana',st:'ok'},{n:'Ben',when:'Nov 14',type:'SIL, 1 day',st:'ok'}];
-      H=[{n:'Mara',role:'Cashier, branch 2',step:'Interview Tue',reasons:2,fit:'',st:''},{n:'Jun',role:'Cashier, branch 2',step:'Role card sent',reasons:0,fit:'',st:''}];
-      pay=null; self=0; wait=0; pending=false; asked=false; pane='people';
-      note.innerHTML='<b>Shift note:</b> nothing yet. Ana writes it at the end of her shift.'; note.classList.remove('new'); $('tSafe').textContent='–'; render();
+      H=[{n:'Mara',role:'Cashier, branch 2',step:'Interview done',reasons:3,fit:'',st:''},{n:'Jun',role:'Cashier, branch 2',step:'Role card sent',reasons:0,fit:'',st:''}];
+      pay=null; self=0; wait=0; ask=11; pending=false; asked=false; weekDone=false; closed=false; pane='board';
+      note.innerHTML='<b>The board.</b> Each cell is how far that task has been handed over. Nobody is scored.'; note.classList.remove('new'); $('tSafe').textContent='–'; render();
     }
     function tag(t,c){ return '<span class="hr-tag'+(c?' '+c:'')+'">'+t+'</span>'; }
     function stg(s){ var b=''; for(var i=1;i<=5;i++) b+='<i'+(i<=s?' class="on"':'')+'></i>'; return '<span class="hr-stg" aria-hidden="true">'+b+'</span>'; }
+    function cell(p,k){ var s=p.s[k], w=(pending&&p.n==='Ben'&&k==='disc')?tag('waiting on you','wait'):'<span class="hr-w">'+STG[s-1]+'</span>'; return '<td class="'+(k==='sup'?'m-hide ':'')+'c'+(p.hl===k?' hl':'')+'">'+stg(s)+w+'</td>'; }
     function show(p){ pane=p; root.querySelectorAll('.hr-nav button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-pane')===p); }); root.querySelectorAll('.hr-pane').forEach(function(el){ el.hidden = el.getAttribute('data-pane')!==p; }); }
     function render(){
-      $('tOn').textContent=P.filter(function(p){return p.on;}).length; $('tSelf').textContent=self; $('tWait').textContent=wait;
-      $('hrPeople').innerHTML='<tr><th>Name</th><th class="m-hide">Role</th><th>Today</th><th>Can decide</th></tr>'+P.map(function(p){
-        var today = p.on ? tag('In '+p.tin,'ok') : tag('Off');
-        return '<tr'+(p.m?' class="hl new"':'')+'><td><b>'+p.n+'</b></td><td class="m-hide">'+p.role+'</td><td>'+today+'</td><td>'+p.task+' '+stg(p.s)+'<br><span class="hr-tag">stage '+p.s+' · '+STG[p.s-1]+'</span>'+(p.m?'<br>'+p.m:'')+'</td></tr>';
+      $('tAsk').textContent=ask; $('tSelf').textContent=self; $('tWait').textContent=wait;
+      $('hrBoard').innerHTML='<tr><th></th>'+TASKS.map(function(t){ return '<th'+(t[0]==='sup'?' class="m-hide"':'')+'>'+t[1]+'</th>'; }).join('')+'</tr>'+P.map(function(p){
+        return '<tr'+(p.hl?' class="new"':'')+'><td><b>'+p.n+'</b></td>'+TASKS.map(function(t){ return cell(p,t[0]); }).join('')+'</tr>';
       }).join('');
-      $('hrTime').innerHTML='<tr><th>Name</th><th>Day</th><th>In</th><th>Out</th><th class="r">Hours</th></tr>'+T.map(function(r,i){
-        return '<tr'+(i===0&&r.fresh?' class="hl new"':'')+'><td><b>'+r.n+'</b></td><td>'+r.d+'</td><td>'+r.i+(r.late?' '+tag('late'):'')+'</td><td>'+(r.o||'—')+'</td><td class="r">'+(r.h||'—')+'</td></tr>';
+      $('hrTime').innerHTML='<tr><th>Name</th><th>Day</th><th>In</th><th>Out</th><th class="r">Hours</th></tr>'+T.map(function(r){
+        return '<tr><td><b>'+r.n+'</b></td><td>'+r.d+'</td><td>'+r.i+(r.late?' '+tag('late'):'')+'</td><td>'+(r.o||'—')+'</td><td class="r">'+(r.h||'—')+'</td></tr>';
       }).join('');
       $('hrTimeFoot').textContent='Daily time record, from their phones. This cutoff: 3 staff · 118.5 hours · 1 late · 1 swap.';
-      $('hrLeave').innerHTML='<tr><th>Name</th><th>When</th><th>What</th><th>Status</th></tr>'+L.map(function(r,i){
-        return '<tr'+(r.fresh?' class="hl new"':'')+'><td><b>'+r.n+'</b></td><td>'+r.when+'</td><td>'+r.type+'</td><td>'+(r.st==='ok'?tag('approved','ok'):tag('waiting on you','wait'))+'</td></tr>';
+      $('hrLeave').innerHTML='<tr><th>Name</th><th>When</th><th>What</th><th>Status</th></tr>'+L.map(function(r){
+        return '<tr><td><b>'+r.n+'</b></td><td>'+r.when+'</td><td>'+r.type+'</td><td>'+(r.st==='ok'?tag('approved','ok'):tag('waiting on you','wait'))+'</td></tr>';
       }).join('');
-      $('hrLeaveFoot').textContent='Credits left: Ana '+P[0].credits+' · Ben '+P[1].credits+' · Pia '+P[2].credits+' (5 SIL days a year, from day one of regular status).';
+      $('hrLeaveFoot').textContent='Credits left: Ana 3.5 · Ben 5 · Pia 2 (5 SIL days a year, from day one of regular status).';
       var rows=[['Ana',9600,450,240,100],['Ben',10400,480,260,100],['Pia',8800,420,220,100]];
       $('hrPay').innerHTML='<tr><th>Name</th><th class="r">Gross</th><th class="r m-hide">SSS</th><th class="r m-hide">PhilHealth</th><th class="r m-hide">Pag-IBIG</th><th class="r">Net</th></tr>'+rows.map(function(r){
         var net=r[1]-r[2]-r[3]-r[4];
-        return '<tr'+(pay?' class="hl new"':'')+'><td><b>'+r[0]+'</b></td><td class="r">'+peso(r[1])+'</td><td class="r m-hide">'+peso(r[2])+'</td><td class="r m-hide">'+peso(r[3])+'</td><td class="r m-hide">'+peso(r[4])+'</td><td class="r">'+(pay?'<b>'+peso(net)+'</b>':'—')+'</td></tr>';
+        return '<tr><td><b>'+r[0]+'</b></td><td class="r">'+peso(r[1])+'</td><td class="r m-hide">'+peso(r[2])+'</td><td class="r m-hide">'+peso(r[3])+'</td><td class="r m-hide">'+peso(r[4])+'</td><td class="r"><b>'+peso(net)+'</b></td></tr>';
       }).join('');
-      $('hrPayFoot').textContent = pay ? 'Cutoff Nov 1–15 closed. Hours and leave read from Time and Leave. 3 payslips ready to send. 13th month accruing.' : 'Cutoff Nov 1–15, open. Hours and leave come from the Time and Leave tabs, so nothing is typed twice.';
+      $('hrPayFoot').textContent='Cutoff Nov 1–15. Hours and leave are read from the Time and Leave tabs, so nothing is typed twice. 3 payslips ready to send.';
       $('hrHire').innerHTML='<tr><th>Candidate</th><th class="m-hide">Role</th><th>Step</th><th>Panel</th></tr>'+H.map(function(c){
-        return '<tr'+(c.st?' class="hl new"':'')+'><td><b>'+c.n+'</b></td><td class="m-hide">'+c.role+'</td><td>'+(c.st?tag(c.st,'ok'):c.step)+'</td><td>'+c.reasons+' of 3 reasons in'+(c.fit?'<br>'+c.fit:'')+'</td></tr>';
+        return '<tr'+(c.st?' class="hl"':'')+'><td><b>'+c.n+'</b></td><td class="m-hide">'+c.role+'</td><td>'+(c.st?tag(c.st,'ok'):c.step)+'</td><td>'+c.reasons+' of 3 reasons in'+(c.fit?'<br>'+c.fit:'')+'</td></tr>';
       }).join('');
       $('hrHireFoot').textContent='Role card: cashier, branch 2. Stage 3 on payments by month three, regular at six. Everyone gets the same questions.';
-      root.querySelector('[data-act=clockin]').disabled=P[0].on;
-      root.querySelector('[data-act=gcash]').disabled=!P[0].on;
       root.querySelector('[data-act=discount]').disabled=pending;
       root.querySelector('[data-act=approve]').disabled=!pending;
-      root.querySelector('[data-act=leave]').disabled=L.some(function(r){return r.n==='Pia'&&r.type.indexOf('SIL')===0;});
-      root.querySelector('[data-act=payroll]').disabled=!!pay;
+      root.querySelector('[data-act=close]').disabled=closed;
       root.querySelector('[data-act=hire]').disabled=!!H[0].st;
       root.querySelector('[data-act=ask]').disabled=asked;
+      root.querySelector('[data-act=week]').disabled=weekDone;
       show(pane);
     }
     root.querySelector('.hr-nav').addEventListener('click', function(e){ var b=e.target.closest('button[data-pane]'); if(b) show(b.getAttribute('data-pane')); });
     root.addEventListener('click', function(e){
       var b=e.target.closest('.sd-btn'); if(!b||b.disabled) return; var act=b.getAttribute('data-act');
-      P.forEach(function(p){ p.m=''; }); T.forEach(function(r){ r.fresh=false; }); L.forEach(function(r){ r.fresh=false; });
-      if(act==='clockin'){ P[0].on=true; P[0].tin='8:02'; T.unshift({n:'Ana',d:'Mon 3',i:'8:02',o:'',h:'',late:false,fresh:true}); P[0].m='Clocked in 8:02 from her phone. Thursday is swapped with Pia, within the rule you set.'; pane='time'; }
-      if(act==='gcash'){ self++; P[0].m='Confirmed ₱1,120, GCash ref '+(3000+Math.floor(Math.random()*6000))+'. You see it on your phone. Nobody had to ask.'; pane='people'; }
-      if(act==='discount'){ pending=true; wait++; P[1].m='Recommends 10% for a regular. Waiting on you.'; pane='people'; }
-      if(act==='approve'){ pending=false; wait--; P[1].ok++; if(P[1].ok>=3){ P[1].s=Math.min(5,P[1].s+1); P[1].ok=0; P[1].m='Approved. Three in a row, so Ben moves up a stage: he decides, you check the same day.'; } else { P[1].m='Approved from one screen. '+P[1].ok+' of 3 toward the next stage.'; } pane='people'; }
-      if(act==='leave'){ L.unshift({n:'Pia',when:'Fri 7',type:'SIL, 1 day',st:'ok',fresh:true}); P[2].credits=1; pane='leave'; }
-      if(act==='payroll'){ pay=true; pane='payroll'; }
-      if(act==='hire'){ H[0].reasons=3; H[0].fit='Asked “would you fit here?”: yes, and why.'; H[0].st='offer made'; pane='hiring'; }
-      if(act==='shift'){ P[2].s=Math.max(P[2].s,2); P[2].m='Learned the supplier order form today. Teaches it to Ben on Friday.'; note.innerHTML='<b>Shift note, Ana, 6pm.</b> '+Math.max(14,self+12)+' payments confirmed, 1 refund. Two customers asked for the new sizes and I did not know the price.\nNeeds: the new price list.'; note.classList.remove('new'); void note.offsetWidth; note.classList.add('new'); pane='people'; }
-      if(act==='ask'){ asked=true; $('tSafe').textContent='4 of 5'; note.innerHTML='<b>Monthly question,</b> answered by 5 of 5: if you made a mistake today, would you say so? Yes 4, not sure 1. Last month: 3 of 5.'; note.classList.remove('new'); void note.offsetWidth; note.classList.add('new'); pane='people'; }
+      P.forEach(function(p){ p.hl=''; });
+      if(act==='gcash'){ self++; P[0].hl='pay'; say('<b>Ana confirmed ₱1,120,</b> GCash ref '+(3000+Math.floor(Math.random()*6000))+'. She is at <b>alone</b> on payments, so it did not come to you. You can still see it.'); pane='board'; }
+      if(act==='discount'){ pending=true; wait++; ask++; P[1].hl='disc'; say('<b>Ben recommends 10% for a regular.</b> He is at <b>asks you</b> on discounts, so it waits for you. That is one more that came to you this week.'); pane='board'; }
+      if(act==='approve'){ pending=false; wait--; P[1].ok++; P[1].hl='disc'; if(P[1].ok>=3){ P[1].s.disc=Math.min(5,P[1].s.disc+1); P[1].ok=0; say('<b>Approved, the third in a row.</b> The screen asks: what would Ben need to know to decide the next one himself? You write: regulars get up to 10%. Ben moves to <b>you check same day</b>.'); } else { say('<b>Approved from one screen.</b> '+P[1].ok+' of 3 toward the next stage.'); } pane='board'; }
+      if(act==='close'){ closed=true; P[2].s.close=Math.max(P[2].s.close,3); P[2].hl='close'; say('<b>Pia closed at 9:05.</b> The cash matched the record. She is at <b>you check same day</b> on closing, so you see it tonight and did not have to be there.'); pane='board'; }
+      if(act==='hire'){ H[0].st='offer made'; H[0].fit='Asked “would you fit here?”: yes, and why.'; P.push({n:'Mara',s:{pay:1,disc:1,sup:1,close:1},hl:'pay'}); say('<b>Mara is hired</b> for branch 2. Three panel reasons in, and she answered would you fit. Every cell starts at <b>watches</b>.'); pane='board'; }
+      if(act==='ask'){ asked=true; $('tSafe').textContent='4 of 5'; say('<b>Monthly question,</b> answered by 5 of 5: if you made a mistake today, would you say so? Yes 4, not sure 1. Last month: 3 of 5. A cell only moves when people say so when they slip.'); pane='board'; }
+      if(act==='week'){ weekDone=true; ask=14; say('<b>This week, 14 came to you.</b> A week last month: 31. The screen asks: which of the 14 could someone else have decided? You pick two, and they become the next handovers.'); pane='board'; }
       render();
     });
     document.getElementById('tReset').addEventListener('click', reset); reset();
@@ -3654,15 +3659,13 @@
         ['sell',    'Another sale. Every number on the statement is read off the record, nothing typed in.']
       ],
       team: [
-        ['clockin',  'Ana clocks in from her phone. The daily time record fills itself, swap with Pia included.'],
-        ['gcash',    'A GCash payment comes in. Ana confirms it herself. Her record says she can, and you see it on your phone.'],
-        ['discount', 'A customer asks Ben for a discount. Ben is a stage lower, so he recommends and it waits for you.'],
-        ['approve',  'You approve from one screen. That is three in a row, so Ben moves up a stage.'],
-        ['leave',    'Pia asks for a day off. Approved on the same screen, and her leave credits update.'],
-        ['payroll',  'The cutoff closes. Hours and leave are already here, so payroll is one press and every payslip is ready.'],
-        ['hire',     'A cashier for branch 2. Three panel reasons are in and Mara answered would you fit. You make the offer.'],
-        ['shift',    'End of shift. Ana writes what happened and what she needs, and Pia teaches Ben the order form on Friday.'],
-        ['ask',      'Once a month, one question: if you made a mistake today, would you say so? Four of five said yes. Last month it was three.']
+        ['gcash',    'A GCash payment comes in. Ana is at alone on payments, so she confirms it and it never reaches you. You can still see it.'],
+        ['discount', 'A customer asks Ben for a discount. He is at asks you, so his recommendation waits for you. One more that came to you this week.'],
+        ['approve',  'You approve, the third in a row. The screen asks what Ben would need to know to decide the next one himself. Your answer becomes his rule, and he moves up.'],
+        ['close',    'Pia closes the store and the cash matches the record. She is at you check same day, so you see it tonight and did not have to be there.'],
+        ['hire',     'Mara is hired for branch 2, with three panel reasons in and her own answer to would you fit. Every cell starts at watches.'],
+        ['ask',      'Once a month, one question: if you made a mistake today, would you say so? Four of five said yes. A cell only moves when people say so.'],
+        ['week',     'End of the week. 14 came to you, against 31 a week last month. The screen asks which of the 14 someone else could have decided.']
       ]
     };
     var ORDER = ['cem','sufficiency','team'];

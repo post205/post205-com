@@ -85,3 +85,9 @@ Canonical sources (read in full when the work touches them):
 - **No self-signup on private tools** — admins add team members.
 - **BIR 10-year retention**: official invoices/proposals can't be deleted inside the window; show a lock notice, not a delete button. (accountinus)
 - **Don't "improve" Toffer's voice** into something more clever or more American than how he actually talks. The plainer line wins. (see [anti-slop-log.md](anti-slop-log.md))
+
+### 2026-11-04 · Team v3: the trust board
+- Toffer: Customers is clearly about the journey and Inventory about the perpetual record, but Team's idea was scattered across four HR sections. First try, "a team that thinks on its own", he called too small; "trust, with a record behind it" he called too fancy. What stuck: "measure trust, something they would really use and want."
+- Shipped idea: **the board**. Every person down the side, every task across the top, each cell the stage that task has been handed over to (watches / asks you / you check same day / you check weekly / alone). Next to it, **the number**: how many things came to you this week, against last month. Spelled-out line "Who can do what without you", headline "Know who to trust with what." (same shape as Inventory's "Know what enough looks like."). "May kasama ka…" moved into the hiring section.
+- Toffer's addition mid-build: the system asks the owner the question a good manager would ask (coaching leadership), e.g. on the third approval in a row, "what would Ben need to know to decide the next one himself?", and at week's end, "which of these could someone else have decided?". Section "Ask" on /team; in the demo as the note text.
+- Guardrail unchanged: a cell is how far a task has been handed over, never a score. The Remotion loop (Team.tsx) already told this story and was kept. Spec: docs/superpowers/specs/2026-11-04-team-trust-board-design.md.
