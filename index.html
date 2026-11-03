@@ -2636,6 +2636,7 @@
     var ctx = cv.getContext('2d');
 
     var W, H, cell, cols, rows, fontPx;
+    var K = 1, BC0 = 0, BR0 = 0, GAP = 1.5;         // logo pixel = K x K cells at (BC0, BR0); GAP per side
     var glyph, base, heat, inBmp;                   // flat arrays, index = r*cols+c
     var px = -1e4, py = -1e4;                       // pointer, canvas coords
     var lastW = 0, lastH = 0;
@@ -2650,17 +2651,25 @@
       cv.width = W * DPR; cv.height = H * DPR;
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
       cell = Math.max(15, Math.min(21, W / 64));
+
+      /* the hidden giant 205: left-of-center on desktop, upper field on mobile.
+         Every logo pixel is an exact k x k block of grid cells, snapped to the
+         grid, so the mark keeps the real logo's 15:5 proportion and all its
+         pixels come out the same size (free-floating math gave 2- and 3-cell
+         pixels side by side, which read as a squashed, uneven 205). */
+      var mobile = W < 640;
+      var want = mobile ? W * 0.92 : W * 0.56;
+      if (mobile) { K = 2; cell = Math.max(10, Math.min(cell, Math.floor(want / (MC * K)))); }
       cols = Math.ceil(W / cell); rows = Math.ceil(H / cell);
       fontPx = Math.max(9, cell * 0.58);
       ctx.font = fontPx + 'px ui-monospace, Menlo, monospace';
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-
-      /* the hidden giant 205: left-of-center on desktop, upper field on mobile */
-      var mobile = W < 640;
-      var bw = mobile ? W * 0.92 : W * 0.56;
-      var bx = mobile ? W * 0.04 : W * 0.03;
-      var bcell = bw / MC, bh = bcell * MR;
-      var by = mobile ? H * 0.10 : (H - bh) / 2;
+      if (!mobile) K = Math.max(1, Math.round(want / MC / cell));
+      while (K > 1 && MC * K > cols - 2) K--;
+      var bh = MR * K * cell;
+      BC0 = Math.round((mobile ? W * 0.04 : W * 0.03) / cell);
+      BR0 = Math.round((mobile ? H * 0.10 : (H - bh) / 2) / cell);
+      GAP = Math.max(1, K * cell * 0.06);           /* the real mark's gap between pixels, split per side */
 
       var n = cols * rows;
       glyph = new Array(n); base = new Float32Array(n); heat = new Float32Array(n); inBmp = new Uint8Array(n);
@@ -2668,9 +2677,8 @@
         var i = r * cols + c;
         glyph[i] = glyphAt(seedRand(i));
         base[i] = 0.055 + seedRand(i + 7919) * 0.085;
-        var cx = c * cell + cell / 2, cy = r * cell + cell / 2;
-        var mc = Math.floor((cx - bx) / bcell), mr = Math.floor((cy - by) / (bh / MR));
-        inBmp[i] = (mr >= 0 && mr < MR && mc >= 0 && mc < MC && M[mr][mc] === '1') ? 1 : 0;
+        var mc = Math.floor((c - BC0) / K), mr = Math.floor((r - BR0) / K);
+        inBmp[i] = (r >= BR0 && c >= BC0 && mr < MR && mc < MC && M[mr][mc] === '1') ? 1 : 0;
       }
     }
     build();
@@ -2771,7 +2779,10 @@
             if (pass && h > 0.3) {
               /* woken bitmap cells resolve from digits into solid pixels,
                  the same move the boot makes: that's how the 205 appears */
-              ctx.fillRect(c * cell + 1.5, r * cell + 1.5, cell - 3, cell - 3);
+              var sc = (c - BC0) % K, sr = (r - BR0) % K;
+              var gl = sc === 0 ? GAP : 0, gr = sc === K - 1 ? GAP : 0;
+              var gt = sr === 0 ? GAP : 0, gb = sr === K - 1 ? GAP : 0;
+              ctx.fillRect(c * cell + gl, r * cell + gt, cell - gl - gr, cell - gt - gb);
             } else {
               ctx.fillText(glyph[i], c * cell + cell / 2, r * cell + cell / 2);
             }
