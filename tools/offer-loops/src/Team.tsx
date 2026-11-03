@@ -2,124 +2,101 @@ import React from "react";
 import { useCurrentFrame, useVideoConfig, interpolate, Easing } from "remotion";
 import { Box, Label, Stage, LIGHT, ACCENT, DARK, PAL, proj } from "./iso";
 
-/* Who can do what without you.
-   Two lanes. Decisions arrive as labelled chips. Ana's go straight through to DONE. Ben's
-   stop at his tile and ask YOU; while you are there they get through. Then you walk off the
-   slab. Ana's keep landing; Ben's pile up, "waiting for you". You hand the task over (Ben's
-   tile turns teal) and the pile drains; from then on both lanes flow with you out. 8s loop. */
+/* The board. Three people by three tasks, each tile as tall as the stage that task has been
+   handed over to. Decisions drop onto tiles. A tall tile keeps its decision. A short tile
+   bounces it to the dark "you" tile in the corner, where they pile up with a count. Then one
+   tile grows a layer and its decisions stay. 8s loop. */
 
-const Y = { ana: -62, ben: 18 };
-const X = { in: -112, tile: -26, done: 72 };
-const TILE = 40;
-const YOU = { x: -112, y: 116 };
 const cl = { extrapolateLeft: "clamp" as const, extrapolateRight: "clamp" as const };
 const ease = Easing.inOut(Easing.cubic);
+const ROWS = ["ana", "ben", "pia"] as const;
+const COLS = ["payments", "discounts", "closing"] as const;
+const TILE = 30, GAP = 14, LAYER = 5;
+const X0 = -78, Y0 = -66;
+const tx = (c: number) => X0 + c * (TILE + GAP);
+const ty = (r: number) => Y0 + r * (TILE + GAP);
+const STAGE0: number[][] = [[5, 3, 4], [3, 2, 2], [2, 1, 3]];
+const YOU = { x: 78, y: 52, w: 40, d: 40, h: 10 };
+const HAND = [0.6, 0.68];           // ben · discounts grows 2 → 3
+const KEEP = 3;                     // stage 3 and up keeps the decision
 
-type Chip = { lane: "ana" | "ben"; at: number; label: string };
-const CHIPS: Chip[] = [
-  { lane: "ana", at: 0.02, label: "payment" },
-  { lane: "ben", at: 0.08, label: "discount" },
-  { lane: "ana", at: 0.2, label: "refund" },
-  { lane: "ana", at: 0.4, label: "payment" },
-  { lane: "ben", at: 0.42, label: "discount" },
-  { lane: "ben", at: 0.53, label: "discount" },
-  { lane: "ana", at: 0.56, label: "payment" },
-  { lane: "ana", at: 0.78, label: "refund" },
-  { lane: "ben", at: 0.84, label: "discount" },
+type Drop = { r: number; c: number; at: number };
+const DROPS: Drop[] = [
+  { r: 0, c: 0, at: 0.02 },
+  { r: 1, c: 1, at: 0.1 },
+  { r: 2, c: 2, at: 0.2 },
+  { r: 1, c: 1, at: 0.28 },
+  { r: 2, c: 1, at: 0.38 },
+  { r: 0, c: 2, at: 0.46 },
+  { r: 1, c: 1, at: 0.52 },
+  { r: 1, c: 1, at: 0.74 },
+  { r: 0, c: 0, at: 0.82 },
+  { r: 1, c: 1, at: 0.88 },
 ];
-const LEAVE = [0.3, 0.38];
-const HAND = [0.66, 0.72];
-const DRAIN = 0.74;
+const FALL = 0.06, HOLD = 0.04, FADE = 0.06, HOP = 0.12;
 
 export const Team: React.FC = () => {
   const frame = useCurrentFrame();
   const { width, height, durationInFrames } = useVideoConfig();
   const t = frame / durationInFrames;
-
-  const leave = interpolate(t, LEAVE, [0, 1], { ...cl, easing: ease });
   const hand = interpolate(t, HAND, [0, 1], { ...cl, easing: ease });
-  const youHere = leave < 0.5;
+  const stage = (r: number, c: number) => STAGE0[r][c] + (r === 1 && c === 1 ? hand : 0);
+  const keeps = (d: Drop) => STAGE0[d.r][d.c] + (d.r === 1 && d.c === 1 && d.at > HAND[0] ? 1 : 0) >= KEEP;
 
-  // Each chip: arrive (0.1), then pass (0.14) at a start time that depends on the lane and the story.
   let pile = 0;
-  const drawn = CHIPS.map((c) => {
-    if (t < c.at) return null;
-    const y = Y[c.lane] + 12;
-    const arrive = interpolate(t, [c.at, c.at + 0.1], [0, 1], { ...cl, easing: ease });
-    let passStart: number;
-    if (c.lane === "ana") passStart = c.at + 0.1;
-    else if (c.at < LEAVE[0]) passStart = c.at + 0.16;          // you were here: short wait, then through
-    else if (c.at < HAND[0]) passStart = DRAIN + pile * 0.05;    // piled up until the handover
-    else passStart = c.at + 0.1;                                 // after the handover: straight through
-    const pass = interpolate(t, [passStart, passStart + 0.14], [0, 1], { ...cl, easing: ease });
-    if (pass >= 1) return null;
-    const asking = c.lane === "ben" && c.at < LEAVE[0] && arrive >= 1 && pass === 0;
-    if (arrive < 1) return { ...c, x: X.in + (X.tile - X.in) * arrive, y, z: 12, lit: false, wait: false, asking: false, inFlight: true };
-    if (pass === 0) {
-      const waiting = c.lane === "ben" && !asking && hand < 0.5;
-      if (waiting) pile += 1;
-      return { ...c, x: X.tile + 4, y, z: 12 + (waiting ? (pile - 1) * 7 : 0), lit: false, wait: waiting, asking, inFlight: false };
+  const chips = DROPS.map((d) => {
+    if (t < d.at) return null;
+    const cx = tx(d.c) + TILE / 2 - 6, cy = ty(d.r) + TILE / 2 - 5;
+    const top = Math.round(stage(d.r, d.c)) * LAYER;
+    const fall = interpolate(t, [d.at, d.at + FALL], [0, 1], { ...cl, easing: Easing.in(Easing.quad) });
+    if (fall < 1) return { x: cx, y: cy, z: 70 - (70 - top) * fall, op: 1, lit: true, landed: false };
+    if (keeps(d)) {
+      const fade = interpolate(t, [d.at + FALL + HOLD, d.at + FALL + HOLD + FADE], [0, 1], cl);
+      if (fade >= 1) return null;
+      return { x: cx, y: cy, z: top, op: 1 - fade, lit: true, landed: true };
     }
-    return { ...c, x: X.tile + (X.done - X.tile) * pass, y, z: 12 + Math.sin(pass * Math.PI) * 12, lit: true, wait: false, asking: false, inFlight: false };
+    const idx = pile++;
+    const hop = interpolate(t, [d.at + FALL + HOLD * 0.6, d.at + FALL + HOLD * 0.6 + HOP], [0, 1], { ...cl, easing: ease });
+    const ex = YOU.x + 8 + (idx % 2) * 14, ey = YOU.y + 8 + Math.floor(idx / 2) * 12, ez = YOU.h + Math.floor(idx / 4) * 4;
+    const x = cx + (ex - cx) * hop, y = cy + (ey - cy) * hop;
+    const z = top + (ez - top) * hop + Math.sin(hop * Math.PI) * 34;
+    return { x, y, z, op: 1, lit: hop < 1, landed: hop >= 1 };
   });
-  const done = (lane: "ana" | "ben") => CHIPS.filter((c) => c.lane === lane).filter((c) => {
-    const ps = c.lane === "ana" ? c.at + 0.1 : c.at < LEAVE[0] ? c.at + 0.16 : c.at < HAND[0] ? DRAIN + 0.1 : c.at + 0.1;
-    return t >= ps + 0.14;
-  }).length;
-  const asking = drawn.some((c) => c && c.asking);
-  const waiting = drawn.filter((c) => c && c.wait).length;
+  const came = chips.filter((c) => c && c.landed && !c.lit).length;
+  const youAsked = chips.some((c) => c && !c.landed && c.lit && c.z < 40 && (c.x > YOU.x - 30));
 
-  // you: walk off the slab to the front-left, then gone
-  const youX = YOU.x - 70 * leave, youY = YOU.y + 46 * leave;
-  const youOp = 1 - interpolate(leave, [0.6, 1], [0, 1], cl);
-
-  const shadow = (x: number, y: number, z: number) => {
-    const [sx, sy] = proj(x + 7, y + 5, 0);
-    return <ellipse cx={sx} cy={sy} rx={9} ry={4.5} fill={PAL.ink} opacity={0.35 * Math.max(0.3, 1 - (z - 12) / 30)} />;
+  const shadow = (x: number, y: number, z: number, op: number) => {
+    const [sx, sy] = proj(x + 6, y + 5, 0);
+    return <ellipse cx={sx} cy={sy} rx={7} ry={3.5} fill={PAL.ink} opacity={op * 0.35 * Math.max(0.25, 1 - z / 70)} />;
   };
 
   return (
-    <Stage width={width} height={height} scale={1.72} oy={0}>
-      <Box x={-140} y={-100} z={-14} w={270} d={240} h={14} faces={DARK} layers={false} />
+    <Stage width={width} height={height} scale={2.15} ox={-10} oy={26}>
+      <Box x={-120} y={-100} z={-14} w={250} d={210} h={14} faces={DARK} layers={false} />
 
-      {/* Ana */}
-      <Box x={X.tile - 10} y={Y.ana - 8} z={0} w={TILE} d={TILE} h={8} faces={ACCENT} />
-      <Box x={X.tile + 2} y={Y.ana + 4} z={8} w={16} d={16} h={12} faces={LIGHT} layers={false} />
-      <Label x={X.tile - 16} y={Y.ana + 12} z={8} anchor="end" text="ana · payments" color={PAL.accentTop} size={9} />
-      <Label x={X.tile + 58} y={Y.ana + 12} z={30} anchor="start" text="decides" color={PAL.accentTop} size={9} />
+      {/* the tiles */}
+      {ROWS.map((_, r) => COLS.map((_, c) => {
+        const s = stage(r, c);
+        const grown = r === 1 && c === 1 && hand > 0;
+        return <Box key={`${r}${c}`} x={tx(c)} y={ty(r)} z={0} w={TILE} d={TILE} h={s * LAYER} faces={grown ? ACCENT : LIGHT} layers={true} />;
+      }))}
+      
 
-      {/* Ben */}
-      <Box x={X.tile - 10} y={Y.ben - 8} z={0} w={TILE} d={TILE} h={8} faces={hand > 0.5 ? ACCENT : LIGHT} />
-      <Box x={X.tile + 2} y={Y.ben + 4} z={8} w={16} d={16} h={12} faces={LIGHT} layers={false} />
-      <Label x={X.tile - 16} y={Y.ben + 12} z={8} anchor="end" text="ben · discounts" color={hand > 0.5 ? PAL.accentTop : PAL.label} size={9} />
-
-      {/* done counters */}
-      <Label x={X.done + 24} y={Y.ana + 12} z={8} text={`done ${done("ana")}`} size={9} anchor="start" />
-      <Label x={X.done + 24} y={Y.ben + 12} z={-6} text={`done ${done("ben")}`} size={9} anchor="start" />
-
+      {/* column labels, front edge; row labels, left edge; drawn after the tiles so nothing hides them */}
+      {COLS.map((c, i) => <Label key={c} x={tx(i) + TILE / 2 + 10} y={ty(2) + TILE + 22} z={0} text={c} size={7.5} />)}
+      {ROWS.map((r, i) => <Label key={r} x={X0 - 14} y={ty(i) + TILE / 2 + 2} z={0} text={r} size={8} anchor="end" />)}
       {/* you */}
-      <g opacity={youOp}>
-        <Box x={youX - 10} y={youY - 8} z={0} w={TILE} d={TILE} h={14} faces={asking ? ACCENT : DARK} />
-        <Box x={youX + 2} y={youY + 4} z={14} w={16} d={16} h={12} faces={asking ? ACCENT : LIGHT} layers={false} />
-        <Label x={youX + 46} y={youY + 12} z={8} anchor="start" text={asking ? "you approve" : "you"} color={asking ? PAL.accentTop : PAL.label} size={9} />
-      </g>
-      {leave >= 1 && <Label x={YOU.x + 46} y={YOU.y + 12} z={8} anchor="start" text="you are out" size={9} />}
-      {/* the ask: a line from Ben to you */}
-      {youHere && asking && <Box x={YOU.x + 30} y={YOU.y - 2} z={2} w={X.tile - YOU.x - 36} d={4} h={1.5} faces={ACCENT} layers={false} />}
-      {youHere && asking && <Box x={X.tile - 8} y={Y.ben + 34} z={2} w={4} d={YOU.y - Y.ben - 36} h={1.5} faces={ACCENT} layers={false} />}
+      <Box x={YOU.x} y={YOU.y} z={0} w={YOU.w} d={YOU.d} h={YOU.h} faces={DARK} />
+      <Label x={YOU.x + YOU.w + 6} y={YOU.y + YOU.d / 2 + 2} z={YOU.h} text={`you · ${came}`} color={came > 0 ? PAL.accentTop : PAL.label} size={9} anchor="start" />
 
       {/* chips */}
-      {drawn.map((c, i) => c && (
-        <g key={i}>
-          {shadow(c.x, c.y, c.z)}
-          <Box x={c.x} y={c.y} z={c.z} w={15} d={11} h={4} faces={c.lit ? ACCENT : c.wait ? DARK : LIGHT} layers={false} />
-          
+      {chips.map((c, i) => c && (
+        <g key={i} opacity={c.op}>
+          {shadow(c.x, c.y, c.z, c.op)}
+          <Box x={c.x} y={c.y} z={c.z} w={12} d={10} h={3.5} faces={c.lit ? ACCENT : LIGHT} layers={false} />
         </g>
       ))}
-      {waiting > 0 && <Label x={X.tile + 58} y={Y.ben + 12} z={30} anchor="start" text={`waiting for you · ${waiting}`} color={PAL.accentTop} size={9} />}
-      {waiting === 0 && hand < 0.5 && <Label x={X.tile + 58} y={Y.ben + 12} z={30} anchor="start" text="asks you" size={9} />}
-      {hand > 0.5 && t < 0.9 && <Label x={X.tile + 58} y={Y.ben + 12} z={30} anchor="start" text="handed over · decides" color={PAL.accentTop} size={9} />}
-      {t >= 0.9 && <Label x={X.tile + 58} y={Y.ben + 12} z={30} anchor="start" text="decides" color={PAL.accentTop} size={9} />}
+      <Label x={124} y={20} z={0} text="tall means trusted" size={8} opacity={0.8} anchor="start" />
     </Stage>
   );
 };
