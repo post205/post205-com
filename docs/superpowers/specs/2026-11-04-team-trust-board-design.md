@@ -33,8 +33,12 @@ asks the owner the question a good manager would ask (Project Oxygen behaviour 1
 coach; Delizonna: replace blame with curiosity): third approval in a row, "what would Ben need
 to know to decide the next one himself?", and the answer becomes the rule he works by; when
 something goes wrong, "what changes?", with no name in the headline; end of week, "which of
-these could someone else have decided?", and the picks become the next handovers. After a few
-months the owner asks them without the screen.
+these could someone else have decided?", and the picks become the next handovers. Source Toffer sent 2026-11-04: Ibarra & Scoular, "The Leader as Coach", HBR Nov–Dec 2019
+(ask and listen, not tell and sell; GROW: goal, reality, options, will; reality questions in what,
+when, where, who, never why; "how likely, 1 to 10"; brief-exchange questions "What have you already
+thought of?" and "What really matters here?"). Mechanism on the page: a request reaches the owner
+with the staff member's answers to "what else have you thought of" and "how sure, 1 to 10", and
+the owner can send one question back instead of the answer.
 
 Under those two sit the screens they already need (time record, leave, cutoff, payslips,
 hiring). Hiring feeds the board: a new hire starts every cell at "watches". The monthly safety
@@ -49,6 +53,9 @@ question stays as one line, because a cell only moves when people say so when th
 - Sections: The board / The number / Ask / Hand over / Hire / Say so / The rest / How we start.
 - Guardrail unchanged: the record hands over and never scores or ranks a person.
 - No triplets, no maxims, no "runs", no "land". Insight on screen before it is said.
+
+**The question bank** lives in `context/coaching-questions.md` (moment, who is asked, the question, the
+source). The Ask section shows it as a table; the demo asks the questions at the matching actions.
 
 ## Demo (same on /team and the homepage Team tab)
 

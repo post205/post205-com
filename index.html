@@ -3538,11 +3538,11 @@
       var b=e.target.closest('.sd-btn'); if(!b||b.disabled) return; var act=b.getAttribute('data-act');
       P.forEach(function(p){ p.hl=''; });
       if(act==='gcash'){ self++; P[0].hl='pay'; say('<b>Ana confirmed ₱1,120,</b> GCash ref '+(3000+Math.floor(Math.random()*6000))+'. She is at <b>alone</b> on payments, so it did not come to you. You can still see it.'); pane='board'; }
-      if(act==='discount'){ pending=true; wait++; ask++; P[1].hl='disc'; say('<b>Ben recommends 10% for a regular.</b> He is at <b>asks you</b> on discounts, so it waits for you. That is one more that came to you this week.'); pane='board'; }
-      if(act==='approve'){ pending=false; wait--; P[1].ok++; P[1].hl='disc'; if(P[1].ok>=3){ P[1].s.disc=Math.min(5,P[1].s.disc+1); P[1].ok=0; say('<b>Approved, the third in a row.</b> The screen asks: what would Ben need to know to decide the next one himself? You write: regulars get up to 10%. Ben moves to <b>you check same day</b>.'); } else { say('<b>Approved from one screen.</b> '+P[1].ok+' of 3 toward the next stage.'); } pane='board'; }
-      if(act==='close'){ closed=true; P[2].s.close=Math.max(P[2].s.close,3); P[2].hl='close'; say('<b>Pia closed at 9:05.</b> The cash matched the record. She is at <b>you check same day</b> on closing, so you see it tonight and did not have to be there.'); pane='board'; }
+      if(act==='discount'){ pending=true; wait++; ask++; P[1].hl='disc'; say('<b>Ben recommends 10% for a regular.</b> Else he thought of: 5%, or none. How sure, 1 to 10: 8. He is at <b>asks you</b> on discounts, so it waits for you.'); pane='board'; }
+      if(act==='approve'){ pending=false; wait--; P[1].ok++; P[1].hl='disc'; if(P[1].ok>=3){ P[1].s.disc=Math.min(5,P[1].s.disc+1); P[1].ok=0; say('<b>Approved, the third in a row.</b> You sent one question back first, what really matters here, and Ben answered: that she comes back. He moves to <b>you check same day</b>.'); } else { say('<b>Approved from one screen.</b> '+P[1].ok+' of 3 toward the next stage.'); } pane='board'; }
+      if(act==='close'){ closed=true; P[2].s.close=Math.max(P[2].s.close,3); P[2].hl='close'; say('<b>Pia closed at 9:05.</b> Cash matched the record. The screen asked her: what happened, and what do you need for tomorrow? Pia: two asked for the new sizes, I need the price list. You see it tonight.'); pane='board'; }
       if(act==='hire'){ H[0].st='offer made'; H[0].fit='Asked “would you fit here?”: yes, and why.'; P.push({n:'Mara',s:{pay:1,disc:1,sup:1,close:1},hl:'pay'}); say('<b>Mara is hired</b> for branch 2. Three panel reasons in, and she answered would you fit. Every cell starts at <b>watches</b>.'); pane='board'; }
-      if(act==='ask'){ asked=true; $('tSafe').textContent='4 of 5'; say('<b>Monthly question,</b> answered by 5 of 5: if you made a mistake today, would you say so? Yes 4, not sure 1. Last month: 3 of 5. A cell only moves when people say so when they slip.'); pane='board'; }
+      if(act==='ask'){ asked=true; $('tSafe').textContent='4 of 5'; say('<b>Monthly question,</b> answered by 5 of 5: if you made a mistake today, would you say so? Yes 4, not sure 1. Last month: 3 of 5. The screen asks you back: what would make it 5?'); pane='board'; }
       if(act==='week'){ weekDone=true; ask=14; say('<b>This week, 14 came to you.</b> A week last month: 31. The screen asks: which of the 14 could someone else have decided? You pick two, and they become the next handovers.'); pane='board'; }
       render();
     });
@@ -3660,11 +3660,11 @@
       ],
       team: [
         ['gcash',    'A GCash payment comes in. Ana is at alone on payments, so she confirms it and it never reaches you. You can still see it.'],
-        ['discount', 'A customer asks Ben for a discount. He is at asks you, so his recommendation waits for you. One more that came to you this week.'],
-        ['approve',  'You approve, the third in a row. The screen asks what Ben would need to know to decide the next one himself. Your answer becomes his rule, and he moves up.'],
-        ['close',    'Pia closes the store and the cash matches the record. She is at you check same day, so you see it tonight and did not have to be there.'],
+        ['discount', 'A customer asks Ben for a discount. His ask reaches you with what else he thought of and how sure he is, 1 to 10. You read his thinking first.'],
+        ['approve',  'You send one question back, what really matters here, then approve. Third good call in a row, so Ben moves up a stage.'],
+        ['close',    'Pia closes the store. The screen asks her what happened and what she needs for tomorrow, and you read it tonight instead of being there.'],
         ['hire',     'Mara is hired for branch 2, with three panel reasons in and her own answer to would you fit. Every cell starts at watches.'],
-        ['ask',      'Once a month, one question: if you made a mistake today, would you say so? Four of five said yes. A cell only moves when people say so.'],
+        ['ask',      'Once a month, one question to the team: if you made a mistake today, would you say so? Four of five said yes. Then one back to you: what would make it five?'],
         ['week',     'End of the week. 14 came to you, against 31 a week last month. The screen asks which of the 14 someone else could have decided.']
       ]
     };
