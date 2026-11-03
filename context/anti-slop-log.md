@@ -163,3 +163,17 @@ Left as is, on purpose: "Most hires here come through a referral and a feeling."
 |---|---|---|---|
 | "…your answer becomes the rule he works by. Then he moves up. When something goes wrong, it asks what changes, with no name in the headline. Google studied its own managers to prove that managers do not matter and found the opposite, and the best ones were coaches first. The questions a coach asks can be learned. The screen asks them, and after a few months you ask them yourself." | Flagged by Toffer. Writerly tails ("the rule he works by", "no name in the headline"), a research drop used as authority, an aphorism ("The questions a coach asks can be learned."), and a quotable promise as the closer. The mechanism was never shown. | "You approve Ben’s third discount in a row. Before the screen moves him up, it asks: what does Ben need to know to decide the next one himself? You type: regulars get up to 10%. Ben sees that line the next time a regular asks. When something goes wrong, the screen asks what happened and what changes. It does not ask who. Those are the questions a good manager asks, and most owners were never shown them." | show the scene, not the lesson; cut quotables; no closer that promises |
 | "A board of your people and their tasks, with how far each one has been handed over, and a count of how many things came to you this week." (/team intro) | Toffer: "clear is not complex and not vague." A noun pile with three prepositional phrases. | "One board shows who on your team can do what without you. One number shows how many things still came to you this week." | one idea per sentence, with a verb |
+
+### 2026-11-04 · /team full pass after "numbers as headlines"
+
+| Shipped | Why it's slop | Fixed to | Rule it broke |
+|---|---|---|---|
+| "One board shows who on your team can do what without you. One number shows how many things still came to you this week." (intro) | Toffer: "I really don't like numbers as headlines… this is ai slop." Counting opener, twice, in a rhythmic parallel. | "The board shows how far each task has been handed over, person by person. Whatever still reaches you is counted." | no counting in headlines or openers; no rhythmic parallels |
+| "The whole team on one screen." (h2) | Counting again ("one screen"), and generic. | "Where each person is on each task." | same |
+| "How many things came to you this week." (h2) | A count as the headline. | "What still reaches you." | same |
+| "One question a month." (h2) | Counting headline. | "If they made a mistake, would they say so?" | same |
+| "whether it came by Viber, at the counter, or through the screen. It is the number an owner feels, because it is their evenings." | Triplet, then an aphorism. | "on Viber or at the counter. The count goes down as cells on the board move right." | three-item-list tell; cut quotables |
+| "reads two things, the stages…" | Counting announcement before a list. | "reads the stages the person reached and their own answer…" | deliver the items |
+| "because why starts the defending" / "cut down to what fits at a counter" | Writerly phrasing. | "which only makes people defend themselves" / "cut down to the ones that fit at a counter" | plain words |
+| "A cell is how far you have handed that task over." (closer) | Restated the paragraph's first sentence for a landing. | Cut. | stop when the content stops |
+| "The number above the board is how many things came to you this week." (homepage) | Leads with "the number". | "Above the board is what still came to you this week." | no counting openers |
