@@ -15,6 +15,12 @@ something the picture had shown. Rule: the insight must be visible on screen bef
 - Same engine rules as the hidden 205: one canvas, one rAF loop at ~30fps, paused off screen and
   when the tab is hidden, DPR capped, a single still frame under reduced motion.
 
+## Cases (one per loop, rotating)
+1. Thursday: Milo out, two suki left with nothing, Ben alone. Ask: does Ben get to reorder?
+2. Saturday: the most visits, Pia alone. Ask: does Pia pick who joins her?
+3. Monday: Aling Nena did not come, the rice untouched, Ana off. Ask: rice, or Ana?
+4. Friday: the delivery came, nine still there on Sunday. Ask: ordered for which week's crowd?
+
 ## Loop (14 s)
 1. 0–3.3 s: three layers draw one at a time, each on its own slightly shifted axis: customer
    visits as dots per day (two on Thursday afternoon are hollow), the Milo stock level as a step

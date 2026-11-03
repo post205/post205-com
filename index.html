@@ -2811,31 +2811,67 @@
 
   /* ── the whole picture: one week, three layers, one cursor ─────────────────
      Each layer alone is just data. Stacked on the same week they line up, and a
-     cursor (the lens) stops where they do: Thursday, the Milo is out, two suki
-     leave with nothing, Ben is alone on shift. The thought is on screen before
+     cursor (the lens) stops where they do. Four cases rotate, one per loop, so
+     the thing you see is different each time. The thought is on screen before
      it is said. Hover moves the cursor yourself. */
   (function whole() {
     var cv = document.getElementById('wholeCv');
     if (!cv || !cv.getContext) return;
     var host = cv.parentNode, ctx = cv.getContext('2d');
     var LW = 520, LH = 400;
-    var TEAL = '#3BD1D3', INK = '#f0f0f2', DIM = '#9adedf', MUTE = 'rgba(154,222,223,.55)';
+    var TEAL = '#3BD1D3', INK = '#f0f0f2', DIM = '#9adedf';
     var DAYS = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'];
     var X0 = 44, DW = 66, X1 = X0 + DW * 7;         /* the week axis */
     var dayX = function (d, t) { return X0 + d * DW + (t || 0) * DW; };
-    var BAND = [{ y: 44, h: 78, label: 'CUSTOMERS' }, { y: 132, h: 84, label: 'INVENTORY · MILO 1KG' }, { y: 226, h: 76, label: 'TEAM' }];
-    var THU = 3;
+    var BAND = [{ y: 44, h: 78 }, { y: 132, h: 84 }, { y: 226, h: 76 }];
 
-    /* visits: day, time of day, ok = bought something; the two on Thursday afternoon did not */
-    var VISITS = [[0, .2], [0, .5], [0, .8], [1, .3], [1, .7], [2, .15], [2, .5], [2, .85], [3, .2], [3, .4], [3, .6, 0], [3, .78, 0], [4, .3], [4, .6], [4, .85], [5, .15], [5, .4], [5, .65], [5, .9], [6, .5]];
-    /* stock of Milo through the week: level after each change, as [day, t, level]; 10 on Monday, out by Thursday, delivery Friday */
-    var STOCK = [[0, 0, 10], [0, .2, 9], [0, .5, 8], [0, .8, 7], [1, .3, 6], [1, .7, 5], [2, .15, 4], [2, .5, 3], [2, .85, 2], [3, .2, 1], [3, .4, 0], [4, .1, 12], [4, .3, 11], [4, .6, 10], [4, .85, 9], [5, .15, 8], [5, .4, 7], [5, .65, 6], [5, .9, 5], [6, .5, 4]];
-    var SHIFTS = [['Ana', 'Pia'], ['Ana', 'Ben'], ['Pia', 'Ben'], ['Ben'], ['Ana', 'Pia'], ['Ana', 'Ben', 'Pia'], ['Pia']];
-    var SEE = 'Thursday: the Milo was out, and two suki left with nothing.';
-    var ASK = ['Does Ben get to reorder, or do we order on Wednesday?', 'Is it the same every payday week?', 'Who was on last Thursday, and did it happen then too?'];
+    /* visits: [day, time, flag]; flag 0 = left with nothing (hollow), 2 = did not come (dashed) */
+    /* stock: [day, time, level] after each change; shifts: names per day; off: a ghost bar */
+    /* marks: what lights when the cursor stops: cust label over a day, stock mark, team bar */
+    var CASES = [
+      { span: [3, 3], item: 'MILO 1KG',
+        visits: [[0, .2], [0, .5], [0, .8], [1, .3], [1, .7], [2, .15], [2, .5], [2, .85], [3, .2], [3, .4], [3, .6, 0], [3, .78, 0], [4, .3], [4, .6], [4, .85], [5, .15], [5, .4], [5, .65], [5, .9], [6, .5]],
+        stock: [[0, 0, 10], [0, .2, 9], [0, .5, 8], [0, .8, 7], [1, .3, 6], [1, .7, 5], [2, .15, 4], [2, .5, 3], [2, .85, 2], [3, .2, 1], [3, .4, 0], [4, .1, 12], [4, .3, 11], [4, .6, 10], [4, .85, 9], [5, .15, 8], [5, .4, 7], [5, .65, 6], [5, .9, 5], [6, .5, 4]],
+        shifts: [['Ana', 'Pia'], ['Ana', 'Ben'], ['Pia', 'Ben'], ['Ben'], ['Ana', 'Pia'], ['Ana', 'Ben', 'Pia'], ['Pia']],
+        cust: { day: 3, text: 'left with nothing' },
+        smark: { kind: 'line', from: [3, .4], to: [4, .1], level: 0, text: 'out of stock' },
+        team: { day: 3, name: 'Ben', text: 'alone' },
+        see: 'Thursday: the Milo was out, and two suki left with nothing.',
+        ask: 'Does Ben get to reorder, or do we order on Wednesday?' },
+      { span: [5, 5], item: 'MILO 1KG',
+        visits: [[0, .3], [0, .7], [1, .3], [1, .7], [2, .4], [2, .8], [3, .3], [3, .6], [4, .2], [4, .5], [4, .8], [5, .1], [5, .22], [5, .35], [5, .5], [5, .62], [5, .76], [5, .9], [6, .5]],
+        stock: [[0, 0, 12], [0, .3, 11], [0, .7, 10], [1, .3, 9], [1, .7, 8], [2, .4, 7], [2, .8, 6], [3, .3, 5], [3, .6, 4], [4, .2, 3], [4, .5, 2], [4, .8, 1], [5, .1, 12], [5, .22, 11], [5, .35, 10], [5, .5, 9], [5, .62, 8], [5, .76, 7], [5, .9, 6], [6, .5, 5]],
+        shifts: [['Ana', 'Pia'], ['Ana', 'Ben'], ['Pia', 'Ben'], ['Ana', 'Ben'], ['Ana', 'Pia'], ['Pia'], ['Ben']],
+        cust: { day: 5, text: 'busiest day' },
+        smark: null,
+        team: { day: 5, name: 'Pia', text: 'alone' },
+        see: 'Saturday had the most visits, and Pia was alone.',
+        ask: 'Does Pia get to pick who joins her on Saturday?' },
+      { span: [0, 0], item: 'RICE 25KG',
+        visits: [[0, .3, 2], [0, .55], [0, .8], [1, .3], [1, .7], [2, .2], [2, .5], [2, .85], [3, .3], [3, .6], [4, .3], [4, .6], [4, .85], [5, .2], [5, .5], [5, .8], [6, .5]],
+        stock: [[0, 0, 7], [1, .3, 6], [1, .7, 5], [2, .5, 4], [3, .3, 3], [4, .3, 2], [4, .85, 1], [5, .5, 0], [6, .5, 0]],
+        shifts: [['Pia', 'Ben'], ['Ana', 'Ben'], ['Ana', 'Pia'], ['Ana', 'Ben'], ['Ana', 'Pia'], ['Ana', 'Ben', 'Pia'], ['Pia']],
+        off: { day: 0, name: 'Ana' },
+        cust: { day: 0, text: 'Aling Nena did not come' },
+        smark: { kind: 'line', from: [0, 0], to: [1, .3], level: 7, text: 'rice untouched' },
+        team: { day: 0, name: 'Ana', text: 'off' },
+        see: 'Monday: Aling Nena did not come, and Ana was off.',
+        ask: 'Does she come for the rice, or for Ana?' },
+      { span: [4, 6], item: 'MILO 1KG',
+        visits: [[0, .2], [0, .5], [0, .8], [1, .3], [1, .6], [1, .85], [2, .2], [2, .5], [2, .8], [3, .3], [3, .6], [3, .85], [4, .4], [4, .8], [5, .5], [6, .5]],
+        stock: [[0, 0, 10], [0, .2, 9], [0, .5, 8], [0, .8, 7], [1, .3, 6], [1, .6, 5], [1, .85, 4], [2, .2, 3], [2, .5, 2], [2, .8, 1], [4, .1, 12], [4, .4, 11], [4, .8, 10], [5, .5, 9], [6, .5, 9]],
+        shifts: [['Ana', 'Pia'], ['Ana', 'Ben'], ['Pia', 'Ben'], ['Ana', 'Ben'], ['Ana', 'Pia'], ['Ana', 'Ben'], ['Pia']],
+        cust: { day: 5, text: 'quiet weekend' },
+        smark: { kind: 'level', at: [6, .9], text: '9 still there' },
+        team: null,
+        see: 'Friday: the delivery came, and most of it was still there on Sunday.',
+        ask: 'Did we order for last week’s crowd, or this week’s?' }
+    ];
     var LOOP = 14000;
     var seek = /[?&]whole=(\d+)/.exec(location.search);      /* test hook: freeze at a time */
     var SEEK = seek ? +seek[1] : -1;
+    var caseQ = /[?&]case=(\d+)/.exec(location.search);
+    var CASE0 = caseQ ? +caseQ[1] : 0;
 
     var W = 0, H = 0, S = 1, ox = 0, oy = 0;
     function size() {
@@ -2858,8 +2894,10 @@
     }, { passive: true });
     cv.addEventListener('pointerleave', function () { px = py = -1e4; });
 
-    var loopN = 0, thuSince = -1;
+    var loopN = 0, onSince = -1;
     function draw(ms, now) {
+      var K = CASES[(CASE0 + loopN) % CASES.length];
+      var stopX = dayX((K.span[0] + K.span[1] + 1) / 2);
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
       ctx.clearRect(0, 0, W, H);
       ctx.translate(ox, oy); ctx.scale(S, S);
@@ -2870,109 +2908,113 @@
       var stack = ms < 3600 ? 0 : ioe(seg(ms, 3600, 4800));                                        /* then they line up on one week */
       var out = ms < 13000 ? 0 : ease(seg(ms, 13000, 13800));
       var fade = 1 - out;
-      /* the layers start on their own axes (each report has its own page), then snap onto one */
-      var shift = [lerp(-26, 0, stack), lerp(34, 0, stack), lerp(-14, 0, stack)];
+      var shift = [lerp(-26, 0, stack), lerp(34, 0, stack), lerp(-14, 0, stack)];                  /* own axes first, then one */
 
-      /* the cursor: sweeps once across the week, comes back and stops on Thursday; hover takes over */
+      /* the cursor: sweeps once across the week, comes back and stops where the layers line up; hover takes over */
       var cx = -1, auto = true;
       if (px > X0 - 10 && px < X1 + 10 && py > 20 && py < 320 && ms > 4800) { cx = Math.max(X0, Math.min(X1, px)); auto = false; }
       else if (ms >= 5000 && ms < 7600) cx = lerp(X0, X1, ioe(seg(ms, 5000, 7600)));
-      else if (ms >= 7600 && ms < 8800) cx = lerp(X1, dayX(THU, .5), ioe(seg(ms, 7600, 8800)));
-      else if (ms >= 8800) cx = dayX(THU, .5);
-      var atThu = cx >= dayX(THU) && cx < dayX(THU + 1) && stack >= 1;
-      if (atThu) { if (thuSince < 0) thuSince = now; } else thuSince = -1;
-      var hi = atThu ? ease((now - thuSince) / 600) : 0;                                           /* the three facts light up */
-
-      ctx.globalAlpha = fade;
+      else if (ms >= 7600 && ms < 8800) cx = lerp(X1, stopX, ioe(seg(ms, 7600, 8800)));
+      else if (ms >= 8800) cx = stopX;
+      var on = cx >= dayX(K.span[0]) && cx < dayX(K.span[1] + 1) && stack >= 1;
+      if (on) { if (onSince < 0) onSince = now; } else onSince = -1;
+      var hi = on ? ease((now - onSince) / 600) : 0;                                               /* the facts light up */
 
       /* day axis: appears as the layers stack */
       ctx.font = '600 10px ui-monospace, Menlo, monospace'; ctx.textAlign = 'center';
       for (var d = 0; d < 7; d++) {
-        var xd = dayX(d);
-        ctx.globalAlpha = fade * stack * (d === THU && hi > 0 ? 1 : 0.7);
-        ctx.fillStyle = d === THU && hi > 0 ? TEAL : DIM;
+        var xd = dayX(d), inSpan = d >= K.span[0] && d <= K.span[1];
+        ctx.globalAlpha = fade * stack * (inSpan && hi > 0 ? 1 : 0.7);
+        ctx.fillStyle = inSpan && hi > 0 ? TEAL : DIM;
         ctx.fillText(DAYS[d], xd + DW / 2, 26);
         ctx.fillStyle = 'rgba(154,222,223,' + 0.10 * stack + ')';
         ctx.fillRect(xd, 34, 1, 274);
       }
       ctx.fillStyle = 'rgba(154,222,223,' + 0.10 * stack + ')'; ctx.fillRect(X1, 34, 1, 274);
-
-      /* Thursday column glows when the lens is on it */
-      if (hi > 0) {
+      if (hi > 0) {                                                                                /* the column glows */
         var g = ctx.createLinearGradient(0, 34, 0, 308);
         g.addColorStop(0, 'rgba(59,209,211,' + 0.10 * hi + ')'); g.addColorStop(1, 'rgba(59,209,211,' + 0.02 * hi + ')');
-        ctx.globalAlpha = fade; ctx.fillStyle = g; ctx.fillRect(dayX(THU), 34, DW, 274);
+        ctx.globalAlpha = fade; ctx.fillStyle = g; ctx.fillRect(dayX(K.span[0]), 34, DW * (K.span[1] - K.span[0] + 1), 274);
       }
 
       /* band labels */
+      var labels = ['CUSTOMERS', 'INVENTORY · ' + K.item, 'TEAM'];
       ctx.textAlign = 'left'; ctx.font = '600 9px ui-monospace, Menlo, monospace';
       BAND.forEach(function (b, i) {
         ctx.globalAlpha = fade * inL[i] * 0.85; ctx.fillStyle = DIM;
-        ctx.fillText(b.label, X0 + shift[i], b.y + 10);
+        ctx.fillText(labels[i], X0 + shift[i], b.y + 10);
         ctx.fillStyle = 'rgba(154,222,223,' + 0.14 * inL[i] + ')';
         ctx.fillRect(X0 + shift[i], b.y + b.h, DW * 7, 1);
       });
 
-      /* layer 1: visits as dots along each day; the two that left with nothing are hollow */
-      var b0 = BAND[0], yv = b0.y + 46;
-      VISITS.forEach(function (v, i) {
-        var k = ease(seg(inL[0] * VISITS.length, i, i + 1.5)); if (k <= 0) return;
-        var ok = v[2] !== 0, x = dayX(v[0], v[1]) + shift[0];
-        var lit = !ok && hi > 0;
-        ctx.globalAlpha = fade * (ok ? 0.85 : 1) * k;
-        ctx.beginPath(); ctx.arc(x, yv + (ok ? 0 : -8), lit ? 5.5 : 4.5, 0, Math.PI * 2);
-        if (ok) { ctx.fillStyle = TEAL; ctx.fill(); }
-        else { ctx.strokeStyle = lit ? INK : TEAL; ctx.lineWidth = 1.5; ctx.stroke(); }
+      /* layer 1: visits as dots along each day */
+      var b0 = BAND[0], yv = b0.y + 46, V = K.visits;
+      V.forEach(function (v, i) {
+        var k = ease(seg(inL[0] * V.length, i, i + 1.5)); if (k <= 0) return;
+        var flag = v[2] === undefined ? 1 : v[2], x = dayX(v[0], v[1]) + shift[0];
+        var lit = hi > 0 && v[0] === K.cust.day && (flag !== 1 || K.cust.text === 'busiest day' || K.cust.text === 'quiet weekend');
+        ctx.globalAlpha = fade * k * (flag === 1 ? 0.85 : 1);
+        ctx.beginPath();
+        if (flag === 2) { ctx.setLineDash([2, 2]); ctx.arc(x, yv - 8, lit ? 6 : 5, 0, Math.PI * 2); ctx.strokeStyle = lit ? INK : TEAL; ctx.lineWidth = 1.5; ctx.stroke(); ctx.setLineDash([]); }
+        else if (flag === 0) { ctx.arc(x, yv - 8, lit ? 5.5 : 4.5, 0, Math.PI * 2); ctx.strokeStyle = lit ? INK : TEAL; ctx.lineWidth = 1.5; ctx.stroke(); }
+        else { ctx.arc(x, yv, lit ? 5.5 : 4.5, 0, Math.PI * 2); ctx.fillStyle = lit ? INK : TEAL; ctx.fill(); }
       });
       if (hi > 0) {
         ctx.globalAlpha = fade * hi; ctx.fillStyle = INK; ctx.font = '600 10px system-ui, -apple-system, sans-serif'; ctx.textAlign = 'center';
-        ctx.fillText('left with nothing', dayX(THU, .5), yv - 22);
+        var lw = ctx.measureText(K.cust.text).width / 2;                                        /* keep the label inside the week */
+        ctx.fillText(K.cust.text, Math.max(X0 + lw, Math.min(X1 - lw, dayX(K.cust.day, .5))), yv - 22);
       }
 
-      /* layer 2: the Milo level through the week as a step line; the zero stretch is the problem */
-      var b1 = BAND[1], yTop = b1.y + 16, yBot = b1.y + b1.h - 6;
+      /* layer 2: the stock level through the week as a step line */
+      var b1 = BAND[1], yTop = b1.y + 16, yBot = b1.y + b1.h - 6, ST = K.stock;
       var yl = function (lv) { return yBot - (lv / 12) * (yBot - yTop); };
-      var segs = STOCK.length - 1, reach = inL[1] * segs;
+      var reach = inL[1] * (ST.length - 1);
       ctx.globalAlpha = fade * (inL[1] > 0 ? 1 : 0); ctx.lineWidth = 1.5; ctx.strokeStyle = TEAL; ctx.lineJoin = 'round';
       ctx.beginPath();
-      for (var j = 0; j < STOCK.length; j++) {
+      for (var j = 0; j < ST.length; j++) {
         var k2 = cl(reach - j); if (k2 <= 0) break;
-        var pt = STOCK[j], x2 = dayX(pt[0], pt[1]) + shift[1], y2 = yl(pt[2]);
+        var pt = ST[j], x2 = dayX(pt[0], pt[1]) + shift[1], y2 = yl(pt[2]);
         if (j === 0) { ctx.moveTo(x2, y2); continue; }
-        var prev = STOCK[j - 1], xp = dayX(prev[0], prev[1]) + shift[1], yp = yl(prev[2]);
-        var xe = lerp(xp, x2, k2);
-        ctx.lineTo(xe, yp);                                                                        /* hold the level… */
+        var prev = ST[j - 1], xp = dayX(prev[0], prev[1]) + shift[1], yp = yl(prev[2]);
+        ctx.lineTo(lerp(xp, x2, k2), yp);                                                          /* hold the level… */
         if (k2 >= 1) ctx.lineTo(x2, y2);                                                           /* …then step */
       }
+      var lastP = ST[ST.length - 1];
+      if (reach >= ST.length - 1) ctx.lineTo(X1 + shift[1], yl(lastP[2]));
       ctx.stroke();
-      /* the empty stretch, Thursday 0 to Friday delivery */
-      if (reach >= 11) {
-        var xz0 = dayX(3, .4) + shift[1], xz1 = dayX(4, .1) + shift[1];
-        ctx.strokeStyle = hi > 0 ? INK : TEAL; ctx.lineWidth = hi > 0 ? 3 : 1.5;
-        ctx.beginPath(); ctx.moveTo(xz0, yl(0)); ctx.lineTo(xz1, yl(0)); ctx.stroke();
-        if (hi > 0) {
-          ctx.globalAlpha = fade * hi; ctx.fillStyle = INK; ctx.font = '600 10px system-ui, -apple-system, sans-serif'; ctx.textAlign = 'right';
-          ctx.fillText('out of stock', xz1 - 4, yl(0) - 14);
+      if (K.smark && hi > 0) {
+        var m = K.smark; ctx.globalAlpha = fade * hi; ctx.font = '600 10px system-ui, -apple-system, sans-serif';
+        if (m.kind === 'line') {
+          var xa = dayX(m.from[0], m.from[1]) + shift[1], xb = dayX(m.to[0], m.to[1]) + shift[1], ym = yl(m.level);
+          ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(xa, ym); ctx.lineTo(xb, ym); ctx.stroke();
+          ctx.fillStyle = INK; ctx.textAlign = m.level === 0 ? 'right' : 'left';
+          ctx.fillText(m.text, m.level === 0 ? xb - 4 : xa + 2, ym - 8);
+        } else {
+          var xm = dayX(m.at[0], m.at[1]) + shift[1], ym2 = yl(ST[ST.length - 1][2]);
+          ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(xm, ym2, 4, 0, Math.PI * 2); ctx.fill();
+          ctx.textAlign = 'right'; ctx.fillText(m.text, xm - 8, ym2 + 4);
         }
       }
       ctx.globalAlpha = fade * inL[1] * 0.6; ctx.fillStyle = DIM; ctx.font = '9px ui-monospace, Menlo, monospace'; ctx.textAlign = 'right';
       ctx.fillText('12', X0 - 6 + shift[1], yTop + 3); ctx.fillText('0', X0 - 6 + shift[1], yBot + 3);
 
-      /* layer 3: who was on shift each day, one bar per person */
+      /* layer 3: who was on shift each day, one bar per person; an off day shows as a ghost */
       var b2 = BAND[2];
       for (var d2 = 0; d2 < 7; d2++) {
         var k3 = ease(seg(inL[2] * 7, d2, d2 + 1.4)); if (k3 <= 0) continue;
-        var names = SHIFTS[d2], alone = names.length === 1;
+        var names = K.shifts[d2].slice();
+        var ghost = K.off && K.off.day === d2 ? K.off.name : null;
+        if (ghost) names.push(ghost);
         for (var n = 0; n < names.length; n++) {
+          var isGhost = ghost && n === names.length - 1;
           var bx = dayX(d2) + 5 + shift[2], by = b2.y + 18 + n * 17, bw = (DW - 10) * k3;
-          var litB = alone && d2 === THU && hi > 0;
-          ctx.globalAlpha = fade * k3 * (litB ? 1 : 0.8);
-          ctx.fillStyle = litB ? 'rgba(240,240,242,.18)' : 'rgba(59,209,211,.14)';
-          ctx.fillRect(bx, by, bw, 13);
-          ctx.fillStyle = litB ? INK : 'rgba(59,209,211,.55)'; ctx.fillRect(bx, by, 2, 13);
+          var litB = K.team && d2 === K.team.day && names[n] === K.team.name && hi > 0;
+          ctx.globalAlpha = fade * k3 * (litB ? 1 : isGhost ? 0.45 : 0.8);
+          if (isGhost) { ctx.setLineDash([2, 2]); ctx.strokeStyle = litB ? INK : 'rgba(59,209,211,.5)'; ctx.lineWidth = 1; ctx.strokeRect(bx + 0.5, by + 0.5, bw - 1, 12); ctx.setLineDash([]); }
+          else { ctx.fillStyle = litB ? 'rgba(240,240,242,.18)' : 'rgba(59,209,211,.14)'; ctx.fillRect(bx, by, bw, 13); ctx.fillStyle = litB ? INK : 'rgba(59,209,211,.55)'; ctx.fillRect(bx, by, 2, 13); }
           ctx.fillStyle = litB ? INK : DIM; ctx.font = (litB ? '600 ' : '') + '9px ui-monospace, Menlo, monospace'; ctx.textAlign = 'left';
-          ctx.fillText(names[n], bx + 7, by + 10);
-          if (litB) { ctx.fillText('alone', bx + 7, by + 27); }
+          ctx.fillText(names[n] + (isGhost && !litB ? ' · off' : ''), bx + 7, by + 10);
+          if (litB) { ctx.fillText(K.team.text, bx + 7, by + 27); }
         }
       }
 
@@ -2988,19 +3030,18 @@
 
       /* what you see, then what you ask */
       if (hi > 0) {
-        var since = now - thuSince;
+        var since = now - onSince;
         var t1 = cl((since - 300) / 1500), t2 = cl((since - 2100) / 1300);
-        var ask = ASK[loopN % ASK.length];
         ctx.textAlign = 'left';
         ctx.globalAlpha = fade * hi; ctx.fillStyle = DIM; ctx.font = '600 10px ui-monospace, Menlo, monospace';
         ctx.fillText('WHAT YOU SEE', X0, 330);
         ctx.fillStyle = INK; ctx.font = '500 14px system-ui, -apple-system, sans-serif';
-        ctx.fillText(SEE.slice(0, Math.floor(t1 * SEE.length)), X0, 349);
+        ctx.fillText(K.see.slice(0, Math.floor(t1 * K.see.length)), X0, 349);
         if (t2 > 0) {
           ctx.fillStyle = DIM; ctx.font = '600 10px ui-monospace, Menlo, monospace';
           ctx.fillText('WHAT YOU ASK', X0, 374);
           ctx.fillStyle = TEAL; ctx.font = '500 14px system-ui, -apple-system, sans-serif';
-          ctx.fillText(ask.slice(0, Math.floor(t2 * ask.length)), X0, 393);
+          ctx.fillText(K.ask.slice(0, Math.floor(t2 * K.ask.length)), X0, 393);
         }
       }
       ctx.globalAlpha = 1;
@@ -3008,8 +3049,8 @@
 
     if (REDUCE || SEEK >= 0) {                        /* one still frame */
       var at = SEEK >= 0 ? SEEK : 12600;
-      thuSince = 0; draw(at, at >= 8800 ? 4000 : 0);
-      if (SEEK < 0) window.addEventListener('resize', function () { size(); thuSince = 0; draw(at, 4000); });
+      onSince = 0; draw(at, at >= 8800 ? 4000 : 0);
+      if (SEEK < 0) window.addEventListener('resize', function () { size(); onSince = 0; draw(at, 4000); });
       return;
     }
     var visible = true, hidden = false, raf = 0, last = 0, t0 = performance.now();
