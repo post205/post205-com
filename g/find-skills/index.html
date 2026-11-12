@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="description" content="Install one Claude Code skill that finds and installs the rest. Every line to paste, in order, plus the weekly prompt that keeps your setup matched to your work.">
+<meta name="theme-color" content="#141416">
+<link rel="canonical" href="https://post205.com/g/find-skills/">
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="POST205">
+<meta property="og:title" content="The skill that finds skills">
+<meta property="og:description" content="Install one Claude Code skill that finds and installs the rest. Every line to paste, in order.">
+<meta property="og:url" content="https://post205.com/g/find-skills/">
+<meta property="og:image" content="https://post205.com/g/find-skills/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The skill that finds skills, a POST205 guide">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The skill that finds skills">
+<meta name="twitter:description" content="Install one Claude Code skill that finds and installs the rest. Every line to paste, in order.">
+<meta name="twitter:image" content="https://post205.com/g/find-skills/og.jpg">
+<title>The skill that finds skills</title>
+<style>
+  :root {
+    /* POST205 system tokens, see DESIGN.md */
+    --field:        #e7efee;
+    --surface:      #f7fcfc;
+    --surface-2:    #dce8e7;
+    --surface-deep: #0D2828;
+    --border:       #c7d9d7;
+    --border-2:     #b1c8c5;
+    --text:         #0b1b1b;
+    --text-2:       #41585a;
+    --text-3:       #5a7473;
+    --accent:       #0e9a9d;
+    --accent-text:  #0f7476;
+    --accent-dim:   rgba(14, 154, 157, 0.10);
+    --accent-border: rgba(14, 154, 157, 0.28);
+    --nav-bg:       rgba(20, 20, 22, 0.96);
+    --nav-accent:   #3BD1D3;
+    --nav-ink:      #7aacac;
+    --r-sm: 4px; --r-md: 7px; --r-lg: 10px;
+    --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+    --measure: 64ch;
+    --wide: 1040px;
+    --ease: cubic-bezier(.22, 1, .36, 1);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-padding-top: 76px; }
+  body { margin: 0; background: var(--field); color: var(--text); font-family: var(--sans); font-size: 16px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: var(--wide); margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px); }
+  .col { max-width: var(--measure); }
+
+  .mast { position: sticky; top: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px clamp(20px, 5vw, 48px); background: var(--nav-bg); border-bottom: 2px solid var(--nav-accent); }
+  .mast img { height: 24px; width: auto; mix-blend-mode: screen; opacity: .9; }
+  .mast .tag { font-family: var(--mono); font-size: 10px; letter-spacing: .09em; text-transform: uppercase; color: var(--nav-ink); }
+
+  h1, h2, h3 { letter-spacing: -0.01em; margin: 0; text-wrap: balance; }
+  h1 { font-size: clamp(34px, 6vw, 58px); font-weight: 800; line-height: 1.05; }
+  h2 { font-size: clamp(23px, 3.2vw, 32px); font-weight: 800; line-height: 1.12; }
+  h3 { font-size: 17px; font-weight: 700; line-height: 1.3; }
+  p { margin: 0; }
+  a { color: var(--accent-text); text-underline-offset: 2px; }
+  .label { font-family: var(--mono); font-size: 10px; letter-spacing: .09em; text-transform: uppercase; color: var(--text-3); }
+  .lede { font-size: clamp(17px, 2.2vw, 20px); line-height: 1.55; color: var(--text-2); }
+  .muted { color: var(--text-2); }
+
+  .top { padding: clamp(40px, 7vw, 72px) 0 clamp(28px, 5vw, 44px); display: flex; flex-direction: column; gap: 1rem; }
+  .hello { margin-top: 1.2rem; max-width: var(--measure); background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md); padding: 1.1rem 1.25rem 1.15rem; display: flex; flex-direction: column; gap: .6rem; }
+  .hello p { color: var(--text-2); }
+  .hello .sig { color: var(--text-3); font-size: 14px; }
+
+  section { padding: clamp(28px, 5vw, 48px) 0; border-top: 1px solid var(--border); }
+  .sec-head { display: flex; flex-direction: column; gap: .6rem; margin-bottom: 1.5rem; }
+  .sec-head p { max-width: var(--measure); color: var(--text-2); }
+
+  /* facts row */
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; max-width: 760px; margin-top: 1.2rem; }
+  .fact { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md); padding: .8rem .95rem; }
+  .fact b { display: block; font-size: 20px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.1; }
+  .fact span { display: block; font-size: 13px; color: var(--text-3); margin-top: .25rem; }
+
+  /* steps */
+  .steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1.6rem; counter-reset: s; }
+  .steps > li { display: grid; grid-template-columns: 34px 1fr; gap: 14px; counter-increment: s; }
+  .steps > li::before { content: counter(s); font-family: var(--mono); font-size: 12px; color: var(--accent-text); background: var(--accent-dim); border: 1px solid var(--accent-border); border-radius: 50%; width: 30px; height: 30px; display: grid; place-items: center; margin-top: 2px; }
+  .step-body { display: flex; flex-direction: column; gap: .55rem; max-width: var(--measure); min-width: 0; }
+
+  /* a literal thing on screen: a menu item, a button, a key */
+  .ui.wrap { white-space: normal; }
+  .ui { font-family: var(--mono); font-size: .88em; background: var(--accent-dim); color: var(--accent-text); border: 1px solid var(--accent-border); padding: .05em .38em; border-radius: 3px; white-space: nowrap; }
+
+  /* copy blocks */
+  .cp { position: relative; background: var(--surface-deep); color: #e6f4f4; border-radius: var(--r-lg); padding: .95rem 5.4rem .95rem 1.05rem; font-family: var(--mono); font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; margin: .25rem 0; }
+  .cp.prose { font-family: var(--sans); font-size: 15px; line-height: 1.55; }
+  .cp .dollar { color: var(--nav-ink); user-select: none; }
+  .cp button { position: absolute; top: 9px; right: 9px; font: 600 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--surface-deep); background: var(--nav-accent); border: 0; border-radius: var(--r-sm); padding: 8px 10px; cursor: pointer; }
+  .cp button:active { transform: translateY(1px); }
+  .cp button.ok { background: #e6f4f4; }
+  .cap { font-size: 13px; color: var(--text-3); }
+
+  .note { border-left: 2px solid var(--accent); background: var(--accent-dim); padding: .7rem .95rem; border-radius: 0 var(--r-sm) var(--r-sm) 0; max-width: var(--measure); }
+
+  table { border-collapse: collapse; width: 100%; max-width: var(--measure); font-size: 14px; }
+  td { padding: .5rem .6rem .5rem 0; border-top: 1px solid var(--border); vertical-align: top; }
+  td:first-child { font-family: var(--mono); white-space: nowrap; color: var(--accent-text); width: 1%; padding-right: 1.2rem; }
+  tr:first-child td { border-top: 0; }
+
+  .checks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .8rem; max-width: var(--measure); }
+  .checks li { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md); padding: .85rem 1rem; }
+  .checks b { display: block; margin-bottom: .15rem; }
+
+  footer { border-top: 1px solid var(--border); padding: 2rem 0 3rem; font-size: 13px; color: var(--text-3); display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; }
+  footer a { color: var(--text-2); }
+
+  @media (max-width: 600px) {
+    .cp { padding-right: 1.05rem; padding-bottom: 2.9rem; }
+    .cp button { top: auto; bottom: 9px; right: 9px; }
+    .steps > li { grid-template-columns: 28px 1fr; gap: 10px; }
+    .steps > li::before { width: 26px; height: 26px; font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="mast">
+  <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMMAAABACAMAAACQhTPuAAAAUVBMVEVHcEw60NJOxsY60dM60dMEvsA60NI70tU709U71NY60dM81NU60tM7z9M70tM70tQ50dE60dM60dM60dM70dM+3uE+3d892ds/4eM81ddC6eygt4k3AAAAFHRSTlMA/QP8swH4wMrf2gVhFkSLMHXvmz1DyG4AAAPzSURBVGje7ZvrmqMgDIZRVNR6alXQ3v+FLk4lAVos2na3zyz5NXkikHdQ+DiUEIelhIlstbk8SV9ZTFquIhmtqxEc0TUYEZV8Ess0M0TGqqbg8Da+gCd6rUxKTiUUEozkWj4kASfLyAYDp8PN5sJimFRkmOsKnIh3zRStDh0tBgGRqarnAZw2zmYok5gMhVARLhn4WkMkJMOoqhsiHwYqPs0QORmoxiACQ2AIDIHhFzCILPoxejfHjWtExpY5bv17mePQ4TYDRJY5LqLKWeY4KGMzzOqx2xynHMnAIYWMpGgWQ34V/GbTxWToIcKn+ozOtWvAEVeL4cohcq4ndNp4nsCxGC4YyUmJ+RSEYat8ox9alijrTYYKI0ndoMO6TnMaIx8jUmN5VsWaczYZeoy0Wj6sJ2ctBSNrJ487dMjSN1dRghW64Fr+35pZFegRzTmRpsDqGuNd6rRIRU5YKK1zjLRmPzAjOUerMRHKZuNlPGTyLZtmqM76HiZsyHxj6ow/TGH5HkYVmfKN5KLo4aBwlIG7xyVoaLQYLsPTcYnKccmd3ADD7HsYfOYHm8FvfggMgSEw/C8MVNm7xlaozmaAhu7G1scp3MbWNbI5tsIc9yO4XArwTnxoj+HfJ1K5Nd+EEYuBjsKp+QRqvtjRqlSnaO2rQiYlTc7WylhuaQ1ohuWVycAwYmmNBCO998twAov9HpOCVnPerA03kjNT0CxmIMyKxNkpMTlr+q2uNKfz1XxGP+TFQ9m5aD49nwQdRnqsrjTehLgYZ9RYbob2qpSd4HINBDJvkmsgdOzvYX6u+Sb7m1aaT8h8ygmSK0gC1YnZZChRY20y4Fp01taidFmLUqfmo27NR300Xy7AWdaiFJbDFoMaxJ8wvLgncGx+8NkTCAyBITD8QgbQWE/GViXTFgZwfvb5Pqb5cqjhts8HatWa41BjlRsMjn0+sbnPt6X5uI/mK8Ex9/mEydDnbDWpsTa0BjzG8rrRnK7THFvzYcTSGglG7jSfFjGSa7E69hWbdl7NpJ5tpj7rh6Uf0Oo0dsj61CjTaWVc2js3+sHORxensh/QDq3WWm3TufNa/B1ZA21W5/gedjDguES9GXaPS5vVwbgUGePSDgacHwZ/hr3zwxMGj3MgTwb6CxhCP4R+CP2A6+loB8POM5RnYyukcHCOg00FsWOO23mWtc2A+xpi4+SQ+OwvlV2qnw/qR32W1th9pmgfa8b64aVjf+nDmu2DdRsH3KlfPxw6Y08+d8bO8dYB830ZX7vrwPW7DvzAXQdxte467D/b/b47J/vPgb7v7k9gCAyBITB8L8P47xhevLMON/Avwp/B47cDl7/324E/r9lSiaUd//UAAAAASUVORK5CYII=" alt="POST205">
+  <span class="tag">Guide</span>
+</nav>
+
+<div class="wrap">
+
+  <header class="top">
+    <p class="label">Claude Code &middot; from the reel</p>
+    <h1>The skill that finds skills</h1>
+    <p class="lede col">One skill that searches the whole skills directory for you. Describe the job, it finds the closest match, and installs it. Setup is a few minutes, and after that you never browse the list again.</p>
+    <div class="hello">
+      <p>Hi, Toffer here. You asked for this under the reel, so here it is in one place. Everything below is copy and paste, in order. If your screen does not match what I describe, message me on Instagram and I will sort it out.</p>
+      <p class="sig">Toffer &middot; <a href="https://instagram.com/post205.com">@post205.com</a></p>
+    </div>
+  </header>
+
+  <section>
+    <div class="sec-head">
+      <p class="label">What it is</p>
+      <h2>One skill that does the searching.</h2>
+      <p>A skill is a file that teaches Claude how to do one job well. There are hundreds of thousands of them in the open directory, which is far more than anyone will read. find-skills is the one that reads it for you. When you ask Claude for help with a job, it checks the leaderboard, searches the directory, shows you the best match with how many people have installed it, and installs it once you say yes.</p>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>vercel-labs</b><span>who made it, open source, MIT</span></div>
+      <div class="fact"><b>4.3M installs</b><span>top of the skills.sh leaderboard</span></div>
+      <div class="fact"><b>39k stars</b><span>on GitHub, as of 12 Nov 2026</span></div>
+    </div>
+    <p class="note" style="margin-top:1.4rem"><b>Ask for the job, not the skill.</b> &ldquo;I need to write better cold emails&rdquo; finds more than &ldquo;email skill&rdquo;.</p>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <p class="label">Before you start</p>
+      <h2>Two things to check.</h2>
+    </div>
+    <ol class="steps">
+      <li><div class="step-body">
+        <h3>VS Code, with Claude Code inside it</h3>
+        <p class="muted">If you set up from my session you already have both. If not: install <a href="https://code.visualstudio.com/">VS Code</a>, open it, click the Extensions icon on the left, search <span class="ui">Claude Code</span>, press Install, and sign in with your Anthropic account.</p>
+      </div></li>
+      <li><div class="step-body">
+        <h3>Node.js, version 22.20 or newer</h3>
+        <p class="muted">In VS Code, open the terminal from the menu: <span class="ui">Terminal &rsaquo; New Terminal</span>. A panel opens at the bottom. Paste this and press Enter:</p>
+        <div class="cp"><span class="dollar">$ </span><code>node -v</code><button type="button" data-copy="node -v">Copy</button></div>
+        <p class="muted">It should print a version like <span class="ui">v22.20.0</span> or higher. If it prints a lower number, or says <span class="ui">command not found</span>, download the LTS build from <a href="https://nodejs.org/">nodejs.org</a>, install it, quit VS Code fully, open it again, and run the line once more.</p>
+      </div></li>
+    </ol>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <p class="label">Install</p>
+      <h2>One line in the terminal.</h2>
+      <p>Same terminal panel. Paste this and press Enter.</p>
+    </div>
+    <div class="cp"><span class="dollar">$ </span><code>npx skills add vercel-labs/skills --skill find-skills -a claude-code -g -y</code><button type="button" data-copy="npx skills add vercel-labs/skills --skill find-skills -a claude-code -g -y">Copy</button></div>
+    <p class="cap col" style="margin-top:.6rem">The first time, it asks to download the skills package. Press <span class="ui">y</span>. It ends with <span class="ui">Installed 1 skill</span> and a reminder to review skills before use. The reminder is fair, and there is a section on it below.</p>
+    <table style="margin-top:1.3rem">
+      <tr><td>-a claude-code</td><td>gives the skill to Claude Code. Use <span class="ui">-a codex</span> if you use Codex instead.</td></tr>
+      <tr><td>-g</td><td>installs it for every folder on your computer, not just the one you have open.</td></tr>
+      <tr><td>-y</td><td>skips the questions.</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <p class="label">Use it</p>
+      <h2>Describe the job in the chat.</h2>
+      <p>Open the Claude Code chat, the Claude icon on the left of VS Code, and type what you are trying to do. Three that work:</p>
+    </div>
+    <div class="col" style="display:flex; flex-direction:column; gap:.6rem">
+      <div class="cp prose"><code>Find me a skill for writing cold emails to clinics.</code><button type="button" data-copy="Find me a skill for writing cold emails to clinics.">Copy</button></div>
+      <div class="cp prose"><code>Is there a skill that turns a document into a slide deck?</code><button type="button" data-copy="Is there a skill that turns a document into a slide deck?">Copy</button></div>
+      <div class="cp prose"><code>I keep writing the same follow-up messages to customers. Is there a skill for that?</code><button type="button" data-copy="I keep writing the same follow-up messages to customers. Is there a skill for that?">Copy</button></div>
+    </div>
+    <p class="col muted" style="margin-top:1.1rem">Claude comes back with one or two options, each with its install count and who made it, and asks before installing. Reply <span class="ui">yes</span> or <span class="ui">install the first one</span>. The skill is ready in the same chat.</p>
+    <p class="col muted" style="margin-top:.9rem">You can also search from the terminal, which gives you a list to arrow through:</p>
+    <div class="cp"><span class="dollar">$ </span><code>npx skills find cold email</code><button type="button" data-copy="npx skills find cold email">Copy</button></div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <p class="label">Once a week</p>
+      <h2>Let the week pick the skills.</h2>
+      <p>This is the part that makes it worth having. Open the folder you work in most, paste this into the Claude Code chat, and read what it brings back.</p>
+    </div>
+    <div class="cp prose col"><code>Look back at what we worked on in this folder this week. List the jobs that came up more than once. For each one, search for a skill that would do it better, show me the best option with its install count and who made it, and ask me before installing anything.</code><button type="button" data-copy="Look back at what we worked on in this folder this week. List the jobs that came up more than once. For each one, search for a skill that would do it better, show me the best option with its install count and who made it, and ask me before installing anything.">Copy</button></div>
+    <p class="col muted" style="margin-top:1rem">It only looks at work that actually happened, so what it finds matches the week you had.</p>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <p class="label">Before you say yes</p>
+      <h2>A skill is someone else&rsquo;s instructions.</h2>
+      <p>Claude follows a skill with the same permissions you have on your computer. The installer says it on every run: review skills before use. find-skills already shows you the first two of these. Ask for the third.</p>
+    </div>
+    <ul class="checks">
+      <li><b>Install count</b> Thousands is normal. Under a hundred, read it first.</li>
+      <li><b>Who made it</b> vercel-labs, anthropics, or a company you already use. An unknown name with a new repo is a maybe, not a yes.</li>
+      <li><b>What it tells Claude to do</b> Before installing, ask: <span class="ui wrap">show me what this skill instructs you to do</span>. If it wants to send data somewhere or run things you do not recognise, skip it.</li>
+    </ul>
+    <p class="col muted" style="margin-top:1.2rem">Housekeeping, when you want it. <span class="ui">npx skills list</span> shows what you have, <span class="ui">npx skills update</span> brings them up to date, and <span class="ui">npx skills remove</span> takes one out.</p>
+  </section>
+
+  <footer>
+    <span>&copy; 2026 POST205, Inc.</span>
+    <a href="https://post205.com/">post205.com</a>
+    <a href="https://instagram.com/post205.com">Instagram</a>
+    <span>Shared by link. Not listed anywhere.</span>
+  </footer>
+
+</div>
+
+<script>
+  document.querySelectorAll('.cp button[data-copy]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var t = b.getAttribute('data-copy');
+      var done = function () { b.textContent = 'Copied'; b.classList.add('ok'); setTimeout(function () { b.textContent = 'Copy'; b.classList.remove('ok'); }, 1600); };
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(t).then(done, function () { fallback(t); done(); }); }
+      else { fallback(t); done(); }
+    });
+  });
+  function fallback(t) {
+    var ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '-1000px'; document.body.appendChild(ta);
+    ta.select(); try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(ta);
+  }
+</script>
+</body>
+</html>
