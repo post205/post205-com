@@ -4,5 +4,7 @@ Disallow: /p/
 Disallow: /sa/
 Disallow: /g/
 Disallow: /w/
+Disallow: /oi/
+Disallow: /in/
 
 Sitemap: https://post205.com/sitemap.xml

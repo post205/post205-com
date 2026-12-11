@@ -6,6 +6,19 @@
 
 # Chat lead pipeline (submit-lead): client calls /api/submit-lead.
 # Inert until TELEGRAM_BOT_TOKEN / OPS_LEAD_ENDPOINT env vars are set in Netlify.
+# Old address of the Organic Intelligence partner page. Must sit above any /p/* rule.
+[[redirects]]
+  from = "/p/rtd2vv4viz2j/*"
+  to = "/oi/websites/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/p/rtd2vv4viz2j"
+  to = "/oi/websites/"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/api/*"
   to = "/.netlify/functions/:splat"
@@ -34,6 +47,12 @@
   [headers.values]
     X-Frame-Options = "ALLOWALL"
     Content-Security-Policy = "frame-ancestors 'self' https://post205.com"
+
+# Demo Shop is a test store for the Messenger order flow. Shared by link only.
+[[headers]]
+  for = "/demo-shop/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
 
 # Presentation decks under /p/ are unlisted (robots.txt disallows /p/ too)
 [[headers]]
@@ -172,3 +191,15 @@
   for = "/bni/1-2-1.html"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
+
+# Partner pages for Organic Intelligence (/oi/*): password gate over an encrypted payload, keep out of search
+[[headers]]
+  for = "/oi/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-store"
+
+[[redirects]]
+  from = "/oi"
+  to = "/oi/websites/"
+  status = 302
