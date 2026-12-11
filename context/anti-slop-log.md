@@ -177,3 +177,13 @@ Left as is, on purpose: "Most hires here come through a referral and a feeling."
 | "because why starts the defending" / "cut down to what fits at a counter" | Writerly phrasing. | "which only makes people defend themselves" / "cut down to the ones that fit at a counter" | plain words |
 | "A cell is how far you have handed that task over." (closer) | Restated the paragraph's first sentence for a landing. | Cut. | stop when the content stops |
 | "The number above the board is how many things came to you this week." (homepage) | Leads with "the number". | "Above the board is what still came to you this week." | no counting openers |
+
+### 2026-12-11 · partner price list (`p/`, encrypted payload)
+
+Toffer: "remove ai slop and noise. keep it simpler and clear." First version ran 1,085 words with a calculator, a data diagram and a "moving up" section. Cut to 433 words.
+
+- **Headline that describes instead of naming** — "A landing page that brings in inquiries.", "A full site the client can keep adding to." → "Landing page", "Full website with CMS".
+- **Section headline as a sentence about the section** — "What each one is.", "What the 72 hours covers.", "How we bill Organic Intelligence." → no headline, "Changes", "Billing".
+- **Cute benefit headline** — "The Page fee counts toward a Site.", "Try a price and see what you keep." → one billing line; calculator removed because the "You keep" row already says it.
+- **Restating the card in a diagram section.** The database line on each card was enough. A small graphic on the card replaced the section.
+- **Rule for price lists:** label, bullets of five words, one table. A partner reads it to find a number.
