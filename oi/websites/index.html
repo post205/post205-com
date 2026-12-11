@@ -66,13 +66,15 @@
   .pk-list { margin: 0; padding: 0 0 0 1.05rem; font-size: 14.5px; color: var(--text); display: flex; flex-direction: column; gap: .35rem; }
   .pk-db { font-size: 14px; color: var(--text-2); border-left: 2px solid var(--accent); background: var(--accent-dim); padding: .55rem .75rem; border-radius: 0 var(--r-sm) var(--r-sm) 0; margin-top: auto; }
   .pr { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: .3rem; font-variant-numeric: tabular-nums; }
-  .pr th { font: 10px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--text-3); text-align: right; padding: 0 0 .35rem .9rem; font-weight: 400; }
+  .pr th { white-space: nowrap; font: 10px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--text-3); text-align: right; padding: 0 0 .35rem .9rem; font-weight: 400; }
   .pr td { padding: .5rem 0 .5rem .9rem; border-top: 1px solid var(--border); text-align: right; white-space: nowrap; }
   .pr td:first-child { text-align: left; white-space: normal; color: var(--text-2); padding-left: 0; font-size: 13.5px; }
   .pr-a td:not(:first-child) { font-weight: 800; font-size: 16px; }
   .pr-m td { color: var(--accent-text); }
   .pr-m td:not(:first-child) { font-weight: 700; }
 
+  .pr.add td:first-child { font-size: 14.5px; color: var(--text); }
+  .pr.add td:not(:first-child) { font-weight: 700; }
   .calc { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 1.2rem; max-width: 760px; }
   .calc-tabs { display: inline-flex; border: 1px solid var(--border-2); border-radius: var(--r-md); overflow: hidden; margin-bottom: 1.1rem; }
   .calc-tabs button { font: 600 14px var(--sans); padding: .5rem 1.1rem; border: 0; background: transparent; color: var(--text-2); cursor: pointer; }
