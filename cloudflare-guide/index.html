@@ -19,156 +19,140 @@
     /* POST205 system tokens, see DESIGN.md */
     --field:        #e7efee;
     --surface:      #f7fcfc;
-    --surface-2:    #dce8e7;
     --surface-deep: #0D2828;
     --border:       #c7d9d7;
-    --border-2:     #b1c8c5;
     --text:         #0b1b1b;
     --text-2:       #41585a;
     --text-3:       #5a7473;
     --accent:       #0e9a9d;
     --accent-text:  #0f7476;
-    --accent-dim:   rgba(14, 154, 157, 0.10);
-    --accent-border: rgba(14, 154, 157, 0.28);
     --stop:         #c0392b;
-    --stop-dim:     rgba(192, 57, 43, 0.08);
     --nav-bg:       rgba(20, 20, 22, 0.96);
     --nav-accent:   #3BD1D3;
     --nav-ink:      #7aacac;
+    /* Cloudflare's own colours, used only inside the pictures of its screens */
+    --cf-orange: #F38020;
+    --cf-blue:   #0051C3;
+    --cf-ink:    #1d1f20;
+    --cf-mute:   #6b7075;
+    --cf-line:   #d9dcde;
+    --cf-side:   #f4f5f6;
     --r-sm: 4px; --r-md: 7px; --r-lg: 10px;
     --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
     --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
-    --measure: 64ch;
+    --measure: 62ch;
     --wide: 1040px;
   }
   *, *::before, *::after { box-sizing: border-box; }
   html { scroll-padding-top: 76px; scroll-behavior: smooth; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-  body { margin: 0; background: var(--field); color: var(--text); font-family: var(--sans); font-size: 17px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+  body { margin: 0; background: var(--field); color: var(--text); font-family: var(--sans); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
   .wrap { max-width: var(--wide); margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px); }
-  .col { max-width: var(--measure); }
 
   .mast { position: sticky; top: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px clamp(20px, 5vw, 48px); background: var(--nav-bg); border-bottom: 2px solid var(--nav-accent); }
   .mast img { height: 24px; width: auto; mix-blend-mode: screen; opacity: .9; }
   .mast .tag { font-family: var(--mono); font-size: 10px; letter-spacing: .09em; text-transform: uppercase; color: var(--nav-ink); }
 
   h1, h2, h3 { letter-spacing: -0.01em; margin: 0; text-wrap: balance; }
-  h1 { font-size: clamp(34px, 6vw, 58px); font-weight: 800; line-height: 1.05; }
+  h1 { font-size: clamp(34px, 6vw, 56px); font-weight: 800; line-height: 1.05; }
   h2 { font-size: clamp(24px, 3.2vw, 32px); font-weight: 800; line-height: 1.12; }
   h3 { font-size: 18px; font-weight: 700; line-height: 1.3; }
   p { margin: 0; }
   a { color: var(--accent-text); text-underline-offset: 2px; }
   .label { font-family: var(--mono); font-size: 10px; letter-spacing: .09em; text-transform: uppercase; color: var(--text-3); }
-  .lede { font-size: clamp(18px, 2.2vw, 21px); line-height: 1.55; color: var(--text-2); }
 
-  .top { padding: clamp(40px, 7vw, 72px) 0 clamp(28px, 5vw, 44px); display: flex; flex-direction: column; gap: 1rem; }
+  /* Cloudflare's name and cloud, wherever we mean their product */
+  .cfmark { display: inline-flex; align-items: center; gap: 7px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; font-size: 13px; color: var(--cf-ink); }
+  .cfmark svg { width: 26px; height: 26px; fill: var(--cf-orange); flex: none; }
 
-  /* the promise that nothing breaks */
-  .safe { margin-top: .6rem; max-width: var(--measure); background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 0 var(--r-md) var(--r-md) 0; padding: 1rem 1.2rem; }
-  .safe b { display: block; margin-bottom: .2rem; }
-  .safe p { color: var(--text-2); }
-
-  /* the path, as a row of jump links */
-  .path { list-style: none; margin: 1.4rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-width: 860px; counter-reset: p; }
-  .path a { counter-increment: p; display: flex; flex-direction: column; gap: .3rem; height: 100%; text-decoration: none; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md); padding: .8rem .9rem; }
-  .path a::before { content: "Step " counter(p); font-family: var(--mono); font-size: 10px; letter-spacing: .09em; text-transform: uppercase; color: var(--accent-text); }
-  .path a b { font-weight: 700; line-height: 1.25; }
-  .path a span { font-size: 14px; color: var(--text-3); }
-  .path a:hover { border-color: var(--accent); }
+  .top { padding: clamp(36px, 6vw, 64px) 0 clamp(28px, 5vw, 44px); display: flex; flex-direction: column; gap: 1.1rem; max-width: var(--measure); }
+  .top .cfmark { font-size: 15px; }
+  .top .cfmark svg { width: 34px; height: 34px; }
+  .why { display: flex; flex-direction: column; gap: .9rem; font-size: clamp(17px, 2vw, 19px); color: var(--text-2); }
+  .why b { color: var(--text); }
+  .safe { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 0 var(--r-md) var(--r-md) 0; padding: .9rem 1.1rem; color: var(--text-2); }
+  .safe b { color: var(--text); }
+  .part { margin: 0; padding-left: 1.3rem; display: flex; flex-direction: column; gap: .25rem; }
+  .part a { color: var(--text); font-weight: 700; }
 
   section { padding: clamp(30px, 5vw, 52px) 0; border-top: 1px solid var(--border); }
-  .sec-head { display: flex; flex-direction: column; gap: .6rem; margin-bottom: 1.6rem; }
-  .sec-head p { max-width: var(--measure); color: var(--text-2); }
+  .sec-head { display: flex; flex-direction: column; gap: .55rem; margin-bottom: 1.6rem; max-width: var(--measure); }
+  .sec-head p { color: var(--text-2); }
 
-  .need { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .7rem; max-width: var(--measure); }
-  .need li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; }
-  .need li::before { content: ""; width: 14px; height: 14px; margin-top: .45em; border: 2px solid var(--accent); border-radius: 3px; }
-  .need span { color: var(--text-2); }
-
-  /* numbered moves inside a step */
   .moves { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2.2rem; counter-reset: m; }
   .moves > li { display: grid; grid-template-columns: 34px 1fr; gap: 14px; counter-increment: m; }
-  .moves > li::before { content: counter(m, lower-alpha); font-family: var(--mono); font-size: 13px; color: var(--accent-text); background: var(--accent-dim); border: 1px solid var(--accent-border); border-radius: 50%; width: 30px; height: 30px; display: grid; place-items: center; margin-top: 1px; }
+  .moves > li::before { content: counter(m); font-family: var(--mono); font-size: 13px; font-weight: 700; color: #fff; background: var(--surface-deep); border-radius: 50%; width: 30px; height: 30px; display: grid; place-items: center; margin-top: 1px; }
   .move { display: flex; flex-direction: column; gap: .7rem; max-width: var(--measure); min-width: 0; }
   .move p { color: var(--text-2); }
   .move p b { color: var(--text); }
 
-  /* a word that appears on their screen */
-  .ui { font-family: var(--mono); font-size: .86em; background: var(--accent-dim); color: var(--accent-text); border: 1px solid var(--accent-border); padding: .05em .38em; border-radius: 3px; white-space: nowrap; }
+  /* a word that appears on Cloudflare's screen */
+  .ui { font-weight: 700; color: var(--cf-ink); background: #fff; border: 1px solid var(--cf-line); padding: .05em .4em; border-radius: var(--r-sm); white-space: nowrap; }
 
-  /* drawn screens */
-  .shot { margin: .3rem 0 0; max-width: 520px; border: 1px solid var(--border-2); border-radius: var(--r-lg); overflow: hidden; background: var(--surface); }
-  .shot .bar { display: flex; align-items: center; gap: 10px; background: var(--surface-deep); padding: 8px 12px; }
-  .shot .dots { display: flex; gap: 5px; flex: none; }
-  .shot .dots i { width: 8px; height: 8px; border-radius: 50%; background: #2c5252; }
-  .shot .url { font-family: var(--mono); font-size: 11px; color: #9fc4c4; background: #143838; border-radius: 3px; padding: 3px 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
-  .shot .body { padding: 18px; display: flex; flex-direction: column; gap: 12px; font-size: 14px; line-height: 1.4; }
-  .shot .ttl { font-weight: 700; font-size: 16px; }
-  .shot .fl { display: flex; flex-direction: column; gap: 4px; }
-  .shot .fl > span { font-size: 12px; color: var(--text-3); }
-  .shot .in { border: 1px solid var(--border-2); border-radius: var(--r-sm); background: #fff; padding: 9px 10px; color: var(--text); font-family: var(--mono); font-size: 13px; overflow-wrap: anywhere; }
-  .shot .in.ghost { color: var(--text-3); }
-  .shot .b { align-self: flex-start; border: 1px solid var(--border-2); background: var(--surface-2); color: var(--text-2); border-radius: var(--r-sm); padding: 8px 14px; font-weight: 700; font-size: 13px; }
-  .shot .hit { position: relative; background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 0 0 4px var(--accent-dim), 0 0 0 5px var(--accent-border); }
-  .shot .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-  .shot .side { display: grid; grid-template-columns: 132px 1fr; }
-  .shot .side nav { background: var(--surface-2); border-right: 1px solid var(--border); padding: 14px 10px; display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--text-3); }
-  .shot .side nav span { padding: 6px 8px; border-radius: var(--r-sm); }
-  .shot .side nav .on { background: var(--accent); color: #fff; font-weight: 700; box-shadow: 0 0 0 3px var(--accent-dim); }
-  .shot .plan { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .shot .plan div { border: 1px solid var(--border); border-radius: var(--r-sm); padding: 10px 8px; text-align: center; color: var(--text-3); font-size: 13px; }
-  .shot .plan .pick { border: 2px solid var(--accent); color: var(--text); font-weight: 700; background: var(--accent-dim); }
-  .shot .plan small { display: block; font-weight: 400; font-size: 11px; color: var(--text-3); margin-top: 2px; }
-  .shot .rec { display: grid; grid-template-columns: 52px 1fr; gap: 6px 10px; font-family: var(--mono); font-size: 12px; color: var(--text-2); }
-  .shot .rec b { color: var(--text-3); font-weight: 400; }
-  .shot .rec span { overflow-wrap: anywhere; }
-  .shot .ns { border: 1px dashed var(--border-2); border-radius: var(--r-sm); padding: 9px 10px; font-family: var(--mono); font-size: 13px; color: var(--text); background: #fff; overflow-wrap: anywhere; }
-  .shot .chip { align-self: flex-start; font-size: 12px; border: 1px solid var(--border-2); border-radius: 99px; padding: 3px 10px; color: var(--text-2); background: #fff; }
-  .shot .chip.on { border-color: var(--accent); background: var(--accent-dim); color: var(--accent-text); font-weight: 700; }
-  .cap { font-size: 13px; color: var(--text-3); max-width: 520px; }
+  /* pictures of Cloudflare's screens, in Cloudflare's colours */
+  .cf { margin: .2rem 0 0; max-width: 520px; background: #fff; color: var(--cf-ink); border: 1px solid var(--cf-line); border-radius: var(--r-lg); overflow: hidden; font-size: 14px; line-height: 1.4; }
+  .cf-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 14px; border-bottom: 1px solid var(--cf-line); }
+  .cf-top small { font-size: 12px; color: var(--cf-mute); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cf-body { padding: 18px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .cf-side { display: grid; grid-template-columns: 138px 1fr; }
+  .cf-side nav { background: var(--cf-side); border-right: 1px solid var(--cf-line); padding: 12px 8px; display: flex; flex-direction: column; gap: 2px; font-size: 13px; color: var(--cf-mute); }
+  .cf-side nav span { padding: 6px 8px; border-radius: var(--r-sm); }
+  .cf-side nav .sub { padding-left: 18px; }
+  .cf-side nav .on { background: #e2ecfb; color: var(--cf-blue); font-weight: 700; }
+  .cf-ttl { font-weight: 700; font-size: 17px; }
+  .cf-fl { display: flex; flex-direction: column; gap: 4px; }
+  .cf-fl > span { font-size: 12px; font-weight: 700; }
+  .cf-in { border: 1px solid #b6bbbf; border-radius: var(--r-sm); padding: 9px 10px; overflow-wrap: anywhere; }
+  .cf-act { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .cf-btn { background: var(--cf-blue); color: #fff; border-radius: 6px; padding: 9px 16px; font-weight: 700; font-size: 14px; }
+  .cf-mute { color: var(--cf-mute); }
+  .cf-plan { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .cf-plan div { border: 1px solid var(--cf-line); border-radius: 6px; padding: 10px 6px; text-align: center; color: var(--cf-mute); }
+  .cf-plan .pick { border: 2px solid var(--cf-blue); color: var(--cf-ink); font-weight: 700; }
+  .cf-ns { border: 1px solid var(--cf-line); background: var(--cf-side); border-radius: var(--r-sm); padding: 9px 10px; font-family: var(--mono); font-size: 13px; overflow-wrap: anywhere; }
+  .cf-tick { display: flex; align-items: center; gap: 8px; }
+  .cf-tick i { width: 16px; height: 16px; border-radius: 3px; background: var(--cf-blue); display: grid; place-items: center; color: #fff; font-style: normal; font-size: 11px; flex: none; }
+  /* our pointer, deliberately not in Cloudflare's colours */
+  .press { display: inline-flex; align-items: center; gap: 6px; background: var(--surface-deep); color: #fff; font-family: var(--mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; padding: 6px 9px; border-radius: var(--r-sm); white-space: nowrap; }
+  .press::before { content: "\2190"; font-size: 13px; line-height: 1; }
 
-  .note { border-left: 2px solid var(--accent); background: var(--accent-dim); padding: .75rem 1rem; border-radius: 0 var(--r-sm) var(--r-sm) 0; max-width: var(--measure); color: var(--text-2); }
-  .note b { color: var(--text); }
-  .stop { border: 2px solid var(--stop); background: var(--stop-dim); border-radius: var(--r-md); padding: 1rem 1.15rem; max-width: var(--measure); }
+  .stop { border: 2px solid var(--stop); background: rgba(192, 57, 43, 0.08); border-radius: var(--r-md); padding: 1rem 1.15rem; }
   .stop b { display: block; color: var(--stop); font-size: 18px; margin-bottom: .2rem; }
-  .stop p { color: var(--text); }
 
-  /* copy blocks */
   .cp { position: relative; background: var(--surface-deep); color: #e6f4f4; border-radius: var(--r-lg); padding: .95rem 5.4rem .95rem 1.05rem; font-family: var(--mono); font-size: 15px; line-height: 1.5; overflow-wrap: anywhere; max-width: 520px; }
-  .cp.prose { font-family: var(--sans); font-size: 15px; line-height: 1.55; white-space: pre-line; }
+  .cp.prose { font-family: var(--sans); line-height: 1.55; white-space: pre-line; }
   .cp button { position: absolute; top: 9px; right: 9px; font: 700 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--surface-deep); background: var(--nav-accent); border: 0; border-radius: var(--r-sm); padding: 9px 11px; cursor: pointer; }
   .cp button:active { transform: translateY(1px); }
   .cp button.ok { background: #e6f4f4; }
 
-  .next { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .8rem; max-width: var(--measure); counter-reset: n; }
-  .next li { counter-increment: n; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md); padding: .9rem 1.05rem; color: var(--text-2); }
-  .next li b { display: block; color: var(--text); margin-bottom: .15rem; }
-  .next li .who { font-family: var(--mono); font-size: 10px; letter-spacing: .09em; text-transform: uppercase; color: var(--accent-text); display: block; margin-bottom: .3rem; }
+  .next { margin: 0; padding-left: 1.3rem; max-width: var(--measure); display: flex; flex-direction: column; gap: .6rem; color: var(--text-2); }
+  .next b { color: var(--text); }
 
   details { max-width: var(--measure); border-top: 1px solid var(--border); }
   details:last-of-type { border-bottom: 1px solid var(--border); }
-  summary { cursor: pointer; padding: .9rem 0; font-weight: 700; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+  summary { cursor: pointer; padding: .85rem 0; font-weight: 700; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
   summary::-webkit-details-marker { display: none; }
   summary::after { content: "+"; font-family: var(--mono); color: var(--accent-text); }
   details[open] summary::after { content: "\2212"; }
   details p { color: var(--text-2); padding: 0 0 1rem; }
 
-  footer { border-top: 1px solid var(--border); padding: 2rem 0 3rem; font-size: 13px; color: var(--text-3); display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; }
+  footer { border-top: 1px solid var(--border); padding: 1.6rem 0 3rem; font-size: 13px; color: var(--text-3); max-width: var(--measure); }
   footer a { color: var(--text-2); }
 
-  @media (max-width: 760px) { .path { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 600px) {
     body { font-size: 16px; }
     .cp { padding-right: 1.05rem; padding-bottom: 3rem; }
     .cp button { top: auto; bottom: 9px; right: 9px; }
     .moves > li { grid-template-columns: 28px 1fr; gap: 10px; }
     .moves > li::before { width: 26px; height: 26px; font-size: 12px; }
-    .shot .side { grid-template-columns: 104px 1fr; }
-    .shot .body { padding: 14px; }
+    .cf-side { grid-template-columns: 112px 1fr; }
+    .cf-body { padding: 14px; }
   }
 </style>
 </head>
 <body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="cf" viewBox="0 0 24 24"><path d="M16.5088 16.8447c.1475-.5068.0908-.9707-.1553-1.3154-.2246-.3164-.6045-.499-1.0615-.5205l-8.6592-.1123a.1559.1559 0 0 1-.1333-.0713c-.0283-.042-.0351-.0986-.021-.1553.0278-.084.1123-.1484.2036-.1562l8.7359-.1123c1.0351-.0489 2.1601-.8868 2.5537-1.9136l.499-1.3013c.0215-.0561.0293-.1128.0147-.168-.5625-2.5463-2.835-4.4453-5.5499-4.4453-2.5039 0-4.6284 1.6177-5.3876 3.8614-.4927-.3658-1.1187-.5625-1.794-.499-1.2026.119-2.1665 1.083-2.2861 2.2856-.0283.31-.0069.6128.0635.894C1.5683 13.171 0 14.7754 0 16.752c0 .1748.0142.3515.0352.5273.0141.083.0844.1475.1689.1475h15.9814c.0909 0 .1758-.0645.2032-.1553l.12-.4268zm2.7568-5.5634c-.0771 0-.1611 0-.2383.0112-.0566 0-.1054.0415-.127.0976l-.3378 1.1744c-.1475.5068-.0918.9707.1543 1.3164.2256.3164.6055.498 1.0625.5195l1.8437.1133c.0557 0 .1055.0263.1329.0703.0283.043.0351.1074.0214.1562-.0283.084-.1132.1485-.204.1553l-1.921.1123c-1.041.0488-2.1582.8867-2.5527 1.914l-.1406.3585c-.0283.0713.0215.1416.0986.1416h6.5977c.0771 0 .1474-.0489.169-.126.1122-.4082.1757-.837.1757-1.2803 0-2.6025-2.125-4.727-4.7344-4.727"/></symbol></svg>
 
 <nav class="mast">
   <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMMAAABACAMAAACQhTPuAAAAUVBMVEVHcEw60NJOxsY60dM60dMEvsA60NI70tU709U71NY60dM81NU60tM7z9M70tM70tQ50dE60dM60dM60dM70dM+3uE+3d892ds/4eM81ddC6eygt4k3AAAAFHRSTlMA/QP8swH4wMrf2gVhFkSLMHXvmz1DyG4AAAPzSURBVGje7ZvrmqMgDIZRVNR6alXQ3v+FLk4lAVos2na3zyz5NXkikHdQ+DiUEIelhIlstbk8SV9ZTFquIhmtqxEc0TUYEZV8Ess0M0TGqqbg8Da+gCd6rUxKTiUUEozkWj4kASfLyAYDp8PN5sJimFRkmOsKnIh3zRStDh0tBgGRqarnAZw2zmYok5gMhVARLhn4WkMkJMOoqhsiHwYqPs0QORmoxiACQ2AIDIHhFzCILPoxejfHjWtExpY5bv17mePQ4TYDRJY5LqLKWeY4KGMzzOqx2xynHMnAIYWMpGgWQ34V/GbTxWToIcKn+ozOtWvAEVeL4cohcq4ndNp4nsCxGC4YyUmJ+RSEYat8ox9alijrTYYKI0ndoMO6TnMaIx8jUmN5VsWaczYZeoy0Wj6sJ2ctBSNrJ487dMjSN1dRghW64Fr+35pZFegRzTmRpsDqGuNd6rRIRU5YKK1zjLRmPzAjOUerMRHKZuNlPGTyLZtmqM76HiZsyHxj6ow/TGH5HkYVmfKN5KLo4aBwlIG7xyVoaLQYLsPTcYnKccmd3ADD7HsYfOYHm8FvfggMgSEw/C8MVNm7xlaozmaAhu7G1scp3MbWNbI5tsIc9yO4XArwTnxoj+HfJ1K5Nd+EEYuBjsKp+QRqvtjRqlSnaO2rQiYlTc7WylhuaQ1ohuWVycAwYmmNBCO998twAov9HpOCVnPerA03kjNT0CxmIMyKxNkpMTlr+q2uNKfz1XxGP+TFQ9m5aD49nwQdRnqsrjTehLgYZ9RYbob2qpSd4HINBDJvkmsgdOzvYX6u+Sb7m1aaT8h8ygmSK0gC1YnZZChRY20y4Fp01taidFmLUqfmo27NR300Xy7AWdaiFJbDFoMaxJ8wvLgncGx+8NkTCAyBITD8QgbQWE/GViXTFgZwfvb5Pqb5cqjhts8HatWa41BjlRsMjn0+sbnPt6X5uI/mK8Ex9/mEydDnbDWpsTa0BjzG8rrRnK7THFvzYcTSGglG7jSfFjGSa7E69hWbdl7NpJ5tpj7rh6Uf0Oo0dsj61CjTaWVc2js3+sHORxensh/QDq3WWm3TufNa/B1ZA21W5/gedjDguES9GXaPS5vVwbgUGePSDgacHwZ/hr3zwxMGj3MgTwb6CxhCP4R+CP2A6+loB8POM5RnYyukcHCOg00FsWOO23mWtc2A+xpi4+SQ+OwvlV2qnw/qR32W1th9pmgfa8b64aVjf+nDmu2DdRsH3KlfPxw6Y08+d8bO8dYB830ZX7vrwPW7DvzAXQdxte467D/b/b47J/vPgb7v7k9gCAyBITB8L8P47xhevLMON/Avwp/B47cDl7/324E/r9lSiaUd//UAAAAASUVORK5CYII=" alt="POST205">
@@ -178,67 +162,54 @@
 <div class="wrap">
 
   <header class="top">
-    <p class="label">Domain setup &middot; about 10 minutes</p>
+    <span class="cfmark"><svg><use href="#cf"/></svg>Cloudflare</span>
     <h1>Add your domain to Cloudflare</h1>
-    <p class="lede col">Cloudflare is a free service that sits in front of your domain. Once <span class="dom">your domain</span> is in it, we can point new pages and systems to the right place for you, quickly, without asking you to log in anywhere each time.</p>
-    <div class="safe">
-      <b>Your website and email keep working the whole time.</b>
-      <p>Nothing on this page switches anything. The switch is a separate last step, and we do it together with you after we have checked everything.</p>
+    <div class="why">
+      <p><b>What Cloudflare is.</b> A separate company, not part of POST205. When someone types <span class="dom">your domain</span>, Cloudflare is the service that sends them to the right place. Its free plan is all you need.</p>
+      <p><b>Why we are asking.</b> Today, every change to where <span class="dom">your domain</span> points needs someone to log in where the domain was bought. Once the domain is in a Cloudflare account that you own, with POST205 added as a member, we make those changes for you. That is how a new system can open at an address like <b><span class="dom">yourcompany.com</span>/<span class="pth">portal</span></b>.</p>
     </div>
-    <ol class="path">
-      <li><a href="#account"><b>Open a free account</b><span>Email and a password</span></a></li>
-      <li><a href="#domain"><b>Add your domain</b><span>Then stop at the two names</span></a></li>
-      <li><a href="#invite"><b>Add POST205</b><span>So we can do the rest</span></a></li>
-      <li><a href="#tell"><b>Tell us</b><span>One short message</span></a></li>
-    </ol>
+    <p class="safe"><b>Your website and email keep working.</b> Steps 1 to 3 switch nothing. Step 4 is the switch, and you do it after we have checked that everything was copied.</p>
+    <div>
+      <p class="label" style="margin-bottom:.5rem">The four steps, about 15 minutes in all</p>
+      <ol class="part">
+        <li><a href="#account">Open a free Cloudflare account</a></li>
+        <li><a href="#domain">Add your domain, then pause</a></li>
+        <li><a href="#invite">Add POST205 as a member</a></li>
+        <li><a href="#switch">Make the switch, once we say go</a></li>
+      </ol>
+    </div>
   </header>
-
-  <section>
-    <div class="sec-head">
-      <p class="label">Before you start</p>
-      <h2>What to have ready</h2>
-    </div>
-    <ul class="need">
-      <li><span><b>A company email you will keep.</b> Use a work address that stays with the company, such as an admin or IT inbox. The account belongs to whoever owns that email.</span></li>
-      <li><span><b>A laptop or desktop.</b> It works on a phone, but the screens are easier to follow on a bigger one.</span></li>
-      <li><span><b>Your domain name.</b> <span class="domx">For example, yourcompany.com.</span></span></li>
-    </ul>
-  </section>
 
   <section id="account">
     <div class="sec-head">
       <p class="label">Step 1</p>
-      <h2>Open a free account</h2>
+      <h2>Open a free Cloudflare account</h2>
     </div>
     <ol class="moves">
       <li>
         <div class="move">
-          <h3>Go to the sign-up page</h3>
-          <p>Open <a href="https://dash.cloudflare.com/sign-up" target="_blank" rel="noopener">dash.cloudflare.com/sign-up</a>. It opens in a new tab, so this guide stays open beside it.</p>
+          <h3>Open Cloudflare's sign-up page</h3>
+          <p>Go to <a href="https://dash.cloudflare.com/sign-up" target="_blank" rel="noopener">dash.cloudflare.com/sign-up</a>. It opens in a new tab so this guide stays open.</p>
         </div>
       </li>
       <li>
         <div class="move">
-          <h3>Type your email and a password</h3>
-          <p>Type the company email, choose a password, then press <span class="ui">Create Account</span>. It may ask you to tick a box to show you are a person.</p>
-          <div class="shot" role="img" aria-label="Drawing of the sign-up screen with an email box, a password box and a Create Account button">
-            <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">dash.cloudflare.com/sign-up</span></div>
-            <div class="body">
-              <div class="ttl">Get started with Cloudflare</div>
-              <div class="fl"><span>Email</span><div class="in">admin@<span class="dom">yourcompany.com</span></div></div>
-              <div class="fl"><span>Password</span><div class="in">&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;</div></div>
-              <div class="b hit">Create Account</div>
+          <h3>Type an email and a password</h3>
+          <p>Use a company email that will stay with the company, because the account belongs to that email. Then press <span class="ui">Create Account</span>.</p>
+          <div class="cf" role="img" aria-label="Cloudflare's sign-up screen: an email box, a password box and a Create Account button">
+            <div class="cf-top"><span class="cfmark"><svg><use href="#cf"/></svg>Cloudflare</span><small>Sign up</small></div>
+            <div class="cf-body">
+              <div class="cf-fl"><span>Email</span><div class="cf-in">admin@<span class="dom">yourcompany.com</span></div></div>
+              <div class="cf-fl"><span>Password</span><div class="cf-in">&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;</div></div>
+              <div class="cf-act"><span class="cf-btn">Create Account</span><span class="press">Press this</span></div>
             </div>
           </div>
-          <p class="cap">The pictures in this guide are drawn, so your screen will have more on it. Look for the words shown in teal.</p>
-          <p class="note"><b>Write the password down somewhere safe</b>, the way you keep your other company passwords. You do not need to send it to us.</p>
         </div>
       </li>
       <li>
         <div class="move">
-          <h3>Confirm your email</h3>
-          <p>Cloudflare sends an email to that address. Open it and press the button inside to confirm. If it has not arrived after a few minutes, check the spam folder.</p>
-          <p class="note"><b>Do not skip this.</b> Cloudflare will not let you add us in Step 3 until the email is confirmed.</p>
+          <h3>Confirm the email</h3>
+          <p>Cloudflare sends you an email. Open it and press the button inside. <b>You cannot add us in Step 3 until this is done.</b> If the email is not there after a few minutes, look in spam.</p>
         </div>
       </li>
     </ol>
@@ -247,21 +218,21 @@
   <section id="domain">
     <div class="sec-head">
       <p class="label">Step 2</p>
-      <h2>Add your domain</h2>
-      <p>You are telling Cloudflare which domain is yours. It makes a copy of your current settings and then waits.</p>
+      <h2>Add your domain, then pause</h2>
+      <p>Cloudflare makes a copy of your domain's current settings and then waits. Nothing changes for your visitors.</p>
     </div>
     <ol class="moves">
       <li>
         <div class="move">
-          <h3>Find the button to add a domain</h3>
-          <p>After you sign in, Cloudflare may already be asking for your domain. If it is, go to the next move. If not, open <span class="ui">Domains</span> in the menu on the left and press <span class="ui">Onboard a domain</span>.</p>
-          <div class="shot" role="img" aria-label="Drawing of the Cloudflare menu with Domains selected and an Onboard a domain button">
-            <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">dash.cloudflare.com</span></div>
-            <div class="side">
-              <nav><span>Home</span><span class="on">Domains</span><span>Members</span><span>Billing</span></nav>
-              <div class="body">
-                <div class="row"><div class="ttl">Domains</div><div class="b hit">Onboard a domain</div></div>
-                <div style="color:var(--text-3)">No domains yet.</div>
+          <h3>Press Onboard a domain</h3>
+          <p>In the menu on the left, open <span class="ui">Domains</span>, then press <span class="ui">Onboard a domain</span>. If Cloudflare is already asking for your domain, skip to the next move.</p>
+          <div class="cf" role="img" aria-label="Cloudflare's Domains screen with an Onboard a domain button">
+            <div class="cf-top"><span class="cfmark"><svg><use href="#cf"/></svg>Cloudflare</span><small>Your account</small></div>
+            <div class="cf-side">
+              <nav><span>Account home</span><span class="on">Domains</span><span>Manage account</span></nav>
+              <div class="cf-body">
+                <div class="cf-ttl">Domains</div>
+                <div class="cf-act"><span class="cf-btn">Onboard a domain</span><span class="press">Press this</span></div>
               </div>
             </div>
           </div>
@@ -270,64 +241,50 @@
       <li>
         <div class="move">
           <h3>Type your domain</h3>
-          <p>Type <b class="dom">yourcompany.com</b> with no www and no https in front. Leave the other choices on the screen as they are, then press <span class="ui">Continue</span>.</p>
-          <div class="shot" role="img" aria-label="Drawing of the box where you type your domain, with a Continue button">
-            <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">dash.cloudflare.com</span></div>
-            <div class="body">
-              <div class="ttl">Enter an existing domain</div>
-              <div class="in dom">yourcompany.com</div>
-              <div class="chip on">Scan for my current records &nbsp;&#10003;</div>
-              <div class="b hit">Continue</div>
-            </div>
-          </div>
-          <p class="cap">Leaving the scan switched on is what lets Cloudflare copy your current settings.</p>
-        </div>
-      </li>
-      <li>
-        <div class="move">
-          <h3>Choose the Free plan</h3>
-          <p>Cloudflare shows its paid plans first. Scroll down until you see <span class="ui">Free</span> and choose it. Free is all this needs.</p>
-          <div class="shot" role="img" aria-label="Drawing of the plan choices with Free selected">
-            <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">dash.cloudflare.com</span></div>
-            <div class="body">
-              <div class="ttl">Select a plan</div>
-              <div class="plan"><div>Business<small>paid</small></div><div>Pro<small>paid</small></div><div class="pick">Free<small>choose this</small></div></div>
-              <div class="b hit">Continue</div>
+          <p>Type <b class="dom">yourcompany.com</b> with no www in front. Leave every other choice as it is and press <span class="ui">Continue</span>.</p>
+          <div class="cf" role="img" aria-label="Cloudflare's screen for typing your domain, with a Continue button">
+            <div class="cf-top"><span class="cfmark"><svg><use href="#cf"/></svg>Cloudflare</span><small>Onboard a domain</small></div>
+            <div class="cf-body">
+              <div class="cf-fl"><span>Enter your domain</span><div class="cf-in dom">yourcompany.com</div></div>
+              <div class="cf-act"><span class="cf-btn">Continue</span><span class="press">Press this</span></div>
             </div>
           </div>
         </div>
       </li>
       <li>
         <div class="move">
-          <h3>Leave the list alone and continue</h3>
-          <p>Cloudflare now shows a list of records it copied. These are the settings your website and email run on. <b>Do not edit or delete anything.</b> Scroll to the bottom and press <span class="ui">Continue</span>. Checking this list is our job, and we do it in the next stage.</p>
-          <div class="shot" role="img" aria-label="Drawing of a list of copied records with a Continue button underneath">
-            <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">dash.cloudflare.com</span></div>
-            <div class="body">
-              <div class="ttl">Review your DNS records</div>
-              <div class="rec"><b>A</b><span class="dom">yourcompany.com</span><b>CNAME</b><span>www</span><b>MX</b><span>mail</span><b>TXT</b><span>&hellip;</span></div>
-              <div class="b hit">Continue</div>
+          <h3>Choose Free</h3>
+          <p>Cloudflare shows its paid plans first. Scroll down to <span class="ui">Free</span> and choose it.</p>
+          <div class="cf" role="img" aria-label="Cloudflare's plan choices with Free selected">
+            <div class="cf-top"><span class="cfmark"><svg><use href="#cf"/></svg>Cloudflare</span><small>Select a plan</small></div>
+            <div class="cf-body">
+              <div class="cf-plan"><div>Business</div><div>Pro</div><div class="pick">Free</div></div>
+              <div class="cf-act"><span class="cf-btn">Continue</span><span class="press">Then this</span></div>
             </div>
           </div>
         </div>
       </li>
       <li>
         <div class="move">
-          <h3>Stop when you see two nameservers</h3>
-          <p>The next screen shows two names that end in <span class="ui">ns.cloudflare.com</span> and asks you to change them where your domain is registered.</p>
-          <div class="shot" role="img" aria-label="Drawing of the screen that lists two Cloudflare nameservers">
-            <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">dash.cloudflare.com</span></div>
-            <div class="body">
-              <div class="ttl">Change your nameservers</div>
-              <div class="ns">name-one.ns.cloudflare.com</div>
-              <div class="ns">name-two.ns.cloudflare.com</div>
-              <div class="chip">Pending Nameserver Update</div>
+          <h3>Do not change the list. Press Continue.</h3>
+          <p>Cloudflare shows a list of records. These are the settings your website and email run on today. <b>Do not edit or delete any of them.</b> Scroll to the bottom and press <span class="ui">Continue</span>. We check this list ourselves afterwards.</p>
+        </div>
+      </li>
+      <li>
+        <div class="move">
+          <h3>Pause at the two nameservers</h3>
+          <p>The next screen shows two names ending in <b>ns.cloudflare.com</b> and asks you to change them where your domain was bought.</p>
+          <div class="cf" role="img" aria-label="Cloudflare's screen listing two nameservers">
+            <div class="cf-top"><span class="cfmark"><svg><use href="#cf"/></svg>Cloudflare</span><small>Nameservers</small></div>
+            <div class="cf-body">
+              <div class="cf-ns">name-one.ns.cloudflare.com</div>
+              <div class="cf-ns">name-two.ns.cloudflare.com</div>
+              <div class="cf-mute">Your two names will be different.</div>
             </div>
           </div>
-          <p class="cap">Your two names will be different from the ones drawn here.</p>
           <div class="stop">
-            <b>Stop here.</b>
-            <p>Do not change anything where your domain is registered yet. That change is what moves your website and email, so we do it with you once we have checked the copied settings. You can leave this screen as it is. Cloudflare remembers where you stopped.</p>
+            <b>Pause here and go to Step 3.</b>
+            <p>Changing those two names is the switch. Cloudflare's copy of your settings can miss one, and a missing one can stop your email. So add us first. We check the copy, usually the same day, and tell you to go ahead. You can leave this screen. Cloudflare remembers it.</p>
           </div>
         </div>
       </li>
@@ -337,21 +294,21 @@
   <section id="invite">
     <div class="sec-head">
       <p class="label">Step 3</p>
-      <h2>Add POST205 to the account</h2>
-      <p>This lets us work inside your account without ever having your password. The account stays yours, and you can remove us at any time from the same screen.</p>
+      <h2>Add POST205 as a member</h2>
+      <p>This lets us work in your account without your password. The account stays yours, and you can remove us from the same screen at any time.</p>
     </div>
     <ol class="moves">
       <li>
         <div class="move">
           <h3>Open Members</h3>
-          <p>In the menu on the left, open <span class="ui">Members</span>. On some screens it sits under <span class="ui">Manage Account</span>. Then press <span class="ui">Invite members</span>.</p>
-          <div class="shot" role="img" aria-label="Drawing of the Cloudflare menu with Members selected and an Invite members button">
-            <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">dash.cloudflare.com</span></div>
-            <div class="side">
-              <nav><span>Home</span><span>Domains</span><span class="on">Members</span><span>Billing</span></nav>
-              <div class="body">
-                <div class="row"><div class="ttl">Members</div><div class="b hit">Invite members</div></div>
-                <div style="color:var(--text-3)">You &middot; Super Administrator</div>
+          <p>In the menu on the left, open <span class="ui">Manage account</span>, then <span class="ui">Members</span>. Press <span class="ui">Invite members</span>.</p>
+          <div class="cf" role="img" aria-label="Cloudflare's Members screen with an Invite members button">
+            <div class="cf-top"><span class="cfmark"><svg><use href="#cf"/></svg>Cloudflare</span><small>Your account</small></div>
+            <div class="cf-side">
+              <nav><span>Account home</span><span>Domains</span><span>Manage account</span><span class="on sub">Members</span></nav>
+              <div class="cf-body">
+                <div class="cf-ttl">Members</div>
+                <div class="cf-act"><span class="cf-btn">Invite members</span><span class="press">Press this</span></div>
               </div>
             </div>
           </div>
@@ -359,60 +316,78 @@
       </li>
       <li>
         <div class="move">
-          <h3>Paste our email address</h3>
-          <p>Under <span class="ui">Add email addresses</span>, paste this address. It is the one Toffer of POST205 signs in to Cloudflare with, which is why it does not end in post205.com.</p>
+          <h3>Paste our email</h3>
+          <p>Paste this under <span class="ui">Add email addresses</span>. It is the address Toffer of POST205 uses to sign in to Cloudflare, which is why it does not end in post205.com.</p>
           <div class="cp"><span data-copy>toffer@toffspot.com</span><button type="button">Copy</button></div>
         </div>
       </li>
       <li>
         <div class="move">
-          <h3>Choose what we can do</h3>
-          <p>Under <span class="ui">Add permission policies</span>, keep the scope on the <b>entire account</b>. For the role, type <b>Administrator</b> in the search box and tick <span class="ui">Administrator</span>. Then press <span class="ui">Create policy</span>.</p>
-          <div class="shot" role="img" aria-label="Drawing of the invite form with our email, the entire account scope, and the Administrator role ticked">
-            <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">dash.cloudflare.com</span></div>
-            <div class="body">
-              <div class="ttl">Invite members</div>
-              <div class="fl"><span>Add email addresses</span><div class="in">toffer@toffspot.com</div></div>
-              <div class="fl"><span>Add permission policies</span><div class="chip on">Entire account &nbsp;&#10003;</div></div>
-              <div class="fl"><span>Roles</span><div class="chip on">Administrator &nbsp;&#10003;</div></div>
-              <div class="b hit">Create policy</div>
+          <h3>Choose Administrator, then send</h3>
+          <p>Under <span class="ui">Add permission policies</span>, keep the scope on the whole account and tick the role <span class="ui">Administrator</span>. Press <span class="ui">Create policy</span>, then <span class="ui">Invite members</span>.</p>
+          <div class="cf" role="img" aria-label="Cloudflare's invite form with our email filled in and the Administrator role ticked">
+            <div class="cf-top"><span class="cfmark"><svg><use href="#cf"/></svg>Cloudflare</span><small>Invite members</small></div>
+            <div class="cf-body">
+              <div class="cf-fl"><span>Add email addresses</span><div class="cf-in">toffer@toffspot.com</div></div>
+              <div class="cf-fl"><span>Add permission policies</span><div class="cf-tick"><i>&#10003;</i>Administrator</div></div>
+              <div class="cf-act"><span class="cf-btn">Invite members</span><span class="press">Press this last</span></div>
             </div>
           </div>
-          <p class="note"><b>What Administrator means.</b> We can change the settings for your domain. We cannot see or change your payment details, and we cannot add or remove people. Those stay with you.</p>
+          <p>Administrator lets us change your domain's settings. It does not let us see your payment details or add and remove people.</p>
         </div>
       </li>
       <li>
         <div class="move">
-          <h3>Send the invite</h3>
-          <p>Press <span class="ui">Invite members</span> at the bottom. Our address then shows in the list with the word <span class="ui">Pending</span> beside it until we accept, which we do the same day.</p>
+          <h3>Tell us you have added us</h3>
+          <p>Reply on the email or chat you already have with us. We accept the invite, check the copied settings, and reply <b>"go"</b>.</p>
+          <div class="cp prose"><span data-copy id="msg">Done. The Cloudflare account is set up for our domain and you are invited.</span><button type="button">Copy</button></div>
         </div>
       </li>
     </ol>
   </section>
 
-  <section id="tell">
+  <section id="switch">
     <div class="sec-head">
-      <p class="label">Step 4</p>
-      <h2>Tell us it is done</h2>
-      <p>Reply on the email or chat you already have with us. You can copy this and fill in the blank.</p>
+      <p class="label">Step 4 &middot; after we say go</p>
+      <h2>Make the switch</h2>
+      <p>You replace two names where your domain was bought. The steps below are for GoDaddy. Other companies use different menus, but the word to look for is always <b>Nameservers</b>.</p>
     </div>
-    <div class="cp prose"><span data-copy id="msg">Done. The Cloudflare account is set up for our domain and you are invited.
-
-The login for where our domain is registered is held by: ______</span><button type="button">Copy</button></div>
-    <p class="note" style="margin-top:1.2rem"><b>Why we ask who holds that login.</b> The last step happens where your domain was bought, for example GoDaddy. Whoever has that login will make one small change with us on a short call.</p>
-  </section>
-
-  <section>
-    <div class="sec-head">
-      <p class="label">After your part</p>
-      <h2>What happens next</h2>
-    </div>
-    <ol class="next">
-      <li><span class="who">POST205</span><b>We check the copied settings.</b>The automatic copy can miss a record, so we compare it line by line against what is live today, starting with the ones your email runs on.</li>
-      <li><span class="who">You and POST205, about 5 minutes</span><b>We make the switch together.</b>The person with the domain login replaces two names with the two from Cloudflare. We stay on the call while it is done.</li>
-      <li><span class="who">Cloudflare</span><b>Cloudflare confirms by email.</b>It can take up to a day. Your website and email carry on as usual while it does.</li>
+    <ol class="moves">
+      <li>
+        <div class="move">
+          <h3>Copy the two names from Cloudflare</h3>
+          <p>Sign in to Cloudflare and open your domain. The two names ending in <b>ns.cloudflare.com</b> are shown there. Keep that tab open.</p>
+        </div>
+      </li>
+      <li>
+        <div class="move">
+          <h3>Open Nameservers in GoDaddy</h3>
+          <p>Sign in to GoDaddy and open <span class="ui">Domain Portfolio</span>. Select <span class="dom">your domain</span>, open the <span class="ui">DNS</span> tab, then the <span class="ui">Nameservers</span> tab. Press <span class="ui">Change Nameservers</span>.</p>
+        </div>
+      </li>
+      <li>
+        <div class="move">
+          <h3>Put in Cloudflare's two names</h3>
+          <p>Choose <span class="ui">I'll use my own nameservers</span>. Delete the names that are there and paste Cloudflare's two, exactly as shown. Press <span class="ui">Save</span>, then <span class="ui">Continue</span>.</p>
+          <div class="cf" role="img" aria-label="GoDaddy's nameserver form with I'll use my own nameservers chosen and two Cloudflare names typed in">
+            <div class="cf-top"><b>GoDaddy</b><small>Change Nameservers</small></div>
+            <div class="cf-body">
+              <div class="cf-tick"><i>&#10003;</i>I'll use my own nameservers</div>
+              <div class="cf-ns">name-one.ns.cloudflare.com</div>
+              <div class="cf-ns">name-two.ns.cloudflare.com</div>
+              <div class="cf-act"><span class="cf-btn" style="background:#111">Save</span><span class="press">Press this</span></div>
+            </div>
+          </div>
+          <p>GoDaddy warns that this can affect your website and email, and asks you to tick a box that begins <b>"I understand and wish to proceed"</b>. That warning is the reason we check the copy first. GoDaddy may also send a code to your phone or email to confirm it is you.</p>
+        </div>
+      </li>
+      <li>
+        <div class="move">
+          <h3>Wait for Cloudflare's email</h3>
+          <p>Cloudflare emails you when the domain is active. GoDaddy says most changes take effect within an hour and some take up to 48 hours. Your website and email keep working while you wait. Tell us once you have saved, and we take it from there.</p>
+        </div>
+      </li>
     </ol>
-    <p class="note" style="margin-top:1.2rem">Cloudflare holds a domain that is waiting for the switch for <b>28 days</b>, then removes it from the account. We plan the call well inside that. If it ever lapses, nothing breaks and the domain can be added again.</p>
   </section>
 
   <section>
@@ -421,47 +396,43 @@ The login for where our domain is registered is held by: ______</span><button ty
       <h2>Common snags</h2>
     </div>
     <details>
-      <summary>The confirmation email has not arrived</summary>
-      <p>Check spam and any quarantine folder your company email uses. It comes from Cloudflare. If there is still nothing after ten minutes, sign in to Cloudflare and look for a notice at the top of the page that offers to send it again.</p>
-    </details>
-    <details>
-      <summary>I cannot find Members</summary>
-      <p>Look for <span class="ui">Manage Account</span> in the left menu and open it. Members is inside. If the menu is hidden on a small screen, press the three lines at the top left first.</p>
-    </details>
-    <details>
-      <summary>It is asking for a card</summary>
-      <p>You have landed on a paid plan. Go back one screen and choose <span class="ui">Free</span>, which is usually the last option on the page.</p>
-    </details>
-    <details>
-      <summary>It says the invite cannot be sent</summary>
-      <p>This almost always means the email in Step 1 was never confirmed. Open the email from Cloudflare, press the button inside, then try the invite again.</p>
-    </details>
-    <details>
-      <summary>I already changed the two names where the domain is registered</summary>
-      <p>Tell us right away. It is fixable, and the sooner we look at the copied settings the better.</p>
-    </details>
-    <details>
       <summary>My screen looks different from the pictures</summary>
-      <p>Cloudflare rearranges its screens from time to time. The words in teal are the ones to look for. If one is missing, send us a photo of your screen and we will tell you where to press.</p>
+      <p>The pictures are simplified, and Cloudflare moves things around from time to time. Look for the exact words shown in the white boxes. If one is missing, send us a photo of your screen and we will tell you where to press.</p>
     </details>
-    <p class="note" style="margin-top:1.4rem"><b>Would you like company?</b> We can do all of this with you on a ten-minute call while you share your screen. Just ask.</p>
+    <details>
+      <summary>The invite will not send, or the confirmation email never came</summary>
+      <p>Cloudflare needs your email confirmed before you can invite anyone. Look in spam for the email from Cloudflare and press the button inside, then try again.</p>
+    </details>
+    <details>
+      <summary>Cloudflare is asking for a card</summary>
+      <p>A paid plan is selected. Go back one screen and choose <span class="ui">Free</span>.</p>
+    </details>
+    <details>
+      <summary>I changed the two names before you said go</summary>
+      <p>Tell us right away. It can be fixed, and the sooner we check the copied settings the better.</p>
+    </details>
+    <details>
+      <summary>We have not made the switch and weeks have passed</summary>
+      <p>Cloudflare keeps a waiting domain for 28 days and then removes it from the account. Nothing breaks. You add the domain again from Step 2.</p>
+    </details>
+    <p style="margin-top:1.4rem;color:var(--text-2);max-width:var(--measure)">Prefer to do it together? Ask us for a ten-minute call and share your screen.</p>
   </section>
 
   <footer>
-    <span>POST205, Inc.</span>
-    <a href="https://post205.com/">post205.com</a>
-    <span>Button names checked against Cloudflare's own help pages, December 2026.</span>
+    <p>A guide by <a href="https://post205.com/">POST205</a>. Cloudflare and its logo belong to Cloudflare, Inc., which did not write this page. GoDaddy belongs to GoDaddy. Button names checked against Cloudflare's and GoDaddy's help pages, December 2026.</p>
   </footer>
 
 </div>
 
 <script>
-  // ?d=yourcompany.com puts the reader's own domain into the examples.
+  // ?d=yourcompany.com&p=portal puts the reader's own domain and address into the examples.
   (function () {
-    var d = (new URLSearchParams(location.search).get('d') || '').toLowerCase().trim();
+    var q = new URLSearchParams(location.search);
+    var d = (q.get('d') || '').toLowerCase().trim();
+    var p = (q.get('p') || '').toLowerCase().trim();
+    if (/^[a-z0-9-]{1,24}$/.test(p)) document.querySelectorAll('.pth').forEach(function (el) { el.textContent = p; });
     if (!/^(?=.{4,80}$)([a-z0-9-]{1,40}\.)+[a-z]{2,12}$/.test(d)) return;
     document.querySelectorAll('.dom').forEach(function (el) { el.textContent = d; });
-    document.querySelectorAll('.domx').forEach(function (el) { el.textContent = 'Yours is ' + d + '.'; });
     var m = document.getElementById('msg');
     if (m) m.textContent = m.textContent.replace('our domain and', d + ' and');
   })();
