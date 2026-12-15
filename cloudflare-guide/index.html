@@ -168,14 +168,15 @@
       <p><b>What Cloudflare is.</b> A separate company, not part of POST205. When someone types <span class="dom">your domain</span>, Cloudflare is the service that sends them to the right place. Its free plan is all you need.</p>
       <p><b>Why we are asking.</b> Today, every change to where <span class="dom">your domain</span> points needs someone to log in where the domain was bought. Once the domain is in a Cloudflare account that you own, with POST205 added as a member, we make those changes for you. That is how a new system can open at an address like <b><span class="dom">yourcompany.com</span>/<span class="pth">portal</span></b>.</p>
     </div>
-    <p class="safe"><b>Your website and email keep working.</b> Steps 1 to 3 switch nothing. Step 4 is the switch, and you do it after we have checked that everything was copied.</p>
+    <p class="safe"><b>Your website and email keep working.</b> Steps 1 to 3 switch nothing. Step 4 is the switch, and by then every setting has been copied across.</p>
     <div>
-      <p class="label" style="margin-bottom:.5rem">The four steps, about 15 minutes in all</p>
+      <p class="label" style="margin-bottom:.5rem">The steps, about 20 minutes in all</p>
       <ol class="part">
         <li><a href="#account">Open a free Cloudflare account</a></li>
-        <li><a href="#domain">Add your domain, then pause</a></li>
+        <li><a href="#domain">Add your domain</a></li>
+        <li><a href="#copy">Copy every setting across</a></li>
+        <li><a href="#switch">Make the switch</a></li>
         <li><a href="#invite">Add POST205 as a member</a></li>
-        <li><a href="#switch">Make the switch, once we say go</a></li>
       </ol>
     </div>
   </header>
@@ -209,7 +210,7 @@
       <li>
         <div class="move">
           <h3>Confirm the email</h3>
-          <p>Cloudflare sends you an email. Open it and press the button inside. <b>You cannot add us in Step 3 until this is done.</b> If the email is not there after a few minutes, look in spam.</p>
+          <p>Cloudflare sends you an email. Open it and press the button inside. <b>You cannot add us in Step 5 until this is done.</b> If the email is not there after a few minutes, look in spam.</p>
         </div>
       </li>
     </ol>
@@ -218,8 +219,8 @@
   <section id="domain">
     <div class="sec-head">
       <p class="label">Step 2</p>
-      <h2>Add your domain, then pause</h2>
-      <p>Cloudflare makes a copy of your domain's current settings and then waits. Nothing changes for your visitors.</p>
+      <h2>Add your domain</h2>
+      <p>Cloudflare makes its own copy of your domain's settings and then waits. Nothing changes for your visitors.</p>
     </div>
     <ol class="moves">
       <li>
@@ -267,12 +268,12 @@
       <li>
         <div class="move">
           <h3>Do not change the list. Press Continue.</h3>
-          <p>Cloudflare shows a list of records. These are the settings your website and email run on today. <b>Do not edit or delete any of them.</b> Scroll to the bottom and press <span class="ui">Continue</span>. We check this list ourselves afterwards.</p>
+          <p>Cloudflare shows a list of records. These are the settings your website and email run on today. <b>Do not edit or delete any of them.</b> Scroll to the bottom and press <span class="ui">Continue</span>. You complete this list in Step 3.</p>
         </div>
       </li>
       <li>
         <div class="move">
-          <h3>Pause at the two nameservers</h3>
+          <h3>Note the two nameservers</h3>
           <p>The next screen shows two names ending in <b>ns.cloudflare.com</b> and asks you to change them where your domain was bought.</p>
           <div class="cf" role="img" aria-label="Cloudflare's screen listing two nameservers">
             <div class="cf-top"><span class="cfmark"><svg><use href="#cf"/></svg>Cloudflare</span><small>Nameservers</small></div>
@@ -283,9 +284,98 @@
             </div>
           </div>
           <div class="stop">
-            <b>Pause here and go to Step 3.</b>
-            <p>Changing those two names is the switch. Cloudflare's copy of your settings can miss one, and a missing one can stop your email. So add us first. We check the copy, usually the same day, and tell you to go ahead. You can leave this screen. Cloudflare remembers it.</p>
+            <b>Do not change them yet.</b>
+            <p>Changing those two names is the switch, and it comes in Step 4. Do Step 3 first, so that nothing is left behind. You can leave this screen. Cloudflare keeps the two names for you.</p>
           </div>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section id="copy">
+    <div class="sec-head">
+      <p class="label">Step 3</p>
+      <h2>Copy every setting across</h2>
+      <p>Cloudflare's own copy can miss a setting, and a missing one can stop your email. The sure way is to download the full list from where your domain was bought and hand that file to Cloudflare. The steps below are for GoDaddy.</p>
+    </div>
+    <ol class="moves">
+      <li>
+        <div class="move">
+          <h3>Download the list from GoDaddy</h3>
+          <p>Sign in to GoDaddy and open <span class="ui">Domain Portfolio</span>. Select <span class="dom">your domain</span>, then open <span class="ui">DNS</span>. In the <span class="ui">Actions</span> menu choose <span class="ui">Export Zone File</span>. A small file downloads to your computer. Leave the GoDaddy tab open.</p>
+          <div class="cf" role="img" aria-label="GoDaddy's DNS page with the Actions menu open and Export Zone File chosen">
+            <div class="cf-top"><b>GoDaddy</b><small>DNS</small></div>
+            <div class="cf-body">
+              <div class="cf-ttl">DNS Records</div>
+              <div class="cf-act"><span class="cf-btn" style="background:#111">Actions &rsaquo; Export Zone File</span><span class="press">Press this</span></div>
+            </div>
+          </div>
+        </div>
+      </li>
+      <li>
+        <div class="move">
+          <h3>Give the file to Cloudflare</h3>
+          <p>In Cloudflare, open <span class="dom">your domain</span>, then <span class="ui">DNS</span> and <span class="ui">Records</span>. Press <span class="ui">Import and Export</span>. Under <span class="ui">Import DNS records</span>, choose the file you just downloaded. <b>Untick</b> <span class="ui">Proxy imported DNS records</span>.</p>
+          <div class="cf" role="img" aria-label="Cloudflare's DNS Records screen with Import and Export open, a file chosen and the proxy box unticked">
+            <div class="cf-top"><span class="cfmark"><svg><use href="#cf"/></svg>Cloudflare</span><small>DNS &rsaquo; Records</small></div>
+            <div class="cf-body">
+              <div class="cf-ttl">Import and Export</div>
+              <div class="cf-fl"><span>Import DNS records</span><div class="cf-in">your downloaded file</div></div>
+              <div class="cf-tick"><i style="background:#fff;border:1px solid #b6bbbf"></i>Proxy imported DNS records <span class="press">Leave empty</span></div>
+            </div>
+          </div>
+          <p>Cloudflare adds whatever its own copy missed. If it says some records already exist, that is normal. It already had those.</p>
+        </div>
+      </li>
+      <li>
+        <div class="move">
+          <h3>Check that the two lists match</h3>
+          <p>Put the GoDaddy tab and the Cloudflare tab side by side. <b>Every row in GoDaddy's list should also be in Cloudflare's.</b> The only exception is rows whose type is NS or SOA. Those belong to GoDaddy and stay behind.</p>
+          <p>If a row is missing or you are not sure, send us a photo of both lists before you go on.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section id="switch">
+    <div class="sec-head">
+      <p class="label">Step 4</p>
+      <h2>Make the switch</h2>
+      <p>Do this only after Step 3. You replace two names where your domain was bought. The steps below are for GoDaddy. Other companies use different menus, but the word to look for is always <b>Nameservers</b>.</p>
+    </div>
+    <ol class="moves">
+      <li>
+        <div class="move">
+          <h3>Copy the two names from Cloudflare</h3>
+          <p>Sign in to Cloudflare and open your domain. The two names ending in <b>ns.cloudflare.com</b> are shown there. Keep that tab open.</p>
+        </div>
+      </li>
+      <li>
+        <div class="move">
+          <h3>Open Nameservers in GoDaddy</h3>
+          <p>Sign in to GoDaddy and open <span class="ui">Domain Portfolio</span>. Select <span class="dom">your domain</span>, open the <span class="ui">DNS</span> tab, then the <span class="ui">Nameservers</span> tab. Press <span class="ui">Change Nameservers</span>.</p>
+        </div>
+      </li>
+      <li>
+        <div class="move">
+          <h3>Put in Cloudflare's two names</h3>
+          <p>Choose <span class="ui">I'll use my own nameservers</span>. Delete the names that are there and paste Cloudflare's two, exactly as shown. Press <span class="ui">Save</span>, then <span class="ui">Continue</span>.</p>
+          <div class="cf" role="img" aria-label="GoDaddy's nameserver form with I'll use my own nameservers chosen and two Cloudflare names typed in">
+            <div class="cf-top"><b>GoDaddy</b><small>Change Nameservers</small></div>
+            <div class="cf-body">
+              <div class="cf-tick"><i>&#10003;</i>I'll use my own nameservers</div>
+              <div class="cf-ns">name-one.ns.cloudflare.com</div>
+              <div class="cf-ns">name-two.ns.cloudflare.com</div>
+              <div class="cf-act"><span class="cf-btn" style="background:#111">Save</span><span class="press">Press this</span></div>
+            </div>
+          </div>
+          <p>GoDaddy warns that this can affect your website and email, and asks you to tick a box that begins <b>"I understand and wish to proceed"</b>. That warning is why Step 3 comes first. GoDaddy may also send a code to your phone or email to confirm it is you.</p>
+        </div>
+      </li>
+      <li>
+        <div class="move">
+          <h3>Wait for Cloudflare's email</h3>
+          <p>Cloudflare emails you when the domain is active. GoDaddy says most changes take effect within an hour and some take up to 48 hours. Your website and email keep working while you wait.</p>
         </div>
       </li>
     </ol>
@@ -293,7 +383,7 @@
 
   <section id="invite">
     <div class="sec-head">
-      <p class="label">Step 3</p>
+      <p class="label">Step 5</p>
       <h2>Add POST205 as a member</h2>
       <p>This lets us work in your account without your password. The account stays yours, and you can remove us from the same screen at any time.</p>
     </div>
@@ -338,53 +428,9 @@
       </li>
       <li>
         <div class="move">
-          <h3>Tell us you have added us</h3>
-          <p>Reply on the email or chat you already have with us. We accept the invite, check the copied settings, and reply <b>"go"</b>.</p>
-          <div class="cp prose"><span data-copy id="msg">Done. The Cloudflare account is set up for our domain and you are invited.</span><button type="button">Copy</button></div>
-        </div>
-      </li>
-    </ol>
-  </section>
-
-  <section id="switch">
-    <div class="sec-head">
-      <p class="label">Step 4 &middot; after we say go</p>
-      <h2>Make the switch</h2>
-      <p>You replace two names where your domain was bought. The steps below are for GoDaddy. Other companies use different menus, but the word to look for is always <b>Nameservers</b>.</p>
-    </div>
-    <ol class="moves">
-      <li>
-        <div class="move">
-          <h3>Copy the two names from Cloudflare</h3>
-          <p>Sign in to Cloudflare and open your domain. The two names ending in <b>ns.cloudflare.com</b> are shown there. Keep that tab open.</p>
-        </div>
-      </li>
-      <li>
-        <div class="move">
-          <h3>Open Nameservers in GoDaddy</h3>
-          <p>Sign in to GoDaddy and open <span class="ui">Domain Portfolio</span>. Select <span class="dom">your domain</span>, open the <span class="ui">DNS</span> tab, then the <span class="ui">Nameservers</span> tab. Press <span class="ui">Change Nameservers</span>.</p>
-        </div>
-      </li>
-      <li>
-        <div class="move">
-          <h3>Put in Cloudflare's two names</h3>
-          <p>Choose <span class="ui">I'll use my own nameservers</span>. Delete the names that are there and paste Cloudflare's two, exactly as shown. Press <span class="ui">Save</span>, then <span class="ui">Continue</span>.</p>
-          <div class="cf" role="img" aria-label="GoDaddy's nameserver form with I'll use my own nameservers chosen and two Cloudflare names typed in">
-            <div class="cf-top"><b>GoDaddy</b><small>Change Nameservers</small></div>
-            <div class="cf-body">
-              <div class="cf-tick"><i>&#10003;</i>I'll use my own nameservers</div>
-              <div class="cf-ns">name-one.ns.cloudflare.com</div>
-              <div class="cf-ns">name-two.ns.cloudflare.com</div>
-              <div class="cf-act"><span class="cf-btn" style="background:#111">Save</span><span class="press">Press this</span></div>
-            </div>
-          </div>
-          <p>GoDaddy warns that this can affect your website and email, and asks you to tick a box that begins <b>"I understand and wish to proceed"</b>. That warning is the reason we check the copy first. GoDaddy may also send a code to your phone or email to confirm it is you.</p>
-        </div>
-      </li>
-      <li>
-        <div class="move">
-          <h3>Wait for Cloudflare's email</h3>
-          <p>Cloudflare emails you when the domain is active. GoDaddy says most changes take effect within an hour and some take up to 48 hours. Your website and email keep working while you wait. Tell us once you have saved, and we take it from there.</p>
+          <h3>Tell us it is done</h3>
+          <p>Reply on the email or chat you already have with us. We accept the invite and take it from there.</p>
+          <div class="cp prose"><span data-copy id="msg">Done. The Cloudflare account is set up for our domain, the switch is made, and you are invited.</span><button type="button">Copy</button></div>
         </div>
       </li>
     </ol>
@@ -408,8 +454,12 @@
       <p>A paid plan is selected. Go back one screen and choose <span class="ui">Free</span>.</p>
     </details>
     <details>
-      <summary>I changed the two names before you said go</summary>
-      <p>Tell us right away. It can be fixed, and the sooner we check the copied settings the better.</p>
+      <summary>I made the switch before copying the settings</summary>
+      <p>Do Step 3 now. Settings can still be added after the switch, and the sooner the better. If your email has stopped arriving, tell us right away.</p>
+    </details>
+    <details>
+      <summary>My domain was not bought at GoDaddy</summary>
+      <p>The idea is the same. Look for a way to export or download the DNS records or zone file, and for the word Nameservers. If you cannot find them, tell us which company it is and we will send the exact steps.</p>
     </details>
     <details>
       <summary>We have not made the switch and weeks have passed</summary>
@@ -434,7 +484,7 @@
     if (!/^(?=.{4,80}$)([a-z0-9-]{1,40}\.)+[a-z]{2,12}$/.test(d)) return;
     document.querySelectorAll('.dom').forEach(function (el) { el.textContent = d; });
     var m = document.getElementById('msg');
-    if (m) m.textContent = m.textContent.replace('our domain and', d + ' and');
+    if (m) m.textContent = m.textContent.replace('our domain,', d + ',');
   })();
 
   document.querySelectorAll('.cp button').forEach(function (btn) {
