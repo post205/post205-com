@@ -189,3 +189,14 @@ Toffer, after seeing the Piandré chat play from the first question to the calen
 - Collar & Comb now plays all five booking steps (date, pet, owner, waiver, confirm). Studio Matisse and Little Way got the steps before checkout and before the confirmation.
 
 **Rule:** a case starts where the client's customer starts and ends where the staff finish. Wording, order and field labels come from the client's source; data is invented. If a client's case cannot fill several screens, leave the client out.
+
+### 2026-12-25 · Live, and the social image
+
+Toffer: "lets go live and might as well update teh OG image. OG images shoudl ahve less words. jsut an imaeg and the logo usually would suffice. a key visual"
+
+- The new homepage and /work went to production in commit b619bd8 (index.html and work/index.html replaced; `noindex` removed). The preview copies `index-c.html` and `work-c.html` stay untracked.
+- **Social image rule:** the logo and one key visual, no headline or tagline. The page title and description already appear as text in the share card. Current image: the logo beside three phone screens from the showcase. /work uses the same image.
+- The assistant is live without Turnstile. It has an origin check, a per-address rate limit, a turn cap, the honeypot, a minimum chat age and same-email dedupe, and nothing is written from the browser. Turnstile needs a site key and secret from Toffer's Cloudflare account; the function already checks the token once `TURNSTILE_SECRET` is set.
+- `/context/*`, `/CLAUDE.md` and `/DESIGN.md` were readable on the live site. They now return 404. Files under `/docs/` are still public.
+- Budget chips are still the placeholders (Under ₱100k, ₱100k to ₱300k, Over ₱300k, Not sure yet).
+
