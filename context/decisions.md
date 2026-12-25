@@ -200,3 +200,13 @@ Toffer: "lets go live and might as well update teh OG image. OG images shoudl ah
 - `/context/*`, `/CLAUDE.md` and `/DESIGN.md` were readable on the live site. They now return 404. Files under `/docs/` are still public.
 - Budget chips are still the placeholders (Under ₱100k, ₱100k to ₱300k, Over ₱300k, Not sure yet).
 
+
+## 2026-12-25 · Footer card turned white on the live homepage
+
+Toffer, on a screenshot of the live footer: "What happened here" and "The "you are here" part, how come it's like white?"
+
+Cause: the footer calling card and the Collar & Comb back-office mock both used the class `cc-card`. The mock's style (white background, border, grid) applied to the footer card. It was on the preview from Dec 24 and went live because the footer was never screenshotted.
+
+Rules:
+- Styles for a client mock are scoped under that mock's wrapper (`.t-cc .cc-card`), never a bare class name.
+- Before go-live, screenshot the whole page top to bottom, footer included, at phone and desktop width. Checking only the section that changed is not enough.
