@@ -43,6 +43,7 @@ exports.handler = async (event) => {
     'post205.com/faq':     'FAQ chat',
     'post205.com/mapping': 'Mapping session',
     'post205.com/home':        'Homepage form',
+    'post205.com/assistant':   'Homepage assistant',
     'post205.com/crm':         'Customers page form',
     'post205.com/inventory':   'Inventory page form',
     'post205.com/team':        'Team page form',

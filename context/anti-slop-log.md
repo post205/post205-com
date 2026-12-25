@@ -187,3 +187,33 @@ Toffer: "remove ai slop and noise. keep it simpler and clear." First version ran
 - **Cute benefit headline** — "The Page fee counts toward a Site.", "Try a price and see what you keep." → one billing line; calculator removed because the "You keep" row already says it.
 - **Restating the card in a diagram section.** The database line on each card was enough. A small graphic on the card replaced the section.
 - **Rule for price lists:** label, bullets of five words, one table. A partner reads it to find a number.
+
+### 2026-12-23 · homepage proof captions (draft prompts, not shipped)
+
+| Written | Why it's slop | Fixed to | Rule it broke |
+|---|---|---|---|
+| "A salon with 17 branches. 2,069 bookings on a busy day." / "A pet grooming shop. 559 pets on record." / "A pottery studio. 510 orders moved off Shopify." | Toffer: "Main issue is it's highlighting numbers like 17 branches, 2,000 bookings. I don't know if that's really the best approach or is it AI slop." The case-study stat line: a count doing the sentence's work, and the count is the client's size, which tells a 15-person owner this is for someone bigger. | "The front desk could not open a client's record. Now any branch opens her name and sees her history." / "Bookings came in through six different forms. Now they go to one board the front desk reads." / "She paid 2% on every sale to use Shopify here. Now the store is hers." | hero-metric template (DESIGN.md); no counting as the hook |
+
+**Rule (wording is Claude's, pending Toffer's own):** a proof caption says what changed for the owner, as a before-and-now pair. A number appears only when it is a cost the reader already pays (2% on every sale, ₱33,000 a year in rented tools, seven seconds to open a page). Numbers that show the client's size stay in `context/proof.md` and off the page.
+
+### 2026-12-23 · preview homepage (`index-c.html`, p205-preview only)
+
+Toffer, on the whole preview: "There's just so much ai slop in the copy." He named no single line. The readings below are Claude's.
+
+| Written | Why it's slop (Claude's reading) | Fixed to |
+|---|---|---|
+| Hero labels "where we start" / "when you are ready"; "Find the one closest to yours." | A balanced pair written for rhythm, a coaching phrase, and homework for the reader. | Labels "first" / "next". "We've been building websites and business systems for Filipino businesses since 2015." |
+| "Find the business closest to yours." (h2) | A headline that gives an instruction where a name belongs. | "Websites we built" |
+| "The brand had no website of its own. Now each product line has a page…" and five more captions in the same before/now, two-sentence shape | One template applied six times. "from one screen" and "from one desk" are counting tails. | One plain sentence saying what the site does, e.g. "Each product line has a page, with buy buttons to Lazada and Shopee." |
+| "Most clients start with the website, and add the back office when the business needs it." | A sweeping claim nobody measured, telling what the page already shows. | Cut. |
+| "Behind the website: the screens we build most, playing on their own." | Replaced an approved line with a colon pivot. | Approved line restored. |
+| "The website" label above every screenshot | An eyebrow on every case, naming what the picture shows. | Cut. |
+
+**Rule (Claude's wording, pending Toffer's):** a work caption is one plain sentence about what the site does. Do not run the same sentence shape down a list of cases, and do not add a line that explains the section.
+
+### 2026-12-24 · preview homepage cases
+
+Toffer: "people jsut want visuals. and a lot of what we have now is too muhc words." Each case had a one or two sentence caption explaining what the animation beside it already showed. All five captions were cut; a case is now a label, the client's name, and the moving demo.
+
+**Rule (Claude's wording, pending Toffer's):** where a demo shows the thing, do not also describe it in a sentence.
+
